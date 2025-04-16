@@ -1,3 +1,4 @@
+
 import { FaLinkedin, FaTwitter, FaDribbble, FaMedium } from 'react-icons/fa';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Bot } from 'lucide-react';
@@ -42,7 +43,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           <div>
             <h3 className="text-lg font-semibold mb-4">Contact</h3>
-            <p className="text-gray-400 mb-2">hello@tomaszgnat.com</p>
+            <p className="text-gray-400 mb-2">kontakt@tomaszgnat.com</p>
             <p className="text-gray-400">+48 535 330 323</p>
           </div>
           
