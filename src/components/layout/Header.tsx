@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { FaBars, FaTimes } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 import LanguageSelector from './LanguageSelector';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -60,7 +61,7 @@ const Header = () => {
   return (
     <header className={headerClasses}>
       <div className="container mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
-        <a href="#" className="text-xl sm:text-2xl font-bold text-blue-600 hover-bright">Tomasz Gnat</a>
+        <Link to="/" className="text-xl sm:text-2xl font-bold text-blue-600 hover-bright">Tomasz Gnat</Link>
         
         <nav className="hidden md:flex md:items-center md:space-x-8">
           <a href="#o-mnie" className="animate-link">{t('nav.about')}</a>
