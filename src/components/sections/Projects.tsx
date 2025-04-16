@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
 import { NavLink } from 'react-router-dom';
@@ -336,6 +335,13 @@ const Projects = () => {
       imageSrc: "https://static.wixstatic.com/media/9522e3_6536a470dd164b8bbeb80e44928a95a9~mv2.png",
       caseStudyUrl: "/bank-app-case-study",
       category: "bankowość"
+    },
+    {
+      title: t('projects.featured.radio.title'),
+      description: t('projects.featured.radio.description'),
+      imageSrc: "https://static.wixstatic.com/media/9522e3_02324cb9e24f490c975b49c0375cc0c1~mv2.png",
+      caseStudyUrl: "/radio-case-study",
+      category: "telekomunikacja"
     }
   ];
 
