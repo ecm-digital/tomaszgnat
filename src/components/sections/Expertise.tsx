@@ -7,10 +7,8 @@ import {
   FaLaptopCode,
   FaTools
 } from 'react-icons/fa';
-import { Sparkles } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Card, CardContent } from '@/components/ui/card';
-import DesignTipsGenerator from '@/components/ai/DesignTipsGenerator';
 
 interface ExpertiseItemProps {
   title: string;
@@ -152,12 +150,6 @@ const Expertise = () => {
     }
   ];
 
-  const aiSectionTitle = language === 'en' 
-    ? "Try AI-powered Design Tips" 
-    : (language === 'de' 
-      ? "Probieren Sie KI-gestützte Design-Tipps" 
-      : "Wypróbuj wskazówki projektowe oparte na AI");
-
   return (
     <section id="expertise" className="section py-20">
       <div className="container mx-auto px-6">
@@ -191,18 +183,6 @@ const Expertise = () => {
               </div>
             </CardContent>
           </Card>
-        </div>
-        
-        {/* AI Design Tips Generator Section */}
-        <div className="mt-16">
-          <h2 className="text-2xl font-bold mb-8 flex items-center gap-2">
-            <Sparkles className="h-6 w-6 text-blue-600" />
-            <span>{aiSectionTitle}</span>
-          </h2>
-          
-          <div className="md:w-2/3 lg:w-1/2 mx-auto">
-            <DesignTipsGenerator />
-          </div>
         </div>
       </div>
     </section>
