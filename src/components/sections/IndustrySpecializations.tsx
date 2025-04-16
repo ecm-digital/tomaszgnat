@@ -1,0 +1,83 @@
+
+import React from 'react';
+import { Building, ShoppingBag, Activity, DollarSign, Monitor, Rocket } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+
+interface IndustryCardProps {
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+}
+
+const IndustryCard = ({ icon, title, description }: IndustryCardProps) => {
+  return (
+    <Card className="border-none shadow-md hover:shadow-lg transition-shadow duration-300">
+      <CardContent className="p-6">
+        <div className="w-12 h-12 rounded-full bg-purple-50 flex items-center justify-center mb-4">
+          <div className="text-purple-600">
+            {icon}
+          </div>
+        </div>
+        <h3 className="text-xl font-semibold mb-3">{title}</h3>
+        <p className="text-gray-600">{description}</p>
+      </CardContent>
+    </Card>
+  );
+};
+
+const IndustrySpecializations = () => {
+  const industries = [
+    {
+      icon: <Building className="w-6 h-6" />,
+      title: "Bankowość i Finanse",
+      description: "Projektuję intuicyjne aplikacje bankowe i finansowe, które upraszczają złożone procesy. Pomagam instytucjom finansowym dostarczać przejrzyste i bezpieczne doświadczenia cyfrowe dla klientów."
+    },
+    {
+      icon: <ShoppingBag className="w-6 h-6" />,
+      title: "E-commerce i Retail",
+      description: "Tworzę angażujące platformy zakupowe B2B i B2C, które zwiększają konwersję i lojalność klientów. Usprawniając ścieżki zakupowe i procesy zarządzania, pomagam zwiększać przychody."
+    },
+    {
+      icon: <Activity className="w-6 h-6" />,
+      title: "Ochrona Zdrowia",
+      description: "Projektuję systemy medyczne i aplikacje zdrowotne, które poprawiają doświadczenia pacjentów i personelu medycznego. Moje rozwiązania usprawniają przepływ informacji i koordynację opieki."
+    },
+    {
+      icon: <DollarSign className="w-6 h-6" />,
+      title: "Fintech",
+      description: "Tworzę nowoczesne rozwiązania fintech, które łączą innowacyjność z bezpieczeństwem. Pomagam startupom i firmom finansowym wprowadzać na rynek przełomowe produkty cyfrowe."
+    },
+    {
+      icon: <Monitor className="w-6 h-6" />,
+      title: "SaaS i Platformy B2B",
+      description: "Projektuję złożone systemy B2B i portale partnerskie, które zwiększają efektywność współpracy biznesowej. Moje rozwiązania optymalizują procesy i poprawiają doświadczenia użytkowników."
+    },
+    {
+      icon: <Rocket className="w-6 h-6" />,
+      title: "Startupy i Innowacje",
+      description: "Pomagam startupom definiować i walidować ich produkty. Poprzez szybkie prototypowanie i iteracyjne testowanie, wspieram rozwój innowacyjnych rozwiązań i zdobywanie pierwszych użytkowników."
+    }
+  ];
+
+  return (
+    <section id="specjalizacje" className="section py-20 bg-gray-50">
+      <div className="container mx-auto px-6">
+        <h2 className="section-title text-3xl font-bold mb-12 relative after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-[60px] after:h-[3px] after:bg-purple-600">Specjalizacje branżowe</h2>
+        <p className="text-lg mb-10 max-w-3xl">Mam doświadczenie w projektowaniu produktów dla różnych branż. Każda z nich ma swoje unikalne wyzwania i wymagania, które znam i rozumiem. Oto jak mogę pomóc w konkretnych sektorach:</p>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {industries.map((industry, index) => (
+            <IndustryCard
+              key={index}
+              icon={industry.icon}
+              title={industry.title}
+              description={industry.description}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default IndustrySpecializations;

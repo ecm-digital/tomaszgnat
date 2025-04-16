@@ -10,6 +10,7 @@ import Testimonials from "../components/sections/Testimonials";
 import Clients from "../components/sections/Clients";
 import Contact from "../components/sections/Contact";
 import Services from "../components/sections/Services";
+import IndustrySpecializations from "../components/sections/IndustrySpecializations";
 import { useEffect } from "react";
 
 const Index = () => {
@@ -43,6 +44,7 @@ const Index = () => {
       <About />
       <Services />
       <Expertise />
+      <IndustrySpecializations />
       <Process />
       <Projects />
       <Testimonials />
