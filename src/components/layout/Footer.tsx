@@ -43,7 +43,7 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Contact</h3>
             <p className="text-gray-400 mb-2">hello@tomaszgnat.com</p>
-            <p className="text-gray-400">+48535330323</p>
+            <p className="text-gray-400">+48 535 330 323</p>
           </div>
           
           <div>
