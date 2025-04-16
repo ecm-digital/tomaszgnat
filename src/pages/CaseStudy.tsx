@@ -3,7 +3,7 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbP
 import { Card, CardContent } from "@/components/ui/card";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
-import { ArrowLeft, ArrowRight, Check, Clock, Users, Lightbulb, Target } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Clock, Users, Lightbulb, Target, PencilRuler, BarChart, Share2, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const CaseStudy = () => {
@@ -17,11 +17,11 @@ const CaseStudy = () => {
             <Breadcrumb>
               <BreadcrumbList>
                 <BreadcrumbItem>
-                  <BreadcrumbLink as={Link} to="/">Strona główna</BreadcrumbLink>
+                  <Link to="/" className="text-blue-600 hover:text-blue-800">Strona główna</Link>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
-                  <BreadcrumbLink as={Link} to="/#projekty">Projekty</BreadcrumbLink>
+                  <Link to="/#projekty" className="text-blue-600 hover:text-blue-800">Projekty</Link>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
@@ -133,6 +133,58 @@ const CaseStudy = () => {
             </div>
           </div>
 
+          {/* New Section: Context and Background */}
+          <div className="mb-16">
+            <h2 className="text-3xl font-bold mb-6 relative after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-[60px] after:h-[3px] after:bg-blue-600">Kontekst i tło projektu</h2>
+            <div className="mt-12">
+              <p className="text-gray-700 mb-6">
+                Firma telekomunikacyjna obsługuje setki urządzeń radiowych w różnych lokalizacjach. Inżynierowie konfigurują te urządzenia zarówno przy instalacji, jak i podczas regularnej konserwacji. Proces konfiguracji wymaga ustawienia wielu złożonych parametrów, które muszą być precyzyjnie dopasowane do specyfikacji sieci i lokalnych warunków.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="bg-blue-50 p-6 rounded-lg">
+                  <h3 className="text-xl font-semibold mb-4 flex items-center">
+                    <Share2 className="w-5 h-5 mr-2 text-blue-600" />
+                    Użytkownicy systemu
+                  </h3>
+                  <ul className="space-y-3 text-gray-700">
+                    <li className="flex items-start">
+                      <Check className="text-green-600 w-5 h-5 mt-0.5 mr-3 flex-shrink-0" />
+                      <p>Inżynierowie terenowi - wykonują konfigurację w terenie na urządzeniach</p>
+                    </li>
+                    <li className="flex items-start">
+                      <Check className="text-green-600 w-5 h-5 mt-0.5 mr-3 flex-shrink-0" />
+                      <p>Specjaliści sieci - planują i weryfikują konfiguracje z biura</p>
+                    </li>
+                    <li className="flex items-start">
+                      <Check className="text-green-600 w-5 h-5 mt-0.5 mr-3 flex-shrink-0" />
+                      <p>Technicy serwisowi - diagnozują i naprawiają błędy w konfiguracji</p>
+                    </li>
+                  </ul>
+                </div>
+                <div className="bg-blue-50 p-6 rounded-lg">
+                  <h3 className="text-xl font-semibold mb-4 flex items-center">
+                    <Zap className="w-5 h-5 mr-2 text-blue-600" />
+                    Kluczowe wyzwania
+                  </h3>
+                  <ul className="space-y-3 text-gray-700">
+                    <li className="flex items-start">
+                      <Check className="text-green-600 w-5 h-5 mt-0.5 mr-3 flex-shrink-0" />
+                      <p>Złożoność techniczna - konfiguracja wymaga ustawienia ponad 50 parametrów</p>
+                    </li>
+                    <li className="flex items-start">
+                      <Check className="text-green-600 w-5 h-5 mt-0.5 mr-3 flex-shrink-0" />
+                      <p>Wysokie ryzyko błędu - niewłaściwa konfiguracja może zakłócić działanie sieci</p>
+                    </li>
+                    <li className="flex items-start">
+                      <Check className="text-green-600 w-5 h-5 mt-0.5 mr-3 flex-shrink-0" />
+                      <p>Różnorodne warunki pracy - system musi być używany w terenie na różnych urządzeniach</p>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* Process */}
           <div className="mb-16">
             <h2 className="text-3xl font-bold mb-6 relative after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-[60px] after:h-[3px] after:bg-blue-600">Proces projektowy</h2>
@@ -184,6 +236,54 @@ const CaseStudy = () => {
                     Przygotowałem ostateczne projekty UI wraz z dokumentacją dla zespołu deweloperskiego, a następnie współpracowałem z nimi podczas wdrażania systemu.
                   </p>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Research Findings Section */}
+          <div className="mb-16">
+            <h2 className="text-3xl font-bold mb-6 relative after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-[60px] after:h-[3px] after:bg-blue-600">Wnioski z badań</h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <div className="flex items-center mb-5">
+                  <BarChart className="text-blue-600 w-8 h-8 mr-3" />
+                  <h3 className="text-xl font-semibold">Ilościowe</h3>
+                </div>
+                <ul className="space-y-4">
+                  <li className="flex items-start">
+                    <Check className="text-green-600 w-5 h-5 mt-1 mr-3 flex-shrink-0" />
+                    <p className="text-gray-700">Średni czas konfiguracji wynosił 45 minut, przy czym 30% tego czasu było marnowane na walkę z interfejsem</p>
+                  </li>
+                  <li className="flex items-start">
+                    <Check className="text-green-600 w-5 h-5 mt-1 mr-3 flex-shrink-0" />
+                    <p className="text-gray-700">Około 23% konfiguracji zawierało błędy, które trzeba było naprawiać w dodatkowych wizytach</p>
+                  </li>
+                  <li className="flex items-start">
+                    <Check className="text-green-600 w-5 h-5 mt-1 mr-3 flex-shrink-0" />
+                    <p className="text-gray-700">Nowi inżynierowie potrzebowali średnio 3 tygodni, aby nauczyć się efektywnie korzystać z systemu</p>
+                  </li>
+                </ul>
+              </div>
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <div className="flex items-center mb-5">
+                  <PencilRuler className="text-blue-600 w-8 h-8 mr-3" />
+                  <h3 className="text-xl font-semibold">Jakościowe</h3>
+                </div>
+                <ul className="space-y-4">
+                  <li className="flex items-start">
+                    <Check className="text-green-600 w-5 h-5 mt-1 mr-3 flex-shrink-0" />
+                    <p className="text-gray-700">"Interfejs jest chaotyczny i trudno znaleźć potrzebne opcje" - najczęstsza opinia użytkowników</p>
+                  </li>
+                  <li className="flex items-start">
+                    <Check className="text-green-600 w-5 h-5 mt-1 mr-3 flex-shrink-0" />
+                    <p className="text-gray-700">Brak jasnego wskazania, które pola są wymagane, a które opcjonalne powodował frustrację</p>
+                  </li>
+                  <li className="flex items-start">
+                    <Check className="text-green-600 w-5 h-5 mt-1 mr-3 flex-shrink-0" />
+                    <p className="text-gray-700">Użytkownicy często tworzyli własne notatki z instrukcjami, aby nie popełniać błędów</p>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
@@ -314,6 +414,34 @@ const CaseStudy = () => {
                     </li>
                   </ul>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Key Learnings Section */}
+          <div className="mb-16">
+            <h2 className="text-3xl font-bold mb-6 relative after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-[60px] after:h-[3px] after:bg-blue-600">Kluczowe wnioski</h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+              <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                <h3 className="text-xl font-semibold mb-4 text-blue-600">Prostota jest kluczem</h3>
+                <p className="text-gray-700">
+                  Nawet najbardziej złożone zadanie można przedstawić w sposób przystępny i intuicyjny. Uproszczenie nie oznacza ograniczenia funkcjonalności, ale lepsze jej zaprezentowanie.
+                </p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                <h3 className="text-xl font-semibold mb-4 text-blue-600">Kontekst ma znaczenie</h3>
+                <p className="text-gray-700">
+                  Zrozumienie środowiska pracy użytkowników (terenowe warunki, różne urządzenia) miało kluczowe znaczenie dla stworzenia odpowiedniego rozwiązania.
+                </p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                <h3 className="text-xl font-semibold mb-4 text-blue-600">Zapobieganie błędom</h3>
+                <p className="text-gray-700">
+                  Znacznie skuteczniejsze jest projektowanie systemu, który zapobiega błędom, niż takiego, który jedynie pomaga je naprawiać po fakcie.
+                </p>
               </div>
             </div>
           </div>
