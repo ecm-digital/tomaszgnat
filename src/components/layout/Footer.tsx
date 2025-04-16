@@ -11,13 +11,17 @@ const Footer = () => {
     ? "AI Assistants" 
     : language === 'de' 
       ? "KI-Assistenten" 
-      : "Asystenci AI");
+      : language === 'ar'
+        ? "مساعدين الذكاء الاصطناعي"
+        : "Asystenci AI");
   
   const aiFeaturesText = language === 'en'
     ? "AI Features"
     : language === 'de'
       ? "KI-Funktionen"
-      : "Funkcje AI";
+      : language === 'ar'
+        ? "ميزات الذكاء الاصطناعي"
+        : "Funkcje AI";
 
   return (
     <footer className="bg-gray-900 text-white py-10">
@@ -25,7 +29,9 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div className="mb-6 md:mb-0">
             <h2 className="text-2xl font-bold">Tomasz Gnat</h2>
-            <p className="text-gray-400">Product Designer & Discovery Consultant</p>
+            <p className="text-gray-400">
+              {language === 'ar' ? "مصمم منتجات ومستشار اكتشاف" : "Product Designer & Discovery Consultant"}
+            </p>
           </div>
           
           <div className="flex space-x-6">
@@ -48,22 +54,26 @@ const Footer = () => {
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           <div>
-            <h3 className="text-lg font-semibold mb-4">Contact</h3>
+            <h3 className="text-lg font-semibold mb-4">{language === 'ar' ? 'اتصل بي' : 'Contact'}</h3>
             <p className="text-gray-400 mb-2">kontakt@tomaszgnat.com</p>
             <p className="text-gray-400">+48 535 330 323</p>
           </div>
           
           <div>
-            <h3 className="text-lg font-semibold mb-4">Services</h3>
+            <h3 className="text-lg font-semibold mb-4">{language === 'ar' ? 'الخدمات' : 'Services'}</h3>
             <ul className="text-gray-400 space-y-2">
               <li><a href="#services" className="hover:text-white transition duration-300">UX/UI Design</a></li>
-              <li><a href="#expertise" className="hover:text-white transition duration-300">Discovery Process</a></li>
-              <li><a href="#process" className="hover:text-white transition duration-300">Design Systems</a></li>
+              <li><a href="#expertise" className="hover:text-white transition duration-300">
+                {language === 'ar' ? 'عملية الاكتشاف' : 'Discovery Process'}
+              </a></li>
+              <li><a href="#process" className="hover:text-white transition duration-300">
+                {language === 'ar' ? 'أنظمة التصميم' : 'Design Systems'}
+              </a></li>
             </ul>
           </div>
           
           <div>
-            <h3 className="text-lg font-semibold mb-4">Resources</h3>
+            <h3 className="text-lg font-semibold mb-4">{language === 'ar' ? 'الموارد' : 'Resources'}</h3>
             <ul className="text-gray-400 space-y-2">
               <li>
                 <Link 
@@ -78,8 +88,12 @@ const Footer = () => {
                   />
                 </Link>
               </li>
-              <li><a href="#projects" className="hover:text-white transition duration-300">Case Studies</a></li>
-              <li><a href="#about" className="hover:text-white transition duration-300">About Me</a></li>
+              <li><a href="#projects" className="hover:text-white transition duration-300">
+                {language === 'ar' ? 'دراسات الحالة' : 'Case Studies'}
+              </a></li>
+              <li><a href="#about" className="hover:text-white transition duration-300">
+                {language === 'ar' ? 'نبذة عني' : 'About Me'}
+              </a></li>
             </ul>
           </div>
         </div>

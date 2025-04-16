@@ -70,6 +70,33 @@ const Index = () => {
         [dir="rtl"] .text-right {
           text-align: left;
         }
+        /* Additional RTL adjustments */
+        [dir="rtl"] .items-start {
+          align-items: flex-end;
+        }
+        [dir="rtl"] .items-end {
+          align-items: flex-start;
+        }
+        [dir="rtl"] .justify-start {
+          justify-content: flex-end;
+        }
+        [dir="rtl"] .justify-end {
+          justify-content: flex-start;
+        }
+        [dir="rtl"] .rounded-r-lg {
+          border-radius: 0.5rem 0 0 0.5rem;
+        }
+        [dir="rtl"] .rounded-l-lg {
+          border-radius: 0 0.5rem 0.5rem 0;
+        }
+        [dir="rtl"] .left-0 {
+          left: auto;
+          right: 0;
+        }
+        [dir="rtl"] .right-0 {
+          right: auto;
+          left: 0;
+        }
       `;
       document.head.appendChild(style);
     } else {
