@@ -12,7 +12,7 @@ const About = () => {
           {t('about.title')}
         </h2>
         <div className="flex flex-col md:flex-row">
-          <div className="md:w-2/3 md:pr-12">
+          <div className="md:w-1/2 md:pr-12">
             <p className="text-lg mb-6">
               {language === 'en' 
                 ? "I'm a Product Designer and Discovery Consultant, working with companies and entrepreneurs to improve user experiences with their products. My mission is to help businesses grow by optimizing processes and costs to increase profitability."
@@ -27,94 +27,95 @@ const About = () => {
                   ? "Ich bin mit Leidenschaft dabei, Produkte zu gestalten, die nicht nur die Bedürfnisse der Benutzer erfüllen, sondern ihre Erwartungen übertreffen. Mein Ansatz kombiniert ein tiefes Verständnis für Benutzerbedürfnisse, Geschäftswissen und die neuesten Trends im UX/UI-Design."
                   : "Z pasją podchodzę do projektowania produktów, które nie tylko spełniają potrzeby użytkowników, ale także przekraczają ich oczekiwania. Moje podejście łączy głębokie zrozumienie potrzeb użytkowników, znajomość biznesu oraz najnowsze trendy w projektowaniu UX/UI.")}
             </p>
-            <div className="mt-8">
-              <h3 className="text-xl font-semibold mb-4">
-                {t('about.values')}
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="flex items-start">
-                  <div className="text-blue-600 mr-4 mt-1">
-                    <FaBullseye className="text-xl" />
-                  </div>
-                  <div>
-                    <h4 className="font-medium">
-                      {language === 'en' 
-                        ? 'User-Centered' 
-                        : (language === 'de' 
-                          ? 'Benutzerzentriert' 
-                          : 'Zorientowanie na użytkownika')}
-                    </h4>
-                    <p className="text-gray-600">
-                      {language === 'en'
-                        ? "I always put user needs at the center of the design process."
-                        : (language === 'de'
-                          ? "Ich stelle die Bedürfnisse der Benutzer stets in den Mittelpunkt des Designprozesses."
-                          : "Zawsze stawiam potrzeby użytkowników w centrum procesu projektowania.")}
-                    </p>
-                  </div>
+          </div>
+          
+          <div className="md:w-1/2 mt-8 md:mt-0">
+            <h3 className="text-xl font-semibold mb-4">
+              {t('about.values')}
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="flex items-start">
+                <div className="text-blue-600 mr-4 mt-1">
+                  <FaBullseye className="text-xl" />
                 </div>
-                <div className="flex items-start">
-                  <div className="text-blue-600 mr-4 mt-1">
-                    <FaLightbulb className="text-xl" />
-                  </div>
-                  <div>
-                    <h4 className="font-medium">
-                      {language === 'en' 
+                <div>
+                  <h4 className="font-medium">
+                    {language === 'en' 
+                      ? 'User-Centered' 
+                      : (language === 'de' 
+                        ? 'Benutzerzentriert' 
+                        : 'Zorientowanie na użytkownika')}
+                  </h4>
+                  <p className="text-gray-600">
+                    {language === 'en'
+                      ? "I always put user needs at the center of the design process."
+                      : (language === 'de'
+                        ? "Ich stelle die Bedürfnisse der Benutzer stets in den Mittelpunkt des Designprozesses."
+                        : "Zawsze stawiam potrzeby użytkowników w centrum procesu projektowania.")}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <div className="text-blue-600 mr-4 mt-1">
+                  <FaLightbulb className="text-xl" />
+                </div>
+                <div>
+                  <h4 className="font-medium">
+                    {language === 'en' 
+                      ? 'Innovation' 
+                      : (language === 'de' 
                         ? 'Innovation' 
-                        : (language === 'de' 
-                          ? 'Innovation' 
-                          : 'Innowacyjność')}
-                    </h4>
-                    <p className="text-gray-600">
-                      {language === 'en'
-                        ? "I seek creative solutions that will distinguish the product in the market."
-                        : (language === 'de'
-                          ? "Ich suche nach kreativen Lösungen, die das Produkt auf dem Markt hervorheben."
-                          : "Szukam kreatywnych rozwiązań, które wyróżnią produkt na rynku.")}
-                    </p>
-                  </div>
+                        : 'Innowacyjność')}
+                  </h4>
+                  <p className="text-gray-600">
+                    {language === 'en'
+                      ? "I seek creative solutions that will distinguish the product in the market."
+                      : (language === 'de'
+                        ? "Ich suche nach kreativen Lösungen, die das Produkt auf dem Markt hervorheben."
+                        : "Szukam kreatywnych rozwiązań, które wyróżnią produkt na rynku.")}
+                  </p>
                 </div>
-                <div className="flex items-start">
-                  <div className="text-blue-600 mr-4 mt-1">
-                    <FaChartLine className="text-xl" />
-                  </div>
-                  <div>
-                    <h4 className="font-medium">
-                      {language === 'en' 
-                        ? 'Business Results' 
-                        : (language === 'de' 
-                          ? 'Geschäftsergebnisse' 
-                          : 'Wyniki biznesowe')}
-                    </h4>
-                    <p className="text-gray-600">
-                      {language === 'en'
-                        ? "I design with business goals and measurable results in mind."
-                        : (language === 'de'
-                          ? "Ich gestalte mit Geschäftszielen und messbaren Ergebnissen im Blick."
-                          : "Projektuję z myślą o celach biznesowych i mierzalnych rezultatach.")}
-                    </p>
-                  </div>
+              </div>
+              <div className="flex items-start">
+                <div className="text-blue-600 mr-4 mt-1">
+                  <FaChartLine className="text-xl" />
                 </div>
-                <div className="flex items-start">
-                  <div className="text-blue-600 mr-4 mt-1">
-                    <FaComments className="text-xl" />
-                  </div>
-                  <div>
-                    <h4 className="font-medium">
-                      {language === 'en' 
-                        ? 'Collaboration' 
-                        : (language === 'de' 
-                          ? 'Zusammenarbeit' 
-                          : 'Współpraca')}
-                    </h4>
-                    <p className="text-gray-600">
-                      {language === 'en'
-                        ? "I believe in the power of interdisciplinary team collaboration."
-                        : (language === 'de'
-                          ? "Ich glaube an die Kraft interdisziplinärer Teamarbeit."
-                          : "Wierzę w siłę współpracy interdyscyplinarnych zespołów.")}
-                    </p>
-                  </div>
+                <div>
+                  <h4 className="font-medium">
+                    {language === 'en' 
+                      ? 'Business Results' 
+                      : (language === 'de' 
+                        ? 'Geschäftsergebnisse' 
+                        : 'Wyniki biznesowe')}
+                  </h4>
+                  <p className="text-gray-600">
+                    {language === 'en'
+                      ? "I design with business goals and measurable results in mind."
+                      : (language === 'de'
+                        ? "Ich gestalte mit Geschäftszielen und messbaren Ergebnissen im Blick."
+                        : "Projektuję z myślą o celach biznesowych i mierzalnych rezultatach.")}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <div className="text-blue-600 mr-4 mt-1">
+                  <FaComments className="text-xl" />
+                </div>
+                <div>
+                  <h4 className="font-medium">
+                    {language === 'en' 
+                      ? 'Collaboration' 
+                      : (language === 'de' 
+                        ? 'Zusammenarbeit' 
+                        : 'Współpraca')}
+                  </h4>
+                  <p className="text-gray-600">
+                    {language === 'en'
+                      ? "I believe in the power of interdisciplinary team collaboration."
+                      : (language === 'de'
+                        ? "Ich glaube an die Kraft interdisziplinärer Teamarbeit."
+                        : "Wierzę w siłę współpracy interdyscyplinarnych zespołów.")}
+                  </p>
                 </div>
               </div>
             </div>
