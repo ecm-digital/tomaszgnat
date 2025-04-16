@@ -1,4 +1,3 @@
-
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Card, CardContent } from "@/components/ui/card";
 import Header from "../components/layout/Header";
@@ -294,61 +293,41 @@ const BankAppCaseStudy = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">
               <div>
-                <div className="rounded-lg overflow-hidden mb-6">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_6536a470dd164b8bbeb80e44928a95a9~mv2.png" 
-                    alt="Spójny system projektowy" 
-                    className="w-full h-auto object-cover"
-                  />
+                <div className="bg-blue-50 p-6 rounded-lg mb-6">
+                  <h3 className="text-xl font-semibold mb-3">Spójny system projektowy</h3>
+                  <p className="text-gray-700">
+                    Stworzyłem kompleksowy system projektowy z biblioteką komponentów, który zapewnił jednolity wygląd i zachowanie interfejsu we wszystkich modułach aplikacji.
+                  </p>
                 </div>
-                <h3 className="text-xl font-semibold mb-3">Spójny system projektowy</h3>
-                <p className="text-gray-700">
-                  Stworzyłem kompleksowy system projektowy z biblioteką komponentów, który zapewnił jednolity wygląd i zachowanie interfejsu we wszystkich modułach aplikacji.
-                </p>
               </div>
               
               <div>
-                <div className="rounded-lg overflow-hidden mb-6 bg-blue-50">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_19a9e75937a949eb874690852d4a7bb9~mv2.png" 
-                    alt="Uproszczona nawigacja" 
-                    className="w-full h-auto object-cover"
-                  />
+                <div className="bg-blue-50 p-6 rounded-lg mb-6">
+                  <h3 className="text-xl font-semibold mb-3">Uproszczona nawigacja</h3>
+                  <p className="text-gray-700">
+                    Zaprojektowałem intuicyjny system nawigacji z wyraźną hierarchią, co pozwoliło użytkownikom szybciej odnajdywać potrzebne funkcje i efektywniej wykonywać zadania.
+                  </p>
                 </div>
-                <h3 className="text-xl font-semibold mb-3">Uproszczona nawigacja</h3>
-                <p className="text-gray-700">
-                  Zaprojektowałem intuicyjny system nawigacji z wyraźną hierarchią, co pozwoliło użytkownikom szybciej odnajdywać potrzebne funkcje i efektywniej wykonywać zadania.
-                </p>
               </div>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">
               <div>
-                <div className="rounded-lg overflow-hidden mb-6 bg-blue-50">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_4a940095fee64439b2c933537095a3f0~mv2.png" 
-                    alt="Zoptymalizowane przepływy pracy" 
-                    className="w-full h-auto object-cover"
-                  />
+                <div className="bg-blue-50 p-6 rounded-lg mb-6">
+                  <h3 className="text-xl font-semibold mb-3">Zoptymalizowane przepływy pracy</h3>
+                  <p className="text-gray-700">
+                    Przeanalizowałem i przeprojektowałem kluczowe ścieżki użytkownika, skupiając się na redukcji liczby kroków potrzebnych do wykonania najczęstszych zadań.
+                  </p>
                 </div>
-                <h3 className="text-xl font-semibold mb-3">Zoptymalizowane przepływy pracy</h3>
-                <p className="text-gray-700">
-                  Przeanalizowałem i przeprojektowałem kluczowe ścieżki użytkownika, skupiając się na redukcji liczby kroków potrzebnych do wykonania najczęstszych zadań.
-                </p>
               </div>
               
               <div>
-                <div className="rounded-lg overflow-hidden mb-6 bg-blue-50">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_f095698e771c4c3481f939784b398608~mv2.png" 
-                    alt="Responsywny design" 
-                    className="w-full h-auto object-cover"
-                  />
+                <div className="bg-blue-50 p-6 rounded-lg mb-6">
+                  <h3 className="text-xl font-semibold mb-3">Responsywny design</h3>
+                  <p className="text-gray-700">
+                    Dostosowałem interfejs do pracy na różnych urządzeniach, co umożliwiło pracownikom terenowym efektywną obsługę klientów poza biurem.
+                  </p>
                 </div>
-                <h3 className="text-xl font-semibold mb-3">Responsywny design</h3>
-                <p className="text-gray-700">
-                  Dostosowałem interfejs do pracy na różnych urządzeniach, co umożliwiło pracownikom terenowym efektywną obsługę klientów poza biurem.
-                </p>
               </div>
             </div>
           </div>
@@ -455,7 +434,7 @@ const BankAppCaseStudy = () => {
                 </svg>
               </div>
               <p className="text-lg text-gray-700 mb-6 italic">
-                Współpraca z Tomaszem była kluczowa dla sukcesu naszego projektu redesignu. Jego metodyczne podejście i głębokie zrozumienie potrzeb użytkowników pozwoliły nam stworzyć system, który nie tylko wygląda nowocześnie, ale przede wszystkim znacząco poprawił efektywność naszych pracowników.
+                Współpraca z Tomaszem była kluczowa dla sukcesu naszego projektu redesignu. Jego metodyczne podejście i głębokie zrozumienie potrzeb użytkowników pozwolił nam stworzyć system, który nie tylko wygląda nowocześnie, ale przede wszystkim znacząco poprawił efektywność naszych pracowników.
               </p>
               <div className="flex items-center">
                 <div className="rounded-full bg-blue-100 w-12 h-12 flex items-center justify-center text-blue-600 font-bold text-xl">
