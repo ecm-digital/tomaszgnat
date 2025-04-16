@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -12,6 +13,7 @@ import PartnerPortalCaseStudy from "./pages/PartnerPortalCaseStudy";
 import EcommerceB2BCaseStudy from "./pages/EcommerceB2BCaseStudy";
 import EcommerceManagementCaseStudy from "./pages/EcommerceManagementCaseStudy";
 import AIAssistantPage from "./pages/AIAssistant";
+import AIFeaturesPage from "./pages/AIFeatures";
 import ScrollToTop from "./components/utils/ScrollToTop";
 import { LanguageProvider } from "./contexts/LanguageContext";
 
@@ -35,6 +37,7 @@ const App = () => (
             <Route path="/ecommerce-b2b-case-study" element={<EcommerceB2BCaseStudy />} />
             <Route path="/ecommerce-management-case-study" element={<EcommerceManagementCaseStudy />} />
             <Route path="/ai-assistant" element={<AIAssistantPage />} />
+            <Route path="/ai-features" element={<AIFeaturesPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

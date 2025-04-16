@@ -4,6 +4,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import AIChat from '../ai/AIChat';
 import DesignTipsGenerator from '../ai/DesignTipsGenerator';
 import ProjectAnalysis from '../ai/ProjectAnalysis';
@@ -105,6 +106,12 @@ const AIAssistant = () => {
     : language === 'de' 
       ? "Zurück zu den Diensten" 
       : "Powrót do usług";
+      
+  const exploreMoreText = language === 'en'
+    ? "Explore More AI Features"
+    : language === 'de'
+      ? "Entdecken Sie weitere KI-Funktionen"
+      : "Odkryj więcej funkcji AI";
 
   const handleCardClick = (index: number) => {
     if (index === 0) setActiveTab('analysis');
@@ -122,17 +129,26 @@ const AIAssistant = () => {
         </div>
         
         {activeTab === 'none' ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-            {features.map((feature, index) => (
-              <AssistantCard
-                key={index}
-                icon={feature.icon}
-                title={feature.title}
-                description={feature.description}
-                onClick={() => handleCardClick(index)}
-              />
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+              {features.map((feature, index) => (
+                <AssistantCard
+                  key={index}
+                  icon={feature.icon}
+                  title={feature.title}
+                  description={feature.description}
+                  onClick={() => handleCardClick(index)}
+                />
+              ))}
+            </div>
+            <div className="text-center mt-8">
+              <Link to="/ai-features">
+                <Button className="bg-indigo-600 hover:bg-indigo-700">
+                  {exploreMoreText}
+                </Button>
+              </Link>
+            </div>
+          </>
         ) : (
           <div className="max-w-3xl mx-auto mb-12">
             {activeTab === 'analysis' ? <ProjectAnalysis /> : 
