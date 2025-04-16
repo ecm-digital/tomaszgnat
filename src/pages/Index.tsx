@@ -48,7 +48,6 @@ const Index = () => {
       <Hero />
       <About />
       <Expertise />
-      {/* Removed Services component */}
       <IndustrySpecializations />
       <Process />
       <Projects />

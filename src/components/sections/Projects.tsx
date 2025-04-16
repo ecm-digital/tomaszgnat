@@ -1,9 +1,21 @@
+
 import { FaArrowRight } from 'react-icons/fa';
 import { NavLink } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { Smartphone, ShoppingCart, Banknote, Heart, Phone, LayoutGrid, Gauge, Zap, CheckCircle, Clock, BarChart2, Users } from 'lucide-react';
+import { 
+  Smartphone, ShoppingCart, Banknote, Heart, Phone, LayoutGrid, 
+  Gauge, Zap, CheckCircle, Clock, BarChart2, Users, ChevronLeft, ChevronRight 
+} from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { 
+  Carousel, 
+  CarouselContent, 
+  CarouselItem, 
+  CarouselNext, 
+  CarouselPrevious 
+} from '@/components/ui/carousel';
+import { Card, CardContent } from '@/components/ui/card';
 
 interface ProjectProps {
   title: string;
@@ -21,14 +33,14 @@ const FeaturedProject = ({ title, description, client, roles, results, resultIco
   const { t } = useLanguage();
   
   return (
-    <div className="mb-24">
-      <div className={`flex flex-col ${isReversed ? 'md:flex-row-reverse' : 'md:flex-row'} mb-12`}>
-        <div className="md:w-1/2 md:px-8 mb-8 md:mb-0">
-          <div className="bg-blue-50 p-1 rounded-lg">
-            <img src={imageSrc} alt={title} className="rounded-lg w-full" />
+    <div className="mb-20">
+      <div className={`flex flex-col ${isReversed ? 'md:flex-row-reverse' : 'md:flex-row'} mb-12 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300`}>
+        <div className="md:w-1/2 md:px-0 mb-0">
+          <div className="bg-blue-50 p-1 rounded-none">
+            <img src={imageSrc} alt={title} className="w-full h-full object-cover aspect-video" />
           </div>
         </div>
-        <div className="md:w-1/2">
+        <div className="md:w-1/2 p-8 bg-white">
           <h3 className="text-2xl font-semibold mb-4">{title}</h3>
           <p className="text-gray-700 mb-6">{description}</p>
           
@@ -84,17 +96,19 @@ const SmallProject = ({ title, description, imageSrc, caseStudyUrl }: SmallProje
   const { t } = useLanguage();
   
   return (
-    <div className="bg-white rounded-lg shadow-md overflow-hidden project-card transform transition-transform duration-300 hover:-translate-y-2 hover:shadow-xl">
-      <img src={imageSrc} alt={title} className="w-full h-48 object-cover" />
-      <div className="p-6">
+    <Card className="h-full overflow-hidden project-card transform transition-transform duration-300 hover:-translate-y-2 hover:shadow-xl">
+      <div className="aspect-video overflow-hidden bg-blue-50">
+        <img src={imageSrc} alt={title} className="w-full h-full object-cover" />
+      </div>
+      <CardContent className="p-6">
         <h4 className="font-semibold text-lg mb-2">{title}</h4>
-        <p className="text-gray-600 mb-4">{description}</p>
-        <NavLink to={caseStudyUrl} className="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center">
+        <p className="text-gray-600 mb-4 line-clamp-3">{description}</p>
+        <NavLink to={caseStudyUrl} className="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center mt-auto">
           {t('projects.viewMore')}
           <FaArrowRight className="ml-2 w-4 h-4" />
         </NavLink>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   );
 };
 
@@ -299,19 +313,27 @@ const Projects = () => {
       });
 
   return (
-    <section id="projekty" className="section py-20">
+    <section id="projekty" className="section py-20 bg-gray-50">
       <div className="container mx-auto px-6">
-        <h2 className="section-title text-3xl font-bold mb-12 relative after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-[60px] after:h-[3px] after:bg-blue-600">{t('projects.title')}</h2>
+        <h2 className="section-title text-3xl font-bold mb-12 relative after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-[60px] after:h-[3px] after:bg-blue-600">
+          {t('projects.title')}
+        </h2>
         
-        {featuredProjects.map((project, index) => (
-          <FeaturedProject key={index} {...project} />
-        ))}
+        <div className="bg-white rounded-xl p-10 shadow-sm mb-16">
+          <h3 className="text-2xl font-semibold mb-8 text-center">
+            {t('projects.featured.title')}
+          </h3>
+          
+          {featuredProjects.map((project, index) => (
+            <FeaturedProject key={index} {...project} />
+          ))}
+        </div>
         
-        <div className="text-center mt-8">
-          <h3 className="text-xl font-semibold mb-8">{t('projects.more')}</h3>
+        <div className="mt-16">
+          <h3 className="text-2xl font-semibold mb-8 text-center">{t('projects.more')}</h3>
           
           <div className="mb-10">
-            <ToggleGroup type="single" value={activeFilter} onValueChange={(value) => value && setActiveFilter(value)} className="justify-center">
+            <ToggleGroup type="single" value={activeFilter} onValueChange={(value) => value && setActiveFilter(value)} className="justify-center flex-wrap">
               <ToggleGroupItem value={getFilterValue("wszystkie")} aria-label="Show all projects" className="flex items-center gap-2">
                 <LayoutGrid className="h-4 w-4" />
                 <span>{t('projects.filter.all')}</span>
@@ -339,11 +361,31 @@ const Projects = () => {
             </ToggleGroup>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {filteredProjects.map((project, index) => (
-              <SmallProject key={index} {...project} />
-            ))}
-          </div>
+          {filteredProjects.length > 0 ? (
+            <Carousel
+              opts={{ 
+                align: "start",
+                loop: true
+              }}
+              className="w-full"
+            >
+              <CarouselContent className="-ml-2 md:-ml-4">
+                {filteredProjects.map((project, index) => (
+                  <CarouselItem key={index} className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3">
+                    <SmallProject {...project} />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <div className="flex justify-center mt-8 gap-4">
+                <CarouselPrevious className="static translate-y-0 h-10 w-10" />
+                <CarouselNext className="static translate-y-0 h-10 w-10" />
+              </div>
+            </Carousel>
+          ) : (
+            <div className="text-center py-10 text-gray-500">
+              {t('projects.noResults')}
+            </div>
+          )}
         </div>
       </div>
     </section>
