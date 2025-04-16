@@ -7,6 +7,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import CaseStudy from "./pages/CaseStudy";
+import BankAppCaseStudy from "./pages/BankAppCaseStudy";
+import TransplantCaseStudy from "./pages/TransplantCaseStudy";
 
 const queryClient = new QueryClient();
 
@@ -19,6 +21,8 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/case-study" element={<CaseStudy />} />
+          <Route path="/bank-app-case-study" element={<BankAppCaseStudy />} />
+          <Route path="/transplant-case-study" element={<TransplantCaseStudy />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

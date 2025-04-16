@@ -1,3 +1,4 @@
+
 import { FaArrowRight } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
@@ -107,7 +108,8 @@ const Projects = () => {
         "Zwiększone zaangażowanie: Spójny wygląd i optymalizacja zwiększają satysfakcję pracowników"
       ],
       imageSrc: "https://static.wixstatic.com/media/9522e3_6536a470dd164b8bbeb80e44928a95a9~mv2.png",
-      isReversed: true
+      isReversed: true,
+      caseStudyUrl: "/bank-app-case-study"
     },
     {
       title: "System zarządzania transplantacjami",
@@ -121,7 +123,8 @@ const Projects = () => {
         "Usprawnione doświadczenie użytkownika: Feedback użytkowników został zintegrowany, tworząc bardziej intuicyjny interfejs"
       ],
       imageSrc: "https://static.wixstatic.com/media/9522e3_a5925c31f9bb4a3ea962533aad777543~mv2.png",
-      isReversed: false
+      isReversed: false,
+      caseStudyUrl: "/transplant-case-study"
     }
   ];
 
