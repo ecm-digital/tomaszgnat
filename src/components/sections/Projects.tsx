@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
 import { NavLink } from 'react-router-dom';
@@ -279,6 +280,13 @@ const Projects = () => {
       imageSrc: "https://static.wixstatic.com/media/9522e3_02324cb9e24f490c975b49c0375cc0c1~mv2.png",
       caseStudyUrl: "/pos-system-case-study",
       category: "e-commerce"
+    },
+    {
+      title: t('projects.featured.transplant.title'),
+      description: t('projects.featured.transplant.description'),
+      imageSrc: "https://static.wixstatic.com/media/9522e3_a5925c31f9bb4a3ea962533aad777543~mv2.png",
+      caseStudyUrl: "/transplant-case-study",
+      category: "ochrona zdrowia"
     },
     {
       title: t('projects.small.autism.title'),
