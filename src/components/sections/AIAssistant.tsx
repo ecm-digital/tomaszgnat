@@ -1,9 +1,8 @@
-
+import React, { useState } from 'react';
 import { Bot, Search, MessageSquare, Star, Compass, FileText, MonitorSmartphone, Settings } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useState } from 'react';
 import AIChat from '../ai/AIChat';
 import DesignTipsGenerator from '../ai/DesignTipsGenerator';
 import ProjectAnalysis from '../ai/ProjectAnalysis';
@@ -387,46 +386,6 @@ const AIAssistant = () => {
                     onClick={() => handleFeatureClick(feature)}
                   />
                 ))}
-              </div>
-            </div>
-            
-            <div className="bg-white rounded-lg shadow-md p-8 mb-8">
-              <h3 className="text-2xl font-bold mb-6 text-center">{benefitsTitle}</h3>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div>
-                  <h4 className="text-xl font-semibold mb-4 flex items-center">
-                    <span className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center mr-3">
-                      <span className="text-indigo-600 font-bold">1</span>
-                    </span>
-                    {forRecruitment}
-                  </h4>
-                  <ul className="space-y-3">
-                    {recruitmentBenefits.map((benefit, index) => (
-                      <li key={index} className="flex items-start">
-                        <span className="text-green-500 mr-2">✓</span>
-                        <span>{benefit}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                
-                <div>
-                  <h4 className="text-xl font-semibold mb-4 flex items-center">
-                    <span className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center mr-3">
-                      <span className="text-indigo-600 font-bold">2</span>
-                    </span>
-                    {forClients}
-                  </h4>
-                  <ul className="space-y-3">
-                    {clientBenefits.map((benefit, index) => (
-                      <li key={index} className="flex items-start">
-                        <span className="text-green-500 mr-2">✓</span>
-                        <span>{benefit}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
               </div>
             </div>
           </>
