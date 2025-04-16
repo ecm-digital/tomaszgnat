@@ -10,10 +10,10 @@ interface ProjectProps {
   results: string[];
   imageSrc: string;
   isReversed?: boolean;
-  caseStudyUrl?: string;
+  caseStudyUrl: string;
 }
 
-const FeaturedProject = ({ title, description, client, roles, results, imageSrc, isReversed = false, caseStudyUrl = "#" }: ProjectProps) => (
+const FeaturedProject = ({ title, description, client, roles, results, imageSrc, isReversed = false, caseStudyUrl }: ProjectProps) => (
   <div className="mb-24">
     <div className={`flex flex-col ${isReversed ? 'md:flex-row-reverse' : 'md:flex-row'} mb-12`}>
       <div className="md:w-1/2 md:px-8 mb-8 md:mb-0">
@@ -63,10 +63,10 @@ interface SmallProjectProps {
   title: string;
   description: string;
   imageSrc: string;
-  caseStudyUrl?: string;
+  caseStudyUrl: string;
 }
 
-const SmallProject = ({ title, description, imageSrc, caseStudyUrl = "#" }: SmallProjectProps) => (
+const SmallProject = ({ title, description, imageSrc, caseStudyUrl }: SmallProjectProps) => (
   <div className="bg-white rounded-lg shadow-md overflow-hidden project-card transform transition-transform duration-300 hover:-translate-y-2 hover:shadow-xl">
     <img src={imageSrc} alt={title} className="w-full h-48 object-cover" />
     <div className="p-6">
