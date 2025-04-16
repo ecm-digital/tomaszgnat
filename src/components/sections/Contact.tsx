@@ -9,6 +9,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useToast } from "@/hooks/use-toast";
+import { Check, Send, Loader2 } from "lucide-react";
 import {
   Form,
   FormControl,
@@ -35,7 +37,7 @@ interface ContactCardProps {
 }
 
 const ContactCard = ({ icon, title, link, href }: ContactCardProps) => (
-  <div className="bg-white bg-opacity-10 p-6 rounded-lg hover-lift">
+  <div className="bg-white bg-opacity-10 p-6 rounded-lg hover-lift transition-all duration-300 hover:bg-opacity-15 hover:shadow-lg">
     <div className="text-white mb-4 text-3xl flex justify-center icon-container">
       {icon}
     </div>
@@ -52,7 +54,7 @@ const ContactCard = ({ icon, title, link, href }: ContactCardProps) => (
 const Contact = () => {
   const { t } = useLanguage();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
+  const { toast } = useToast();
   
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -67,18 +69,30 @@ const Contact = () => {
   const onSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
     
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    console.log("Form submitted:", data);
-    setIsSubmitting(false);
-    setIsSuccess(true);
-    form.reset();
-    
-    // Reset success message after 3 seconds
-    setTimeout(() => {
-      setIsSuccess(false);
-    }, 3000);
+    try {
+      // Simulate form submission
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      
+      console.log("Form submitted:", data);
+      
+      toast({
+        title: t('contact.form.successTitle') || "Message sent successfully!",
+        description: t('contact.form.successDescription') || "We'll get back to you as soon as possible.",
+        variant: "default",
+      });
+      
+      form.reset();
+    } catch (error) {
+      console.error("Form submission error:", error);
+      
+      toast({
+        title: t('contact.form.errorTitle') || "Something went wrong",
+        description: t('contact.form.errorDescription') || "Please try again later.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
   
   const contactMethods = [
@@ -111,7 +125,7 @@ const Contact = () => {
             <p className="text-lg md:text-xl mb-0 animate-fade-in max-w-3xl mx-auto" style={{ animationDelay: '100ms' }}>{t('contact.description')}</p>
           </div>
           
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             {contactMethods.map((method, index) => (
               <ContactCard
                 key={index}
@@ -123,15 +137,15 @@ const Contact = () => {
             ))}
           </div>
           
-          <div className="bg-white bg-opacity-10 rounded-xl p-6 md:p-8 backdrop-blur-sm">
+          <div className="bg-white bg-opacity-10 rounded-xl p-6 md:p-8 backdrop-blur-sm shadow-lg">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               <div className="flex flex-col justify-center">
                 <h3 className="text-2xl md:text-3xl font-bold mb-4">{t('contact.formTitle') || "Send us a message"}</h3>
-                <p className="mb-6">{t('contact.formDescription') || "Feel free to reach out with any questions or project inquiries. We'll get back to you as soon as possible."}</p>
+                <p className="mb-6 text-blue-100">{t('contact.formDescription') || "Feel free to reach out with any questions or project inquiries. We'll get back to you as soon as possible."}</p>
                 
-                <div className="hidden lg:block">
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className="bg-white bg-opacity-20 rounded-full w-10 h-10 flex items-center justify-center flex-shrink-0">
+                <div className="hidden lg:block space-y-6">
+                  <div className="flex items-center gap-4 group transition-all duration-300 hover:bg-white hover:bg-opacity-10 p-3 rounded-lg cursor-pointer">
+                    <div className="bg-white bg-opacity-20 rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0 group-hover:bg-opacity-30 transition-all duration-300">
                       <FaLocationArrow className="text-white" />
                     </div>
                     <div>
@@ -140,8 +154,8 @@ const Contact = () => {
                     </div>
                   </div>
                   
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className="bg-white bg-opacity-20 rounded-full w-10 h-10 flex items-center justify-center flex-shrink-0">
+                  <div className="flex items-center gap-4 group transition-all duration-300 hover:bg-white hover:bg-opacity-10 p-3 rounded-lg cursor-pointer">
+                    <div className="bg-white bg-opacity-20 rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0 group-hover:bg-opacity-30 transition-all duration-300">
                       <FaEnvelope className="text-white" />
                     </div>
                     <div>
@@ -150,8 +164,8 @@ const Contact = () => {
                     </div>
                   </div>
                   
-                  <div className="flex items-center gap-4">
-                    <div className="bg-white bg-opacity-20 rounded-full w-10 h-10 flex items-center justify-center flex-shrink-0">
+                  <div className="flex items-center gap-4 group transition-all duration-300 hover:bg-white hover:bg-opacity-10 p-3 rounded-lg cursor-pointer">
+                    <div className="bg-white bg-opacity-20 rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0 group-hover:bg-opacity-30 transition-all duration-300">
                       <FaPhone className="text-white" />
                     </div>
                     <div>
@@ -172,9 +186,13 @@ const Contact = () => {
                           name="name"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-gray-700">{t('contact.form.name') || "Name"}</FormLabel>
+                              <FormLabel className="text-gray-700 font-medium">{t('contact.form.name') || "Name"}</FormLabel>
                               <FormControl>
-                                <Input placeholder="John Doe" {...field} />
+                                <Input 
+                                  placeholder="John Doe" 
+                                  {...field} 
+                                  className="border-gray-200 focus:border-blue-500" 
+                                />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -186,9 +204,14 @@ const Contact = () => {
                           name="email"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-gray-700">{t('contact.form.email') || "Email"}</FormLabel>
+                              <FormLabel className="text-gray-700 font-medium">{t('contact.form.email') || "Email"}</FormLabel>
                               <FormControl>
-                                <Input placeholder="john@example.com" {...field} />
+                                <Input 
+                                  placeholder="john@example.com" 
+                                  {...field} 
+                                  className="border-gray-200 focus:border-blue-500" 
+                                  type="email" 
+                                />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -201,9 +224,13 @@ const Contact = () => {
                         name="subject"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-gray-700">{t('contact.form.subject') || "Subject"}</FormLabel>
+                            <FormLabel className="text-gray-700 font-medium">{t('contact.form.subject') || "Subject"}</FormLabel>
                             <FormControl>
-                              <Input placeholder="Project Inquiry" {...field} />
+                              <Input 
+                                placeholder="Project Inquiry" 
+                                {...field} 
+                                className="border-gray-200 focus:border-blue-500" 
+                              />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -215,11 +242,11 @@ const Contact = () => {
                         name="message"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-gray-700">{t('contact.form.message') || "Message"}</FormLabel>
+                            <FormLabel className="text-gray-700 font-medium">{t('contact.form.message') || "Message"}</FormLabel>
                             <FormControl>
                               <Textarea 
                                 placeholder="Tell us about your project..." 
-                                className="min-h-[120px]" 
+                                className="min-h-[120px] border-gray-200 focus:border-blue-500" 
                                 {...field} 
                               />
                             </FormControl>
@@ -232,26 +259,20 @@ const Contact = () => {
                         <Button 
                           type="submit" 
                           disabled={isSubmitting}
-                          className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3"
+                          className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 transition-all duration-300 hover:shadow-lg"
                         >
                           {isSubmitting ? (
-                            <span className="flex items-center gap-2">
-                              <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                              </svg>
+                            <span className="flex items-center justify-center gap-2">
+                              <Loader2 className="h-4 w-4 animate-spin" />
                               {t('contact.form.sending') || "Sending..."}
                             </span>
                           ) : (
-                            t('contact.form.submit') || "Send Message"
+                            <span className="flex items-center justify-center gap-2">
+                              <Send className="h-4 w-4" />
+                              {t('contact.form.submit') || "Send Message"}
+                            </span>
                           )}
                         </Button>
-                        
-                        {isSuccess && (
-                          <div className="mt-4 p-3 bg-green-100 text-green-700 rounded-lg text-center">
-                            {t('contact.form.success') || "Message sent successfully! We'll be in touch soon."}
-                          </div>
-                        )}
                       </div>
                     </form>
                   </Form>
