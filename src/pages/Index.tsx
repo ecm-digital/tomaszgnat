@@ -7,10 +7,9 @@ import Expertise from "../components/sections/Expertise";
 import Process from "../components/sections/Process";
 import Projects from "../components/sections/Projects";
 import Testimonials from "../components/sections/Testimonials";
-import Clients from "../components/sections/Clients";
-import Contact from "../components/sections/Contact";
 import Services from "../components/sections/Services";
 import IndustrySpecializations from "../components/sections/IndustrySpecializations";
+import Contact from "../components/sections/Contact";
 import { useEffect } from "react";
 
 const Index = () => {
@@ -48,7 +47,7 @@ const Index = () => {
       <Process />
       <Projects />
       <Testimonials />
-      <Clients />
+      {/* Removed Clients section */}
       <Contact />
       <Footer />
     </div>
@@ -56,3 +55,4 @@ const Index = () => {
 };
 
 export default Index;
+
