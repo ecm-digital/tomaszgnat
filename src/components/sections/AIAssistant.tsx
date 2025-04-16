@@ -151,44 +151,44 @@ const AIAssistant = () => {
   ] : [
     {
       icon: <Search className="w-6 h-6" />,
-      title: "Analiza projektu",
-      description: "Opisz swój projekt, a AI przeanalizuje jego potrzeby i zaproponuje najlepsze rozwiązania.",
+      title: "Analiza Twojego Projektu",
+      description: "Cześć! Opowiedz mi o swoim projekcie, a ja pomogę Ci odkryć ukryte możliwości i rozwiązania, które sprawią, że Twój produkt będzie naprawdę wyjątkowy.",
       status: 'available' as const
     },
     {
       icon: <MessageSquare className="w-6 h-6" />,
-      title: "Czat z asystentem",
-      description: "Zadawaj pytania dotyczące projektowania UX/UI, procesu discovery lub doświadczeń z podobnych projektów.",
+      title: "Asystent Rozmowy",
+      description: "Masz pytania dotyczące projektowania, procesu discovery lub chcesz poznać moje doświadczenia? Jestem tu, aby Ci pomóc! Razem znajdziemy najlepsze rozwiązania.",
       status: 'available' as const
     },
     {
       icon: <Star className="w-6 h-6" />,
-      title: "Wskazówki projektowe",
-      description: "Otrzymaj spersonalizowane wskazówki projektowe dopasowane do Twoich specyficznych potrzeb i wymagań projektu.",
+      title: "Indywidualne Wskazówki Projektowe",
+      description: "Potrzebujesz profesjonalnej porady? Przygotowałem specjalne wskazówki dopasowane dokładnie do Twoich potrzeb i wyzwań projektowych.",
       status: 'available' as const
     },
     {
       icon: <Compass className="w-6 h-6" />,
       title: "AI Portfolio Navigator",
-      description: "Interaktywny system rekomendacji projektów, który pyta odwiedzających o ich branżę, wyzwania i cele, analizuje ich potrzeby i poleca najlepiej dopasowane case studies z portfolio.",
+      description: "Jeszcze niedostępne, ale już szykujemy rewolucyjne narzędzie, które pomoże Ci odkryć idealne case studies z mojego portfolio!",
       status: 'coming-soon' as const
     },
     {
       icon: <FileText className="w-6 h-6" />,
-      title: "AI Design Brief Generator",
-      description: "Zaawansowane narzędzie do tworzenia profesjonalnych briefów projektowych, przeprowadzające klienta przez serię pytań i automatycznie generujące kompleksowy brief.",
+      title: "Generator Briefów Projektowych",
+      description: "Wkrótce uruchomię narzędzie, które przeprowadzi Cię przez proces tworzenia profesjonalnego briefu projektowego – kompleksowo i bez stresu!",
       status: 'coming-soon' as const
     },
     {
       icon: <MonitorSmartphone className="w-6 h-6" />,
-      title: "Design AI Advisor",
-      description: "Innowacyjne narzędzie analizy interfejsów pozwalające użytkownikom przesłać zrzuty ekranu ich produktów i otrzymać automatyczną analizę UX/UI z rekomendacjami ulepszeń.",
+      title: "Doradca Designu AI",
+      description: "Niedługo udostępnię narzędzie, które pozwoli Ci przesłać zrzut ekranu i otrzymać natychmiastową, profesjonalną analizę UX/UI.",
       status: 'coming-soon' as const
     },
     {
       icon: <Settings className="w-6 h-6" />,
-      title: "AI Offer Configurator",
-      description: "Personalizowany konfigurator oferty współpracy, który zbiera informacje o projekcie klienta i dynamicznie generuje spersonalizowaną ofertę z szacunkowym zakresem prac.",
+      title: "Konfigurator Ofert AI",
+      description: "Przygotowuję zaawansowane narzędzie, które po rozmowie z Tobą, automatycznie stworzy spersonalizowaną ofertę współpracy.",
       status: 'coming-soon' as const
     }
   ];
@@ -230,8 +230,10 @@ const AIAssistant = () => {
     <section id="ai-assistant" className="section py-20 bg-gray-50">
       <div className="container mx-auto px-6">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold mb-4">{title}</h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">{subtitle}</p>
+          <h2 className="text-3xl font-bold mb-4">Moi Asystenci AI</h2>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            Twoi osobistni pomocnicy w świecie designu i innowacji
+          </p>
         </div>
         
         {activeTab === 'none' && showFeatures ? (
