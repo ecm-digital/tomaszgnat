@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
 import { NavLink } from 'react-router-dom';
@@ -6,7 +5,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { 
   Smartphone, ShoppingCart, Banknote, Heart, Phone, LayoutGrid, 
   Gauge, Zap, CheckCircle, Clock, BarChart2, Users, ChevronLeft, ChevronRight, 
-  TabletSmartphone, Printer, Briefcase
+  TabletSmartphone, Printer, Briefcase, Brain, Pills, Glasses, Home, Globe, Dumbbell
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { 
@@ -94,8 +93,6 @@ interface SmallProjectProps {
 }
 
 const SmallProject = ({ title, description, imageSrc, caseStudyUrl }: SmallProjectProps) => {
-  const { t } = useLanguage();
-  
   return (
     <Card className="h-full overflow-hidden project-card transform transition-transform duration-300 hover:-translate-y-2 hover:shadow-xl">
       <div className="aspect-video overflow-hidden bg-blue-50">
@@ -103,11 +100,7 @@ const SmallProject = ({ title, description, imageSrc, caseStudyUrl }: SmallProje
       </div>
       <CardContent className="p-6">
         <h4 className="font-semibold text-lg mb-2">{title}</h4>
-        <p className="text-gray-600 mb-4 line-clamp-3">{description}</p>
-        <NavLink to={caseStudyUrl} className="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center mt-auto">
-          {t('projects.viewMore')}
-          <FaArrowRight className="ml-2 w-4 h-4" />
-        </NavLink>
+        <p className="text-gray-600 mb-4">{description}</p>
       </CardContent>
     </Card>
   );
@@ -290,42 +283,42 @@ const Projects = () => {
     {
       title: t('projects.small.autism.title'),
       description: t('projects.small.autism.description'),
-      imageSrc: "https://images.unsplash.com/photo-1498050108023-c5249f4df085",
+      imageSrc: "https://images.unsplash.com/photo-1488751045188-3c55bbf9a3fa?q=80&w=2070",
       caseStudyUrl: "/autism-app-case-study",
       category: "osobiste"
     },
     {
       title: t('projects.small.supplements.title'),
       description: t('projects.small.supplements.description'),
-      imageSrc: "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7",
+      imageSrc: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=2070",
       caseStudyUrl: "/supplements-app-case-study",
       category: "osobiste"
     },
     {
       title: t('projects.small.smartglasses.title'),
       description: t('projects.small.smartglasses.description'),
-      imageSrc: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6",
+      imageSrc: "https://images.unsplash.com/photo-1527264935190-1401c51b5bbc?q=80&w=2070",
       caseStudyUrl: "/smartglasses-store-case-study",
       category: "osobiste"
     },
     {
       title: t('projects.small.realestate.title'),
       description: t('projects.small.realestate.description'),
-      imageSrc: "https://images.unsplash.com/photo-1460925895917-afdab827c52f",
+      imageSrc: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=2073",
       caseStudyUrl: "/realestate-website-case-study",
       category: "osobiste"
     },
     {
       title: t('projects.small.digital.title'),
       description: t('projects.small.digital.description'),
-      imageSrc: "https://images.unsplash.com/photo-1483058712412-4245e9b90334",
+      imageSrc: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070",
       caseStudyUrl: "/digital-agency-website-case-study",
       category: "osobiste"
     },
     {
       title: t('projects.small.workout.title'),
       description: t('projects.small.workout.description'),
-      imageSrc: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158",
+      imageSrc: "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2070",
       caseStudyUrl: "/workout-app-case-study",
       category: "osobiste"
     }
