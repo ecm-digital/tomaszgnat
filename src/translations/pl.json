@@ -1,4 +1,3 @@
-
 {
   "nav.home": "Strona główna",
   "nav.about": "O mnie",
@@ -64,8 +63,8 @@
   "projects.small.mobile.description": "Projektowanie aplikacji mobilnej do zarządzania logistyką i dostawami w czasie rzeczywistym dla firmy transportowej.",
   "projects.small.telecom.title": "System konfiguracji usług telekomunikacyjnych",
   "projects.small.telecom.description": "Projektowanie interfejsu dla systemu konfiguracji i zarządzania usługami telekomunikacyjnymi dla klientów biznesowych.",
-  "projects.small.mobileapp.title": "Aplikacja mobilna bankowa",
-  "projects.small.mobileapp.description": "Stworzenie nowoczesnej aplikacji bankowej z naciskiem na przyjazny interfejs użytkownika, bezpieczne transakcje i funkcje zarządzania finansami osobistymi.",
+  "projects.small.mobileapp.title": "Mobilna Aplikacja Kodeksu Postępowania",
+  "projects.small.mobileapp.description": "Projektowanie kompleksowej aplikacji mobilnej dla pracowników, która umożliwia łatwy dostęp i zrozumienie kodeksu postępowania firmy, zapewniając przestrzeganie standardów etycznych.",
   "projects.small.pos.title": "Interfejs systemu POS",
   "projects.small.pos.description": "Projektowanie intuicyjnego interfejsu systemu sprzedaży detalicznej, który poprawia efektywność obsługi klientów i zapewnia kompleksową analitykę sprzedaży.",
   "ai.timeline.title": "Interaktywny Timeline AI",

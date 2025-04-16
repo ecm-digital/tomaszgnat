@@ -1,4 +1,3 @@
-
 {
   "nav.home": "Home",
   "nav.about": "About me",
@@ -64,8 +63,8 @@
   "projects.small.mobile.description": "Designing a mobile application for managing logistics and deliveries in real time for a transport company.",
   "projects.small.telecom.title": "Telecom Services Configuration System",
   "projects.small.telecom.description": "Designing an interface for a configuration and management system for telecommunications services for business customers.",
-  "projects.small.mobileapp.title": "Mobile Banking Application",
-  "projects.small.mobileapp.description": "Creating a modern mobile banking application with focus on user-friendly interface, secure transactions and personal finance management features.",
+  "projects.small.mobileapp.title": "Mobile Code of Conduct Application",
+  "projects.small.mobileapp.description": "Designing a comprehensive mobile application for employees to easily access and understand the company's code of conduct, ensuring compliance and ethical standards are readily available.",
   "projects.small.pos.title": "POS System Interface",
   "projects.small.pos.description": "Designing an intuitive point-of-sale system interface for retail businesses that improves checkout efficiency and provides comprehensive sales analytics.",
   "ai.timeline.title": "Interactive AI Timeline",

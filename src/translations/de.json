@@ -1,4 +1,3 @@
-
 {
   "nav.home": "Startseite",
   "nav.about": "Über mich",
@@ -64,8 +63,8 @@
   "projects.small.mobile.description": "Gestaltung einer mobilen Anwendung zur Verwaltung von Logistik und Lieferungen in Echtzeit für ein Transportunternehmen.",
   "projects.small.telecom.title": "Konfigurationssystem für Telekommunikationsdienste",
   "projects.small.telecom.description": "Gestaltung einer Benutzeroberfläche für ein Konfigurations- und Verwaltungssystem für Telekommunikationsdienste für Geschäftskunden.",
-  "projects.small.mobileapp.title": "Mobile Banking-Anwendung",
-  "projects.small.mobileapp.description": "Entwicklung einer modernen mobilen Banking-Anwendung mit Fokus auf benutzerfreundliche Oberfläche, sichere Transaktionen und Funktionen zur Verwaltung persönlicher Finanzen.",
+  "projects.small.mobileapp.title": "Mobile Verhaltenskodex-Anwendung",
+  "projects.small.mobileapp.description": "Entwicklung einer umfassenden mobilen Anwendung für Mitarbeiter, die einen einfachen Zugang und ein besseres Verständnis des Verhaltenskodex des Unternehmens ermöglicht und die Einhaltung ethischer Standards sicherstellt.",
   "projects.small.pos.title": "POS-System-Benutzeroberfläche",
   "projects.small.pos.description": "Gestaltung einer intuitiven Kassensystem-Benutzeroberfläche für Einzelhandelsunternehmen, die die Effizienz des Kassenvorgangs verbessert und umfassende Verkaufsanalysen bietet.",
   "ai.timeline.title": "Interaktive KI-Zeitleiste",

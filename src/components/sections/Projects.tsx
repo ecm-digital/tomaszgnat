@@ -302,7 +302,7 @@ const Projects = () => {
       title: t('projects.small.mobileapp.title'),
       description: t('projects.small.mobileapp.description'),
       imageSrc: "https://static.wixstatic.com/media/9522e3_6536a470dd164b8bbeb80e44928a95a9~mv2.png",
-      caseStudyUrl: "/mobile-banking-case-study",
+      caseStudyUrl: "/mobile-code-of-conduct-case-study",
       category: "mobilne"
     },
     {

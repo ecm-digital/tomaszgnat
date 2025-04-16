@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -43,6 +42,7 @@ const App = () => (
             <Route path="/telecom-config-case-study" element={<CaseStudy />} />
             <Route path="/ai-assistant" element={<AIAssistantPage />} />
             <Route path="/ai-features" element={<AIAssistantPage />} />
+            <Route path="/mobile-code-of-conduct-case-study" element={<CaseStudy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
