@@ -10,23 +10,23 @@ const AIAssistantPage = () => {
   const { language } = useLanguage();
   
   const pageTitle = language === 'en' 
-    ? "AI & ChatGPT Assistant" 
+    ? "AI Assistant" 
     : language === 'de' 
-      ? "KI & ChatGPT-Assistent" 
-      : "Asystent AI & ChatGPT";
+      ? "KI-Assistent" 
+      : "Asystent AI";
 
   const pageDescription = language === 'en'
-    ? "Interactive AI assistant with ChatGPT integration for UX/UI design and discovery process"
+    ? "Interactive AI assistant for UX/UI design and discovery process"
     : language === 'de'
-      ? "Interaktiver KI-Assistent mit ChatGPT-Integration für UX/UI-Design und Discovery-Prozess"
-      : "Interaktywny asystent AI z integracją ChatGPT do projektowania UX/UI i procesu discovery";
+      ? "Interaktiver KI-Assistent für UX/UI-Design und Discovery-Prozess"
+      : "Interaktywny asystent AI do projektowania UX/UI i procesu discovery";
 
   return (
     <div className="bg-white">
       <Helmet>
         <title>{pageTitle} | Tomasz Gnat</title>
         <meta name="description" content={pageDescription} />
-        <meta name="keywords" content="ChatGPT, OpenAI, AI Assistant, UX/UI Design, Project Analysis" />
+        <meta name="keywords" content="AI Assistant, UX/UI Design, Project Analysis" />
       </Helmet>
       <Header />
       <div className="pt-24 pb-10 bg-gray-50">

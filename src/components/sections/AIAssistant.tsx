@@ -1,5 +1,5 @@
 
-import { Bot, Search, MessageSquare, Star, Sparkles } from 'lucide-react';
+import { Bot, Search, MessageSquare, Star } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -7,7 +7,6 @@ import { useState } from 'react';
 import AIChat from '../ai/AIChat';
 import DesignTipsGenerator from '../ai/DesignTipsGenerator';
 import ProjectAnalysis from '../ai/ProjectAnalysis';
-import OpenAIChat from '../ai/OpenAIChat';
 
 interface AssistantCardProps {
   icon: React.ReactNode;
@@ -37,7 +36,7 @@ const AssistantCard = ({ icon, title, description, onClick }: AssistantCardProps
 
 const AIAssistant = () => {
   const { language } = useLanguage();
-  const [activeTab, setActiveTab] = useState<'none' | 'analysis' | 'chat' | 'tips' | 'openai'>('none');
+  const [activeTab, setActiveTab] = useState<'none' | 'analysis' | 'chat' | 'tips'>('none');
   
   const features = language === 'en' ? [
     {
@@ -54,11 +53,6 @@ const AIAssistant = () => {
       icon: <Star className="w-6 h-6" />,
       title: "Design tips",
       description: "Get personalized design tips tailored to your specific needs and project requirements."
-    },
-    {
-      icon: <Sparkles className="w-6 h-6" />,
-      title: "ChatGPT Assistant",
-      description: "Enhanced AI assistant powered by OpenAI's GPT to provide more advanced insights and suggestions."
     }
   ] : language === 'de' ? [
     {
@@ -75,11 +69,6 @@ const AIAssistant = () => {
       icon: <Star className="w-6 h-6" />,
       title: "Design-Tipps",
       description: "Erhalten Sie personalisierte Design-Tipps, die auf Ihre spezifischen Bedürfnisse und Projektanforderungen zugeschnitten sind."
-    },
-    {
-      icon: <Sparkles className="w-6 h-6" />,
-      title: "ChatGPT-Assistent",
-      description: "Erweiterter KI-Assistent, der von OpenAIs GPT angetrieben wird, um fortschrittlichere Einblicke und Vorschläge zu liefern."
     }
   ] : [
     {
@@ -96,11 +85,6 @@ const AIAssistant = () => {
       icon: <Star className="w-6 h-6" />,
       title: "Wskazówki projektowe",
       description: "Otrzymaj spersonalizowane wskazówki projektowe dopasowane do Twoich specyficznych potrzeb i wymagań projektu."
-    },
-    {
-      icon: <Sparkles className="w-6 h-6" />,
-      title: "Asystent ChatGPT",
-      description: "Zaawansowany asystent AI oparty na GPT od OpenAI, dostarczający bardziej zaawansowanych spostrzeżeń i sugestii."
     }
   ];
 
@@ -126,7 +110,6 @@ const AIAssistant = () => {
     if (index === 0) setActiveTab('analysis');
     else if (index === 1) setActiveTab('chat');
     else if (index === 2) setActiveTab('tips');
-    else if (index === 3) setActiveTab('openai');
     else setActiveTab('none');
   };
 
@@ -139,7 +122,7 @@ const AIAssistant = () => {
         </div>
         
         {activeTab === 'none' ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
             {features.map((feature, index) => (
               <AssistantCard
                 key={index}
@@ -154,8 +137,7 @@ const AIAssistant = () => {
           <div className="max-w-3xl mx-auto mb-12">
             {activeTab === 'analysis' ? <ProjectAnalysis /> : 
              activeTab === 'chat' ? <AIChat /> : 
-             activeTab === 'tips' ? <DesignTipsGenerator /> :
-             <OpenAIChat />}
+             <DesignTipsGenerator />}
             
             <div className="mt-8 text-center">
               <Button 
