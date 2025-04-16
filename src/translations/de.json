@@ -1,3 +1,4 @@
+
 {
   "nav.home": "Startseite",
   "nav.about": "Über mich",
@@ -62,5 +63,9 @@
   "projects.small.mobile.title": "Mobile Lieferverwaltungs-App",
   "projects.small.mobile.description": "Gestaltung einer mobilen Anwendung zur Verwaltung von Logistik und Lieferungen in Echtzeit für ein Transportunternehmen.",
   "projects.small.telecom.title": "Konfigurationssystem für Telekommunikationsdienste",
-  "projects.small.telecom.description": "Gestaltung einer Benutzeroberfläche für ein Konfigurations- und Verwaltungssystem für Telekommunikationsdienste für Geschäftskunden."
+  "projects.small.telecom.description": "Gestaltung einer Benutzeroberfläche für ein Konfigurations- und Verwaltungssystem für Telekommunikationsdienste für Geschäftskunden.",
+  "ai.timeline.title": "Interaktive KI-Zeitleiste",
+  "ai.timeline.description": "Interaktive Zeitleiste Ihrer Karriere, die KI nutzt, um detaillierte Beschreibungen von Projekten, Fähigkeiten und Erfahrungen basierend auf Benutzerfragen zu generieren.",
+  "ai.simulator.title": "Design-Prozess-Simulator",
+  "ai.simulator.description": "Interaktive Simulation Ihres Designprozesses, bei der Kunden/Recruiter eine vereinfachte Version der Zusammenarbeit mit Ihnen an einem hypothetischen Projekt durchlaufen können, wobei KI Antworten und Ergebnisse generiert."
 }

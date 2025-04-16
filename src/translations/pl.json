@@ -1,3 +1,4 @@
+
 {
   "nav.home": "Strona główna",
   "nav.about": "O mnie",
@@ -62,5 +63,9 @@
   "projects.small.mobile.title": "Aplikacja mobilna do zarządzania dostawami",
   "projects.small.mobile.description": "Projektowanie aplikacji mobilnej do zarządzania logistyką i dostawami w czasie rzeczywistym dla firmy transportowej.",
   "projects.small.telecom.title": "System konfiguracji usług telekomunikacyjnych",
-  "projects.small.telecom.description": "Projektowanie interfejsu dla systemu konfiguracji i zarządzania usługami telekomunikacyjnymi dla klientów biznesowych."
+  "projects.small.telecom.description": "Projektowanie interfejsu dla systemu konfiguracji i zarządzania usługami telekomunikacyjnymi dla klientów biznesowych.",
+  "ai.timeline.title": "Interaktywny Timeline AI",
+  "ai.timeline.description": "Interaktywna oś czasu Twojej kariery, która wykorzystuje AI do generowania szczegółowych opisów projektów, umiejętności i doświadczeń na podstawie pytań użytkownika.",
+  "ai.simulator.title": "Symulator procesu projektowego",
+  "ai.simulator.description": "Interaktywna symulacja Twojego procesu projektowego, gdzie klienci/rekruterzy mogą przejść przez uproszczoną wersję pracy z Tobą nad hipotetycznym projektem, z AI generującym odpowiedzi i rezultaty."
 }

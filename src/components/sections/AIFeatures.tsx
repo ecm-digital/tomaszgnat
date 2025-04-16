@@ -7,7 +7,9 @@ import {
   Compass, 
   FileText, 
   MonitorSmartphone, 
-  Settings
+  Settings,
+  Clock,
+  Play
 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -75,6 +77,18 @@ const AIFeatures = () => {
       path: '/ai-assistant'
     },
     {
+      icon: <Clock className="w-6 h-6" />,
+      title: "Interactive AI Timeline",
+      description: "Interactive timeline of your career that uses AI to generate detailed descriptions of projects, skills, and experiences based on user questions.",
+      status: 'coming-soon' as const
+    },
+    {
+      icon: <Play className="w-6 h-6" />,
+      title: "Design Process Simulator",
+      description: "Interactive simulation of your design process where clients/recruiters can go through a simplified version of working with you on a hypothetical project, with AI generating responses and results.",
+      status: 'coming-soon' as const
+    },
+    {
       icon: <Compass className="w-6 h-6" />,
       title: "AI Portfolio Navigator",
       description: "Interactive recommendation system that analyzes visitors' needs and recommends the most relevant case studies from the portfolio.",
@@ -107,6 +121,18 @@ const AIFeatures = () => {
       path: '/ai-assistant'
     },
     {
+      icon: <Clock className="w-6 h-6" />,
+      title: "Interaktive KI-Zeitleiste",
+      description: "Interaktive Zeitleiste Ihrer Karriere, die KI nutzt, um detaillierte Beschreibungen von Projekten, Fähigkeiten und Erfahrungen basierend auf Benutzerfragen zu generieren.",
+      status: 'coming-soon' as const
+    },
+    {
+      icon: <Play className="w-6 h-6" />,
+      title: "Design-Prozess-Simulator", 
+      description: "Interaktive Simulation Ihres Designprozesses, bei der Kunden/Recruiter eine vereinfachte Version der Zusammenarbeit mit Ihnen an einem hypothetischen Projekt durchlaufen können, wobei KI Antworten und Ergebnisse generiert.",
+      status: 'coming-soon' as const
+    },
+    {
       icon: <Compass className="w-6 h-6" />,
       title: "KI-Portfolio-Navigator",
       description: "Interaktives Empfehlungssystem, das die Bedürfnisse der Besucher analysiert und die relevantesten Fallstudien aus dem Portfolio empfiehlt.",
@@ -137,6 +163,18 @@ const AIFeatures = () => {
       description: "Inteligentny asystent widoczny w prawym dolnym rogu strony, który pomaga odwiedzającym uzyskać odpowiedzi na pytania o usługi, otrzymać rekomendacje, umówić konsultację i pogłębić wiedzę o procesie pracy.",
       status: 'available' as const,
       path: '/ai-assistant'
+    },
+    {
+      icon: <Clock className="w-6 h-6" />,
+      title: "Interaktywny Timeline AI",
+      description: "Interaktywna oś czasu Twojej kariery, która wykorzystuje AI do generowania szczegółowych opisów projektów, umiejętności i doświadczeń na podstawie pytań użytkownika.",
+      status: 'coming-soon' as const
+    },
+    {
+      icon: <Play className="w-6 h-6" />,
+      title: "Symulator procesu projektowego",
+      description: "Interaktywna symulacja Twojego procesu projektowego, gdzie klienci/rekruterzy mogą przejść przez uproszczoną wersję pracy z Tobą nad hipotetycznym projektem, z AI generującym odpowiedzi i rezultaty.",
+      status: 'coming-soon' as const
     },
     {
       icon: <Compass className="w-6 h-6" />,

@@ -1,3 +1,4 @@
+
 {
   "nav.home": "Home",
   "nav.about": "About me",
@@ -62,5 +63,9 @@
   "projects.small.mobile.title": "Mobile Delivery Management App",
   "projects.small.mobile.description": "Designing a mobile application for managing logistics and deliveries in real time for a transport company.",
   "projects.small.telecom.title": "Telecom Services Configuration System",
-  "projects.small.telecom.description": "Designing an interface for a configuration and management system for telecommunications services for business customers."
+  "projects.small.telecom.description": "Designing an interface for a configuration and management system for telecommunications services for business customers.",
+  "ai.timeline.title": "Interactive AI Timeline",
+  "ai.timeline.description": "Interactive timeline of your career that uses AI to generate detailed descriptions of projects, skills, and experiences based on user questions.",
+  "ai.simulator.title": "Design Process Simulator",
+  "ai.simulator.description": "Interactive simulation of your design process where clients/recruiters can go through a simplified version of working with you on a hypothetical project, with AI generating responses and results."
 }
