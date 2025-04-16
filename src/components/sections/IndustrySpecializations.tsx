@@ -1,23 +1,27 @@
 
 import React from 'react';
-import { Building, ShoppingBag, Activity, DollarSign, Monitor, Rocket } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { AspectRatio } from '@/components/ui/aspect-ratio';
 
 interface IndustryCardProps {
-  icon: React.ReactNode;
+  imageSrc: string;
   title: string;
   description: string;
 }
 
-const IndustryCard = ({ icon, title, description }: IndustryCardProps) => {
+const IndustryCard = ({ imageSrc, title, description }: IndustryCardProps) => {
   return (
     <Card className="border-none shadow-md hover:shadow-lg transition-shadow duration-300">
       <CardContent className="p-6">
-        <div className="w-12 h-12 rounded-full bg-purple-50 flex items-center justify-center mb-4">
-          <div className="text-purple-600">
-            {icon}
-          </div>
+        <div className="mb-4">
+          <AspectRatio ratio={16/9} className="bg-gray-100 rounded overflow-hidden">
+            <img 
+              src={imageSrc} 
+              alt={title}
+              className="w-full h-full object-cover"
+            />
+          </AspectRatio>
         </div>
         <h3 className="text-xl font-semibold mb-3">{title}</h3>
         <p className="text-gray-600">{description}</p>
@@ -31,94 +35,94 @@ const IndustrySpecializations = () => {
   
   const industries = language === 'en' ? [
     {
-      icon: <Building className="w-6 h-6" />,
+      imageSrc: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=350&auto=format&fit=crop",
       title: "Banking & Finance",
       description: "I design intuitive banking and financial applications that simplify complex processes. I help financial institutions deliver transparent and secure digital experiences for customers."
     },
     {
-      icon: <ShoppingBag className="w-6 h-6" />,
+      imageSrc: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=500&h=350&auto=format&fit=crop",
       title: "E-commerce & Retail",
       description: "I create engaging B2B and B2C shopping platforms that increase conversion and customer loyalty. By streamlining purchasing paths and management processes, I help increase revenue."
     },
     {
-      icon: <Activity className="w-6 h-6" />,
+      imageSrc: "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?w=500&h=350&auto=format&fit=crop",
       title: "Healthcare",
       description: "I design medical systems and health applications that improve the experiences of patients and medical staff. My solutions streamline information flow and care coordination."
     },
     {
-      icon: <DollarSign className="w-6 h-6" />,
+      imageSrc: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=500&h=350&auto=format&fit=crop",
       title: "Fintech",
       description: "I create modern fintech solutions that combine innovation with security. I help startups and financial companies bring breakthrough digital products to market."
     },
     {
-      icon: <Monitor className="w-6 h-6" />,
+      imageSrc: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=500&h=350&auto=format&fit=crop", 
       title: "SaaS & B2B Platforms",
       description: "I design complex B2B systems and partner portals that increase business collaboration efficiency. My solutions optimize processes and improve user experiences."
     },
     {
-      icon: <Rocket className="w-6 h-6" />,
+      imageSrc: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=350&auto=format&fit=crop",
       title: "Startups & Innovation",
       description: "I help startups define and validate their products. Through rapid prototyping and iterative testing, I support the development of innovative solutions and acquiring first users."
     }
   ] : language === 'de' ? [
     {
-      icon: <Building className="w-6 h-6" />,
+      imageSrc: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=350&auto=format&fit=crop",
       title: "Banking & Finanzen",
       description: "Ich gestalte intuitive Bank- und Finanzanwendungen, die komplexe Prozesse vereinfachen. Ich helfe Finanzinstituten, transparente und sichere digitale Erlebnisse für Kunden bereitzustellen."
     },
     {
-      icon: <ShoppingBag className="w-6 h-6" />,
+      imageSrc: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=500&h=350&auto=format&fit=crop",
       title: "E-Commerce & Einzelhandel",
       description: "Ich erstelle ansprechende B2B- und B2C-Einkaufsplattformen, die Konversionen und Kundenbindung steigern. Durch die Optimierung von Kaufpfaden und Managementprozessen helfe ich, den Umsatz zu steigern."
     },
     {
-      icon: <Activity className="w-6 h-6" />,
+      imageSrc: "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?w=500&h=350&auto=format&fit=crop",
       title: "Gesundheitswesen",
       description: "Ich gestalte medizinische Systeme und Gesundheitsanwendungen, die die Erfahrungen von Patienten und medizinischem Personal verbessern. Meine Lösungen optimieren den Informationsfluss und die Koordination der Pflege."
     },
     {
-      icon: <DollarSign className="w-6 h-6" />,
+      imageSrc: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=500&h=350&auto=format&fit=crop",
       title: "Fintech",
       description: "Ich erstelle moderne Fintech-Lösungen, die Innovation mit Sicherheit verbinden. Ich helfe Startups und Finanzunternehmen, bahnbrechende digitale Produkte auf den Markt zu bringen."
     },
     {
-      icon: <Monitor className="w-6 h-6" />,
+      imageSrc: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=500&h=350&auto=format&fit=crop",
       title: "SaaS & B2B-Plattformen",
       description: "Ich gestalte komplexe B2B-Systeme und Partnerportale, die die Effizienz der Geschäftszusammenarbeit steigern. Meine Lösungen optimieren Prozesse und verbessern Benutzererfahrungen."
     },
     {
-      icon: <Rocket className="w-6 h-6" />,
+      imageSrc: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=350&auto=format&fit=crop",
       title: "Startups & Innovation",
       description: "Ich helfe Startups, ihre Produkte zu definieren und zu validieren. Durch schnelles Prototyping und iteratives Testen unterstütze ich die Entwicklung innovativer Lösungen und die Gewinnung erster Benutzer."
     }
   ] : [
     {
-      icon: <Building className="w-6 h-6" />,
+      imageSrc: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=350&auto=format&fit=crop",
       title: "Bankowość i Finanse",
       description: "Projektuję intuicyjne aplikacje bankowe i finansowe, które upraszczają złożone procesy. Pomagam instytucjom finansowym dostarczać przejrzyste i bezpieczne doświadczenia cyfrowe dla klientów."
     },
     {
-      icon: <ShoppingBag className="w-6 h-6" />,
+      imageSrc: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=500&h=350&auto=format&fit=crop",
       title: "E-commerce i Retail",
       description: "Tworzę angażujące platformy zakupowe B2B i B2C, które zwiększają konwersję i lojalność klientów. Usprawniając ścieżki zakupowe i procesy zarządzania, pomagam zwiększać przychody."
     },
     {
-      icon: <Activity className="w-6 h-6" />,
+      imageSrc: "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?w=500&h=350&auto=format&fit=crop",
       title: "Ochrona Zdrowia",
       description: "Projektuję systemy medyczne i aplikacje zdrowotne, które poprawiają doświadczenia pacjentów i personelu medycznego. Moje rozwiązania usprawniają przepływ informacji i koordynację opieki."
     },
     {
-      icon: <DollarSign className="w-6 h-6" />,
+      imageSrc: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=500&h=350&auto=format&fit=crop",
       title: "Fintech",
       description: "Tworzę nowoczesne rozwiązania fintech, które łączą innowacyjność z bezpieczeństwem. Pomagam startupom i firmom finansowym wprowadzać na rynek przełomowe produkty cyfrowe."
     },
     {
-      icon: <Monitor className="w-6 h-6" />,
+      imageSrc: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=500&h=350&auto=format&fit=crop",
       title: "SaaS i Platformy B2B",
       description: "Projektuję złożone systemy B2B i portale partnerskie, które zwiększają efektywność współpracy biznesowej. Moje rozwiązania optymalizują procesy i poprawiają doświadczenia użytkowników."
     },
     {
-      icon: <Rocket className="w-6 h-6" />,
+      imageSrc: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&h=350&auto=format&fit=crop",
       title: "Startupy i Innowacje",
       description: "Pomagam startupom definiować i walidować ich produkty. Poprzez szybkie prototypowanie i iteracyjne testowanie, wspieram rozwój innowacyjnych rozwiązań i zdobywanie pierwszych użytkowników."
     }
@@ -142,7 +146,7 @@ const IndustrySpecializations = () => {
           {industries.map((industry, index) => (
             <IndustryCard
               key={index}
-              icon={industry.icon}
+              imageSrc={industry.imageSrc}
               title={industry.title}
               description={industry.description}
             />
