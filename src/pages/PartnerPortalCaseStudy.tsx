@@ -1,4 +1,3 @@
-
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Card, CardContent } from "@/components/ui/card";
 import Header from "../components/layout/Header";
@@ -194,13 +193,6 @@ const PartnerPortalCaseStudy = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">
               <div>
-                <div className="rounded-lg overflow-hidden mb-6">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_4a940095fee64439b2c933537095a3f0~mv2.png" 
-                    alt="Nowy dashboard portalu partnerskiego" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">Personalizowany dashboard</h3>
                 <p className="text-gray-700">
                   Zaprojektowałem personalizowany dashboard, który prezentuje najważniejsze informacje i akcje dostosowane do specyfiki konkretnego partnera i jego relacji z firmą.
@@ -208,13 +200,6 @@ const PartnerPortalCaseStudy = () => {
               </div>
               
               <div>
-                <div className="rounded-lg overflow-hidden mb-6 bg-blue-50">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_19a9e75937a949eb874690852d4a7bb9~mv2.png" 
-                    alt="System zarządzania zamówieniami" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">Uproszczony system zamówień</h3>
                 <p className="text-gray-700">
                   Zoptymalizowałem proces składania i zarządzania zamówieniami, redukując liczbę kroków potrzebnych do realizacji typowych zadań i wprowadzając intuicyjne wskaźniki statusu.
@@ -224,13 +209,6 @@ const PartnerPortalCaseStudy = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">
               <div>
-                <div className="rounded-lg overflow-hidden mb-6 bg-blue-50">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_f095698e771c4c3481f939784b398608~mv2.png" 
-                    alt="Panel analityczny" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">Zaawansowana analityka</h3>
                 <p className="text-gray-700">
                   Wprowadziłem nowe narzędzia analityczne, które umożliwiają partnerom lepsze śledzenie wyników sprzedaży, trendów rynkowych i efektywności działań marketingowych.
@@ -238,13 +216,6 @@ const PartnerPortalCaseStudy = () => {
               </div>
               
               <div>
-                <div className="rounded-lg overflow-hidden mb-6 bg-blue-50">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_02324cb9e24f490c975b49c0375cc0c1~mv2.png" 
-                    alt="Mobilny dostęp" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">Pełna responsywność</h3>
                 <p className="text-gray-700">
                   Zaprojektowałem interfejs, który doskonale działa na wszystkich urządzeniach - od komputerów stacjonarnych po smartfony, umożliwiając partnerom efektywną pracę niezależnie od lokalizacji.

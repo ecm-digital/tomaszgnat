@@ -1,4 +1,3 @@
-
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Card, CardContent } from "@/components/ui/card";
 import Header from "../components/layout/Header";
@@ -294,13 +293,6 @@ const CaseStudy = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">
               <div>
-                <div className="rounded-lg overflow-hidden mb-6">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_02324cb9e24f490c975b49c0375cc0c1~mv2.png" 
-                    alt="Nowy interfejs konfiguracji" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">Uproszczony interfejs użytkownika</h3>
                 <p className="text-gray-700">
                   Zaprojektowałem przejrzysty, nowoczesny interfejs z intuicyjnymi kontrolkami i jasną hierarchią wizualną. Zastosowałem karty dla różnych sekcji konfiguracji, co pozwoliło użytkownikom łatwiej nawigować przez proces.
@@ -308,13 +300,6 @@ const CaseStudy = () => {
               </div>
               
               <div>
-                <div className="rounded-lg overflow-hidden mb-6 bg-blue-50">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_6536a470dd164b8bbeb80e44928a95a9~mv2.png" 
-                    alt="Przewodnik konfiguracji krok po kroku" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">Przewodnik krok po kroku</h3>
                 <p className="text-gray-700">
                   Zaimplementowałem podejście krok po kroku, które prowadzi użytkowników przez złożony proces konfiguracji, z jasnym wskazaniem aktualnego postępu i pozostałych zadań.
@@ -324,13 +309,6 @@ const CaseStudy = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">
               <div>
-                <div className="rounded-lg overflow-hidden mb-6 bg-blue-50">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_a5925c31f9bb4a3ea962533aad777543~mv2.png" 
-                    alt="System walidacji w czasie rzeczywistym" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">Walidacja w czasie rzeczywistym</h3>
                 <p className="text-gray-700">
                   Dodałem system walidacji, który natychmiast informuje użytkowników o potencjalnych błędach w konfiguracji, zanim zostaną one zapisane. Wyraźne komunikaty błędów wyjaśniają problem i sugerują rozwiązania.
@@ -338,13 +316,6 @@ const CaseStudy = () => {
               </div>
               
               <div>
-                <div className="rounded-lg overflow-hidden mb-6 bg-blue-50">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_4a940095fee64439b2c933537095a3f0~mv2.png" 
-                    alt="Wizualizacja połączeń" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">Wizualizacja połączeń</h3>
                 <p className="text-gray-700">
                   Stworzyłem interaktywną wizualizację, która pokazuje, jak różne komponenty systemu łączą się ze sobą, co pomogło użytkownikom lepiej zrozumieć wpływ ich konfiguracji na całość systemu.
