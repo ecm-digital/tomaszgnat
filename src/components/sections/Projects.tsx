@@ -1,5 +1,9 @@
+
 import { FaArrowRight } from 'react-icons/fa';
 import { Link, NavLink } from 'react-router-dom';
+import { useState } from 'react';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { Smartphone, ShoppingCart, Banknote, Heart, Phone, LayoutGrid } from 'lucide-react';
 
 interface ProjectProps {
   title: string;
@@ -63,6 +67,7 @@ interface SmallProjectProps {
   description: string;
   imageSrc: string;
   caseStudyUrl: string;
+  category: string;
 }
 
 const SmallProject = ({ title, description, imageSrc, caseStudyUrl }: SmallProjectProps) => (
@@ -80,6 +85,8 @@ const SmallProject = ({ title, description, imageSrc, caseStudyUrl }: SmallProje
 );
 
 const Projects = () => {
+  const [activeFilter, setActiveFilter] = useState("wszystkie");
+  
   const featuredProjects = [
     {
       title: "System konfiguracji urządzeń radiowych",
@@ -133,21 +140,63 @@ const Projects = () => {
       title: "Portal dla partnerów firmy",
       description: "Redesign portalu dla partnerów firmy z branży retail, skupiający się na poprawie doświadczenia użytkownika i uproszczeniu procesów biznesowych.",
       imageSrc: "https://static.wixstatic.com/media/9522e3_4a940095fee64439b2c933537095a3f0~mv2.png",
-      caseStudyUrl: "/partner-portal-case-study"
+      caseStudyUrl: "/partner-portal-case-study",
+      category: "e-commerce"
     },
     {
       title: "E-commerce B2B",
       description: "Projektowanie platformy e-commerce B2B dla firmy z branży elektrotechnicznej, ze szczególnym uwzględnieniem złożonych procesów zamawiania i relacji B2B.",
       imageSrc: "https://static.wixstatic.com/media/9522e3_19a9e75937a949eb874690852d4a7bb9~mv2.png",
-      caseStudyUrl: "/ecommerce-b2b-case-study"
+      caseStudyUrl: "/ecommerce-b2b-case-study",
+      category: "e-commerce"
     },
     {
       title: "System zarządzania e-commerce",
       description: "Projektowanie systemu backoffice do zarządzania platformą e-commerce, z naciskiem na efektywność operacyjną i intuicyjny interfejs dla pracowników.",
       imageSrc: "https://static.wixstatic.com/media/9522e3_f095698e771c4c3481f939784b398608~mv2.png",
-      caseStudyUrl: "/ecommerce-management-case-study"
+      caseStudyUrl: "/ecommerce-management-case-study",
+      category: "e-commerce"
+    },
+    {
+      title: "Aplikacja bankowa dla klientów indywidualnych",
+      description: "Projekt interfejsu aplikacji bankowej z nowoczesnymi funkcjami zarządzania finansami osobistymi i intuicyjną nawigacją.",
+      imageSrc: "https://static.wixstatic.com/media/9522e3_02324cb9e24f490c975b49c0375cc0c1~mv2.png",
+      caseStudyUrl: "/banking-app-case-study",
+      category: "bankowość"
+    },
+    {
+      title: "System monitorowania zdrowia pacjentów",
+      description: "Projektowanie platformy do monitorowania parametrów zdrowotnych pacjentów z przewlekłymi chorobami, z naciskiem na dostępność i łatwość użycia.",
+      imageSrc: "https://static.wixstatic.com/media/9522e3_a5925c31f9bb4a3ea962533aad777543~mv2.png",
+      caseStudyUrl: "/healthcare-monitoring-case-study",
+      category: "ochrona zdrowia"
+    },
+    {
+      title: "Aplikacja mobilna do zarządzania dostawami",
+      description: "Projektowanie aplikacji mobilnej do zarządzania logistyką i dostawami w czasie rzeczywistym dla firmy transportowej.",
+      imageSrc: "https://static.wixstatic.com/media/9522e3_6536a470dd164b8bbeb80e44928a95a9~mv2.png",
+      caseStudyUrl: "/logistics-app-case-study",
+      category: "mobilne"
+    },
+    {
+      title: "System konfiguracji usług telekomunikacyjnych",
+      description: "Projektowanie interfejsu dla systemu konfiguracji i zarządzania usługami telekomunikacyjnymi dla klientów biznesowych.",
+      imageSrc: "https://static.wixstatic.com/media/9522e3_f095698e771c4c3481f939784b398608~mv2.png",
+      caseStudyUrl: "/telecom-config-case-study",
+      category: "telekomunikacja"
     }
   ];
+
+  const filteredProjects = activeFilter === "wszystkie" 
+    ? smallProjects 
+    : smallProjects.filter(project => {
+        if (activeFilter === "e-commerce") return project.category === "e-commerce";
+        if (activeFilter === "bankowość") return project.category === "bankowość";
+        if (activeFilter === "ochrona zdrowia") return project.category === "ochrona zdrowia";
+        if (activeFilter === "mobilne") return project.category === "mobilne";
+        if (activeFilter === "telekomunikacja") return project.category === "telekomunikacja";
+        return true;
+      });
 
   return (
     <section id="projekty" className="section py-20">
@@ -162,8 +211,39 @@ const Projects = () => {
         {/* More Projects */}
         <div className="text-center mt-8">
           <h3 className="text-xl font-semibold mb-8">Więcej projektów</h3>
+          
+          {/* Project Filters */}
+          <div className="mb-10">
+            <ToggleGroup type="single" value={activeFilter} onValueChange={(value) => value && setActiveFilter(value)} className="justify-center">
+              <ToggleGroupItem value="wszystkie" aria-label="Pokaż wszystkie projekty" className="flex items-center gap-2">
+                <LayoutGrid className="h-4 w-4" />
+                <span>Wszystkie</span>
+              </ToggleGroupItem>
+              <ToggleGroupItem value="e-commerce" aria-label="Pokaż projekty e-commerce" className="flex items-center gap-2">
+                <ShoppingCart className="h-4 w-4" />
+                <span>E-commerce</span>
+              </ToggleGroupItem>
+              <ToggleGroupItem value="bankowość" aria-label="Pokaż projekty bankowe" className="flex items-center gap-2">
+                <Banknote className="h-4 w-4" />
+                <span>Bankowość</span>
+              </ToggleGroupItem>
+              <ToggleGroupItem value="ochrona zdrowia" aria-label="Pokaż projekty ochrony zdrowia" className="flex items-center gap-2">
+                <Heart className="h-4 w-4" />
+                <span>Ochrona zdrowia</span>
+              </ToggleGroupItem>
+              <ToggleGroupItem value="mobilne" aria-label="Pokaż projekty mobilne" className="flex items-center gap-2">
+                <Smartphone className="h-4 w-4" />
+                <span>Mobilne</span>
+              </ToggleGroupItem>
+              <ToggleGroupItem value="telekomunikacja" aria-label="Pokaż projekty telekomunikacyjne" className="flex items-center gap-2">
+                <Phone className="h-4 w-4" />
+                <span>Telekomunikacja</span>
+              </ToggleGroupItem>
+            </ToggleGroup>
+          </div>
+          
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {smallProjects.map((project, index) => (
+            {filteredProjects.map((project, index) => (
               <SmallProject key={index} {...project} />
             ))}
           </div>
