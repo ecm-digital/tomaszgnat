@@ -1,4 +1,3 @@
-
 import React, { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
@@ -10,33 +9,44 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 
-// Mock OpenAI API response - in a real app, this would call the actual OpenAI API
 const getOpenAIResponse = async (message: string, apiKey: string): Promise<string> => {
-  return new Promise((resolve, reject) => {
-    // Simulate API delay
-    setTimeout(() => {
-      // Simple mock response based on message content
-      if (!apiKey) {
-        reject(new Error("API key is required"));
-        return;
-      }
-      
-      const lowerMessage = message.toLowerCase();
-      
-      if (lowerMessage.includes('design') || lowerMessage.includes('ux') || lowerMessage.includes('ui')) {
-        resolve("Based on current UX/UI best practices, I recommend focusing on simplicity and user-centered design. Consider conducting user research to validate your assumptions and iterate based on feedback. Remember that good design solves problems rather than just looking beautiful.");
-      } else if (lowerMessage.includes('project') || lowerMessage.includes('development')) {
-        resolve("For your project development, I recommend breaking down the work into smaller, manageable tasks. Consider using agile methodologies to iterate quickly and get feedback early. Don't forget to document your process and decisions for future reference.");
-      } else if (lowerMessage.includes('portfolio') || lowerMessage.includes('showcase')) {
-        resolve("When building your portfolio, focus on showcasing the process behind your work, not just the final product. Include case studies that highlight the problems you solved, your approach, and the outcomes. This will demonstrate your critical thinking and problem-solving abilities to potential clients or employers.");
-      } else {
-        resolve("I understand your question about " + message.substring(0, 20) + "... As an AI assistant, I can help with UX/UI design questions, project planning, portfolio development, and more. Could you provide more specific details about what you're looking for?");
-      }
-    }, 1500);
-  });
+  try {
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: 'gpt-4o-mini',
+        messages: [
+          {
+            role: 'system',
+            content: 'Jesteś asystentem AI specjalizującym się w UX/UI design i strategii produktowej. Odpowiadaj fachowo i precyzyjnie, bazując na swojej wiedzy i doświadczeniu Tomasza Gnata w zakresie projektowania.'
+          },
+          {
+            role: 'user',
+            content: message
+          }
+        ],
+        temperature: 0.7,
+        max_tokens: 1000,
+      }),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.error?.message || 'Błąd podczas komunikacji z API');
+    }
+
+    const data = await response.json();
+    return data.choices[0].message.content;
+  } catch (error) {
+    console.error('Błąd API OpenAI:', error);
+    throw error;
+  }
 };
 
-// Message interface
 interface Message {
   id: string;
   content: string;
@@ -53,12 +63,10 @@ const OpenAIChat: React.FC = () => {
   const [apiKey, setApiKey] = useState('');
   const [isApiKeyDialogOpen, setIsApiKeyDialogOpen] = useState(false);
   
-  // Auto-scroll to bottom of messages
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages]);
   
-  // Placeholder translations
   const placeholderText = language === 'en' 
     ? "Type your message here..." 
     : language === 'de' 
@@ -101,7 +109,6 @@ const OpenAIChat: React.FC = () => {
       ? "Geben Sie Ihren OpenAI API-Schlüssel ein, um erweiterte KI-Funktionen zu aktivieren. Ihr Schlüssel wird lokal gespeichert und niemals an unsere Server gesendet."
       : "Wprowadź swój klucz API OpenAI, aby odblokować zaawansowane funkcje AI. Twój klucz jest przechowywany lokalnie i nigdy nie jest wysyłany na nasze serwery.";
   
-  // Add initial message on component mount
   useEffect(() => {
     if (messages.length === 0) {
       setMessages([{
@@ -112,12 +119,10 @@ const OpenAIChat: React.FC = () => {
       }]);
     }
     
-    // Check if API key is in local storage
     const storedApiKey = localStorage.getItem('openai-api-key');
     if (storedApiKey) {
       setApiKey(storedApiKey);
     } else {
-      // Show dialog if no API key is found
       setIsApiKeyDialogOpen(true);
     }
   }, [language]);
@@ -154,7 +159,6 @@ const OpenAIChat: React.FC = () => {
       return;
     }
     
-    // Add user message
     const userMessage: Message = {
       id: Date.now().toString(),
       content: newMessage,
@@ -167,7 +171,6 @@ const OpenAIChat: React.FC = () => {
     setIsLoading(true);
     
     try {
-      // Get AI response
       const response = await getOpenAIResponse(newMessage, apiKey);
       
       const aiMessage: Message = {
@@ -292,7 +295,6 @@ const OpenAIChat: React.FC = () => {
         </CardFooter>
       </Card>
       
-      {/* API Key Dialog */}
       <Dialog open={isApiKeyDialogOpen} onOpenChange={setIsApiKeyDialogOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
