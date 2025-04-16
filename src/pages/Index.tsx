@@ -1,4 +1,3 @@
-
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 import Hero from "../components/sections/Hero";
@@ -6,14 +5,12 @@ import About from "../components/sections/About";
 import Expertise from "../components/sections/Expertise";
 import Process from "../components/sections/Process";
 import Projects from "../components/sections/Projects";
-import Testimonials from "../components/sections/Testimonials";
 import Services from "../components/sections/Services";
 import IndustrySpecializations from "../components/sections/IndustrySpecializations";
 import Contact from "../components/sections/Contact";
 import { useEffect } from "react";
 
 const Index = () => {
-  // Smooth scroll function for anchor links
   useEffect(() => {
     const handleAnchorClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
@@ -46,8 +43,6 @@ const Index = () => {
       <IndustrySpecializations />
       <Process />
       <Projects />
-      <Testimonials />
-      {/* Removed Clients section */}
       <Contact />
       <Footer />
     </div>
@@ -55,4 +50,3 @@ const Index = () => {
 };
 
 export default Index;
-
