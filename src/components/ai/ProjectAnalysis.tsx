@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { toast } from '@/components/ui/sonner';
-import { Loader2, Search } from 'lucide-react';
+import { Loader2, Search, LightbulbIcon, MousePointerSquareDashed } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 // Mock API function for project analysis
@@ -94,6 +94,33 @@ const ProjectAnalysis: React.FC = () => {
       setIsAnalyzing(false);
     }
   };
+
+  // Example prompts for each language
+  const examplePrompts = {
+    en: [
+      "I need to redesign an e-commerce website selling handmade crafts. The current site has high bounce rates and poor conversion. Target audience is 25-45 year old craft enthusiasts.",
+      "We're building a mobile app for a healthcare provider that allows patients to schedule appointments, view test results and communicate with doctors. Main users will be patients of all ages."
+    ],
+    de: [
+      "Ich muss eine E-Commerce-Website für handgefertigte Produkte neu gestalten. Die aktuelle Seite hat hohe Absprungraten und schlechte Konversion. Zielgruppe sind 25-45-jährige Kunsthandwerk-Enthusiasten.",
+      "Wir entwickeln eine mobile App für einen Gesundheitsdienstleister, die es Patienten ermöglicht, Termine zu vereinbaren, Testergebnisse einzusehen und mit Ärzten zu kommunizieren. Hauptnutzer werden Patienten aller Altersgruppen sein."
+    ],
+    pl: [
+      "Potrzebuję przeprojektować stronę e-commerce sprzedającą ręcznie robione rękodzieło. Obecna strona ma wysokie współczynniki odrzuceń i słabą konwersję. Grupa docelowa to entuzjaści rękodzieła w wieku 25-45 lat.",
+      "Budujemy aplikację mobilną dla dostawcy usług medycznych, która umożliwia pacjentom umawianie wizyt, przeglądanie wyników badań i komunikację z lekarzami. Głównymi użytkownikami będą pacjenci w różnym wieku."
+    ]
+  };
+
+  const exampleButtonText = {
+    en: ["Example 1", "Example 2"],
+    de: ["Beispiel 1", "Beispiel 2"],
+    pl: ["Przykład 1", "Przykład 2"]
+  };
+
+  const loadExample = (index: number) => {
+    const languageKey = language as keyof typeof examplePrompts;
+    setProjectDescription(examplePrompts[languageKey][index]);
+  };
   
   const placeholderText = language === 'en'
     ? "Describe your project, goals, and requirements..."
@@ -119,6 +146,12 @@ const ProjectAnalysis: React.FC = () => {
       ? "Analyseergebnisse"
       : "Wyniki analizy");
 
+  const examplesLabel = language === 'en'
+    ? "Try an example:"
+    : (language === 'de'
+      ? "Versuchen Sie ein Beispiel:"
+      : "Wypróbuj przykład:");
+
   return (
     <Card className="w-full shadow-lg hover:shadow-xl transition-shadow duration-300">
       <CardHeader className="bg-green-600 text-white rounded-t-lg">
@@ -138,6 +171,27 @@ const ProjectAnalysis: React.FC = () => {
               className="w-full min-h-[150px]"
             />
           </div>
+          
+          <div className="flex items-center gap-2 mb-4">
+            <span className="text-sm text-gray-600">{examplesLabel}</span>
+            <div className="flex gap-2">
+              {exampleButtonText[language as keyof typeof exampleButtonText].map((text, index) => (
+                <Button 
+                  key={index}
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="flex items-center gap-1"
+                  onClick={() => loadExample(index)}
+                  disabled={isAnalyzing}
+                >
+                  <LightbulbIcon className="h-4 w-4" />
+                  {text}
+                </Button>
+              ))}
+            </div>
+          </div>
+          
           <Button 
             type="submit" 
             disabled={isAnalyzing} 
