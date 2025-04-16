@@ -8,6 +8,7 @@ import Process from "../components/sections/Process";
 import Projects from "../components/sections/Projects";
 import IndustrySpecializations from "../components/sections/IndustrySpecializations";
 import Contact from "../components/sections/Contact";
+import Freelance from "../components/sections/Freelance";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -95,6 +96,7 @@ const Index = () => {
       <IndustrySpecializations />
       <Process />
       <Projects />
+      <Freelance />
       <Contact />
       <Footer />
     </div>
