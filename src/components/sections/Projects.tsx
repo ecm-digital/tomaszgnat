@@ -1,4 +1,3 @@
-
 import { FaArrowRight } from 'react-icons/fa';
 import { NavLink } from 'react-router-dom';
 import { useState, useEffect } from 'react';
@@ -124,7 +123,6 @@ const Projects = () => {
     return pl;
   };
   
-  // Update the activeFilter based on language
   useEffect(() => {
     if (language === 'en') setActiveFilter("all");
     else if (language === 'de') setActiveFilter("alle");
@@ -153,7 +151,7 @@ const Projects = () => {
               "Gesteigerte Effizienz: Konfigurationszeit um 40% reduziert",
               "Fehlerreduzierung: Konfigurationsfehler um 65% verringert",
               "Verbesserte Benutzererfahrung: 92% Benutzerzufriedenheit",
-              "Optimierte Arbeitsabläufe: Intuitive Schritt-für-Schritt-Konfigurationsanleitung"
+              "Optimierte Arbeitsabläufe: Intuicyjne Schritt-für-Schritt-Konfigurationsanleitung"
             ]
           : [
               "Zwiększona efektywność: Skrócenie czasu konfiguracji o 40%",
@@ -164,7 +162,7 @@ const Projects = () => {
       resultIcons: [<Clock className="w-5 h-5" />, <CheckCircle className="w-5 h-5" />, <Users className="w-5 h-5" />, <Zap className="w-5 h-5" />],
       imageSrc: "https://static.wixstatic.com/media/9522e3_02324cb9e24f490c975b49c0375cc0c1~mv2.png",
       isReversed: false,
-      caseStudyUrl: "/case-study"
+      caseStudyUrl: "/radio-case-study"
     },
     {
       title: t('projects.featured.bank.title'),

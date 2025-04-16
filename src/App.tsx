@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -29,13 +28,13 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/case-study" element={<CaseStudy />} />
+            <Route path="/radio-case-study" element={<CaseStudy />} />
             <Route path="/bank-app-case-study" element={<BankAppCaseStudy />} />
             <Route path="/transplant-case-study" element={<TransplantCaseStudy />} />
             <Route path="/partner-portal-case-study" element={<PartnerPortalCaseStudy />} />
             <Route path="/ecommerce-b2b-case-study" element={<EcommerceB2BCaseStudy />} />
             <Route path="/ecommerce-management-case-study" element={<EcommerceManagementCaseStudy />} />
             <Route path="/ai-assistant" element={<AIAssistantPage />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
