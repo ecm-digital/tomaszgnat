@@ -8,7 +8,7 @@ import Process from "../components/sections/Process";
 import Projects from "../components/sections/Projects";
 import IndustrySpecializations from "../components/sections/IndustrySpecializations";
 import Contact from "../components/sections/Contact";
-import Services from "../components/sections/Services";
+// Removed Services import
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -48,7 +48,7 @@ const Index = () => {
       <Hero />
       <About />
       <Expertise />
-      <Services />
+      {/* Removed Services component */}
       <IndustrySpecializations />
       <Process />
       <Projects />
