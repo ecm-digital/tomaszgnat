@@ -12,6 +12,7 @@ import TransplantCaseStudy from "./pages/TransplantCaseStudy";
 import PartnerPortalCaseStudy from "./pages/PartnerPortalCaseStudy";
 import EcommerceB2BCaseStudy from "./pages/EcommerceB2BCaseStudy";
 import EcommerceManagementCaseStudy from "./pages/EcommerceManagementCaseStudy";
+import ScrollToTop from "./components/utils/ScrollToTop";
 
 const queryClient = new QueryClient();
 
@@ -21,6 +22,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/case-study" element={<CaseStudy />} />
