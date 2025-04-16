@@ -9,6 +9,9 @@ import NotFound from "./pages/NotFound";
 import CaseStudy from "./pages/CaseStudy";
 import BankAppCaseStudy from "./pages/BankAppCaseStudy";
 import TransplantCaseStudy from "./pages/TransplantCaseStudy";
+import PartnerPortalCaseStudy from "./pages/PartnerPortalCaseStudy";
+import EcommerceB2BCaseStudy from "./pages/EcommerceB2BCaseStudy";
+import EcommerceManagementCaseStudy from "./pages/EcommerceManagementCaseStudy";
 
 const queryClient = new QueryClient();
 
@@ -23,6 +26,9 @@ const App = () => (
           <Route path="/case-study" element={<CaseStudy />} />
           <Route path="/bank-app-case-study" element={<BankAppCaseStudy />} />
           <Route path="/transplant-case-study" element={<TransplantCaseStudy />} />
+          <Route path="/partner-portal-case-study" element={<PartnerPortalCaseStudy />} />
+          <Route path="/ecommerce-b2b-case-study" element={<EcommerceB2BCaseStudy />} />
+          <Route path="/ecommerce-management-case-study" element={<EcommerceManagementCaseStudy />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

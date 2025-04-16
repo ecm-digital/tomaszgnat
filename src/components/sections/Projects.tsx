@@ -63,18 +63,19 @@ interface SmallProjectProps {
   title: string;
   description: string;
   imageSrc: string;
+  caseStudyUrl?: string;
 }
 
-const SmallProject = ({ title, description, imageSrc }: SmallProjectProps) => (
+const SmallProject = ({ title, description, imageSrc, caseStudyUrl = "#" }: SmallProjectProps) => (
   <div className="bg-white rounded-lg shadow-md overflow-hidden project-card transform transition-transform duration-300 hover:-translate-y-2 hover:shadow-xl">
     <img src={imageSrc} alt={title} className="w-full h-48 object-cover" />
     <div className="p-6">
       <h4 className="font-semibold text-lg mb-2">{title}</h4>
       <p className="text-gray-600 mb-4">{description}</p>
-      <a href="#" className="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center">
+      <Link to={caseStudyUrl} className="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center">
         Zobacz więcej
         <FaArrowRight className="ml-2 w-4 h-4" />
-      </a>
+      </Link>
     </div>
   </div>
 );
@@ -132,17 +133,20 @@ const Projects = () => {
     {
       title: "Portal dla partnerów firmy",
       description: "Redesign portalu dla partnerów firmy z branży retail, skupiający się na poprawie doświadczenia użytkownika i uproszczeniu procesów biznesowych.",
-      imageSrc: "https://static.wixstatic.com/media/9522e3_4a940095fee64439b2c933537095a3f0~mv2.png"
+      imageSrc: "https://static.wixstatic.com/media/9522e3_4a940095fee64439b2c933537095a3f0~mv2.png",
+      caseStudyUrl: "/partner-portal-case-study"
     },
     {
       title: "E-commerce B2B",
       description: "Projektowanie platformy e-commerce B2B dla firmy z branży elektrotechnicznej, ze szczególnym uwzględnieniem złożonych procesów zamawiania i relacji B2B.",
-      imageSrc: "https://static.wixstatic.com/media/9522e3_19a9e75937a949eb874690852d4a7bb9~mv2.png"
+      imageSrc: "https://static.wixstatic.com/media/9522e3_19a9e75937a949eb874690852d4a7bb9~mv2.png",
+      caseStudyUrl: "/ecommerce-b2b-case-study"
     },
     {
       title: "System zarządzania e-commerce",
       description: "Projektowanie systemu backoffice do zarządzania platformą e-commerce, z naciskiem na efektywność operacyjną i intuicyjny interfejs dla pracowników.",
-      imageSrc: "https://static.wixstatic.com/media/9522e3_f095698e771c4c3481f939784b398608~mv2.png"
+      imageSrc: "https://static.wixstatic.com/media/9522e3_f095698e771c4c3481f939784b398608~mv2.png",
+      caseStudyUrl: "/ecommerce-management-case-study"
     }
   ];
 
