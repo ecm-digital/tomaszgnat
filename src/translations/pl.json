@@ -1,4 +1,3 @@
-
 {
   "nav.home": "Strona główna",
   "nav.about": "O mnie",
@@ -37,6 +36,7 @@
   "projects.filter.healthcare": "Ochrona zdrowia",
   "projects.filter.mobile": "Mobilne",
   "projects.filter.telecom": "Telekomunikacja",
+  "projects.filter.personal": "Projekty własne",
   "projects.viewMore": "Zobacz więcej",
   "projects.viewCaseStudy": "Zobacz pełne case study",
   "projects.client": "Klient:",
