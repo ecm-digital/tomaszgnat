@@ -1,14 +1,11 @@
-
 import React, { useState, useEffect } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
 import { NavLink } from 'react-router-dom';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { Button } from '@/components/ui/button';
 import { 
   Smartphone, ShoppingCart, Banknote, Heart, Phone, LayoutGrid, 
   Gauge, Zap, CheckCircle, Clock, BarChart2, Users, ChevronLeft, ChevronRight, 
-  TabletSmartphone, Printer, Briefcase, Brain, Pill, Glasses, Home, Globe, Dumbbell,
-  ArrowLeft, ArrowRight, MoveRight
+  TabletSmartphone, Printer, Briefcase, Brain, Pill, Glasses, Home, Globe, Dumbbell
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { 
@@ -19,7 +16,6 @@ import {
   CarouselPrevious 
 } from '@/components/ui/carousel';
 import { Card, CardContent } from '@/components/ui/card';
-import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from '@/components/ui/pagination';
 
 interface ProjectProps {
   title: string;
@@ -113,8 +109,6 @@ const SmallProject = ({ title, description, imageSrc, caseStudyUrl }: SmallProje
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState("wszystkie");
   const { t, language } = useLanguage();
-  const [currentPage, setCurrentPage] = useState(1);
-  const projectsPerPage = 6;
   
   const getFilterValue = (pl: string) => {
     if (language === 'pl') return pl;
@@ -364,25 +358,6 @@ const Projects = () => {
         return true;
       });
 
-  const paginatedProjects = filteredProjects.slice(
-    (currentPage - 1) * projectsPerPage,
-    currentPage * projectsPerPage
-  );
-  
-  const totalPages = Math.ceil(filteredProjects.length / projectsPerPage);
-
-  const handleNextPage = () => {
-    if (currentPage < totalPages) {
-      setCurrentPage(currentPage + 1);
-    }
-  };
-
-  const handlePrevPage = () => {
-    if (currentPage > 1) {
-      setCurrentPage(currentPage - 1);
-    }
-  };
-
   return (
     <section id="projekty" className="section py-20 bg-gray-50">
       <div className="container mx-auto px-6">
@@ -394,27 +369,13 @@ const Projects = () => {
           {featuredProjects.map((project, index) => (
             <FeaturedProject key={index} {...project} />
           ))}
-          
-          <div className="flex justify-center mt-10">
-            <Button variant="outline-primary" size="lg" asChild className="font-medium">
-              <NavLink to="/case-study" className="flex items-center gap-2">
-                {t('projects.viewMore')}
-                <MoveRight />
-              </NavLink>
-            </Button>
-          </div>
         </div>
         
         <div className="mt-16">
           <h3 className="text-2xl font-semibold mb-8 text-center">{t('projects.more')}</h3>
           
           <div className="mb-10">
-            <ToggleGroup type="single" value={activeFilter} onValueChange={(value) => { 
-              if (value) {
-                setActiveFilter(value);
-                setCurrentPage(1);
-              }
-            }} className="justify-center flex-wrap">
+            <ToggleGroup type="single" value={activeFilter} onValueChange={(value) => value && setActiveFilter(value)} className="justify-center flex-wrap">
               <ToggleGroupItem value={getFilterValue("wszystkie")} aria-label="Show all projects" className="flex items-center gap-2">
                 <LayoutGrid className="h-4 w-4" />
                 <span>{t('projects.filter.all')}</span>
@@ -447,69 +408,25 @@ const Projects = () => {
           </div>
           
           {filteredProjects.length > 0 ? (
-            <>
-              <Carousel
-                opts={{ 
-                  align: "start",
-                  loop: true
-                }}
-                className="w-full"
-              >
-                <CarouselContent className="-ml-2 md:-ml-4">
-                  {paginatedProjects.map((project, index) => (
-                    <CarouselItem key={index} className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3">
-                      <SmallProject {...project} />
-                    </CarouselItem>
-                  ))}
-                </CarouselContent>
-                <div className="flex justify-center mt-8 gap-4">
-                  <CarouselPrevious className="static translate-y-0 h-10 w-10" />
-                  <CarouselNext className="static translate-y-0 h-10 w-10" />
-                </div>
-              </Carousel>
-              
-              {totalPages > 1 && (
-                <div className="mt-10">
-                  <Pagination>
-                    <PaginationContent>
-                      <PaginationItem>
-                        <PaginationPrevious 
-                          onClick={handlePrevPage} 
-                          className={currentPage === 1 ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
-                        />
-                      </PaginationItem>
-                      
-                      {Array.from({ length: totalPages }).map((_, i) => (
-                        <PaginationItem key={i}>
-                          <PaginationLink 
-                            isActive={currentPage === i + 1}
-                            onClick={() => setCurrentPage(i + 1)}
-                          >
-                            {i + 1}
-                          </PaginationLink>
-                        </PaginationItem>
-                      ))}
-                      
-                      <PaginationItem>
-                        <PaginationNext 
-                          onClick={handleNextPage}
-                          className={currentPage === totalPages ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
-                        />
-                      </PaginationItem>
-                    </PaginationContent>
-                  </Pagination>
-                </div>
-              )}
-              
-              <div className="flex justify-center mt-12">
-                <Button variant="outline-primary" size="lg" asChild className="font-medium">
-                  <NavLink to="/case-study" className="flex items-center gap-2">
-                    {t('projects.viewMore')}
-                    <MoveRight />
-                  </NavLink>
-                </Button>
+            <Carousel
+              opts={{ 
+                align: "start",
+                loop: true
+              }}
+              className="w-full"
+            >
+              <CarouselContent className="-ml-2 md:-ml-4">
+                {filteredProjects.map((project, index) => (
+                  <CarouselItem key={index} className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3">
+                    <SmallProject {...project} />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <div className="flex justify-center mt-8 gap-4">
+                <CarouselPrevious className="static translate-y-0 h-10 w-10" />
+                <CarouselNext className="static translate-y-0 h-10 w-10" />
               </div>
-            </>
+            </Carousel>
           ) : (
             <div className="text-center py-10 text-gray-500">
               {t('projects.noResults')}
