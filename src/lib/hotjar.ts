@@ -1,11 +1,9 @@
 
-import hotjar from '@hotjar/browser';
+import Hotjar from '@hotjar/browser';
 
-// Hotjar configuration
-const hotjarSiteId = 6374566;
+const siteId = 6374566;
 const hotjarVersion = 6;
 
-// Initialize Hotjar
 export const initHotjar = () => {
-  hotjar.init(hotjarSiteId, hotjarVersion);
+  Hotjar.init(siteId, hotjarVersion);
 };
