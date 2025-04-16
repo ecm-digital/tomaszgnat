@@ -1,4 +1,3 @@
-
 import { 
   FaSearchPlus, 
   FaPencilRuler, 
@@ -146,7 +145,7 @@ const Expertise = () => {
       tools: ["Maze", "Lyssna", "Useberry", "Userzoom Go"]
     },
     {
-      title: language === 'en' ? "Development with AI" : (language === 'de' ? "Entwicklung mit KI" : "Rozwój z AI"),
+      title: language === 'en' ? "Product Creation" : (language === 'de' ? "Produkterstellung" : "Tworzenie produktu"),
       tools: ["Replit", "VS Code", "Cursor"]
     }
   ];
