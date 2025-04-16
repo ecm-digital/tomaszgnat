@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
 import { NavLink } from 'react-router-dom';
@@ -5,7 +6,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { 
   Smartphone, ShoppingCart, Banknote, Heart, Phone, LayoutGrid, 
   Gauge, Zap, CheckCircle, Clock, BarChart2, Users, ChevronLeft, ChevronRight, 
-  TabletSmartphone, Printer, Briefcase, Brain, Pill, Glasses, Home, Globe, Dumbbell
+  TabletSmartphone, Printer, Briefcase, Brain, Pill, Glasses, Home, Globe, Dumbbell, ArrowRight
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { 
@@ -16,6 +17,7 @@ import {
   CarouselPrevious 
 } from '@/components/ui/carousel';
 import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 
 interface ProjectProps {
   title: string;
@@ -93,6 +95,8 @@ interface SmallProjectProps {
 }
 
 const SmallProject = ({ title, description, imageSrc, caseStudyUrl }: SmallProjectProps) => {
+  const { t } = useLanguage();
+  
   return (
     <Card className="h-full overflow-hidden project-card transform transition-transform duration-300 hover:-translate-y-2 hover:shadow-xl">
       <div className="aspect-video overflow-hidden bg-blue-50">
@@ -101,6 +105,11 @@ const SmallProject = ({ title, description, imageSrc, caseStudyUrl }: SmallProje
       <CardContent className="p-6">
         <h4 className="font-semibold text-lg mb-2">{title}</h4>
         <p className="text-gray-600 mb-4">{description}</p>
+        <NavLink to={caseStudyUrl}>
+          <Button variant="outline" className="mt-2 w-full flex items-center justify-center">
+            {t('projects.viewCaseStudy')} <ArrowRight className="ml-2 h-4 w-4" />
+          </Button>
+        </NavLink>
       </CardContent>
     </Card>
   );

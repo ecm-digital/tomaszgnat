@@ -14,6 +14,12 @@ import EcommerceB2BCaseStudy from "./pages/EcommerceB2BCaseStudy";
 import EcommerceManagementCaseStudy from "./pages/EcommerceManagementCaseStudy";
 import AIAssistantPage from "./pages/AIAssistant";
 import FreelanceServicesPage from "./pages/FreelanceServicesPage";
+import AutismAppCaseStudy from "./pages/AutismAppCaseStudy";
+import SupplementsAppCaseStudy from "./pages/SupplementsAppCaseStudy";
+import SmartglassesStoreCaseStudy from "./pages/SmartglassesStoreCaseStudy";
+import RealEstateWebsiteCaseStudy from "./pages/RealEstateWebsiteCaseStudy";
+import DigitalAgencyWebsiteCaseStudy from "./pages/DigitalAgencyWebsiteCaseStudy";
+import WorkoutAppCaseStudy from "./pages/WorkoutAppCaseStudy";
 import ScrollToTop from "./components/utils/ScrollToTop";
 import { LanguageProvider } from "./contexts/LanguageContext";
 
@@ -41,6 +47,12 @@ const App = () => (
             <Route path="/ai-features" element={<AIAssistantPage />} />
             <Route path="/mobile-code-of-conduct-case-study" element={<CaseStudy />} />
             <Route path="/freelance-services" element={<FreelanceServicesPage />} />
+            <Route path="/autism-app-case-study" element={<AutismAppCaseStudy />} />
+            <Route path="/supplements-app-case-study" element={<SupplementsAppCaseStudy />} />
+            <Route path="/smartglasses-store-case-study" element={<SmartglassesStoreCaseStudy />} />
+            <Route path="/realestate-website-case-study" element={<RealEstateWebsiteCaseStudy />} />
+            <Route path="/digital-agency-website-case-study" element={<DigitalAgencyWebsiteCaseStudy />} />
+            <Route path="/workout-app-case-study" element={<WorkoutAppCaseStudy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
