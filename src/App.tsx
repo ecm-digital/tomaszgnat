@@ -35,6 +35,12 @@ const App = () => (
             <Route path="/partner-portal-case-study" element={<PartnerPortalCaseStudy />} />
             <Route path="/ecommerce-b2b-case-study" element={<EcommerceB2BCaseStudy />} />
             <Route path="/ecommerce-management-case-study" element={<EcommerceManagementCaseStudy />} />
+            <Route path="/mobile-banking-case-study" element={<CaseStudy />} />
+            <Route path="/pos-system-case-study" element={<CaseStudy />} />
+            <Route path="/logistics-app-case-study" element={<CaseStudy />} />
+            <Route path="/healthcare-monitoring-case-study" element={<CaseStudy />} />
+            <Route path="/banking-app-case-study" element={<CaseStudy />} />
+            <Route path="/telecom-config-case-study" element={<CaseStudy />} />
             <Route path="/ai-assistant" element={<AIAssistantPage />} />
             <Route path="/ai-features" element={<AIAssistantPage />} />
             <Route path="*" element={<NotFound />} />

@@ -4,7 +4,8 @@ import { useState, useEffect } from 'react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { 
   Smartphone, ShoppingCart, Banknote, Heart, Phone, LayoutGrid, 
-  Gauge, Zap, CheckCircle, Clock, BarChart2, Users, ChevronLeft, ChevronRight 
+  Gauge, Zap, CheckCircle, Clock, BarChart2, Users, ChevronLeft, ChevronRight, 
+  TabletSmartphone, Printer
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { 
@@ -296,6 +297,20 @@ const Projects = () => {
       imageSrc: "https://static.wixstatic.com/media/9522e3_f095698e771c4c3481f939784b398608~mv2.png",
       caseStudyUrl: "/telecom-config-case-study",
       category: "telekomunikacja"
+    },
+    {
+      title: t('projects.small.mobileapp.title'),
+      description: t('projects.small.mobileapp.description'),
+      imageSrc: "https://static.wixstatic.com/media/9522e3_6536a470dd164b8bbeb80e44928a95a9~mv2.png",
+      caseStudyUrl: "/mobile-banking-case-study",
+      category: "mobilne"
+    },
+    {
+      title: t('projects.small.pos.title'),
+      description: t('projects.small.pos.description'),
+      imageSrc: "https://static.wixstatic.com/media/9522e3_02324cb9e24f490c975b49c0375cc0c1~mv2.png",
+      caseStudyUrl: "/pos-system-case-study",
+      category: "e-commerce"
     }
   ];
 
@@ -307,7 +322,7 @@ const Projects = () => {
         if (filter === "banking" || filter === "bankowość") return project.category === "bankowość";
         if (filter === "healthcare" || filter === "ochrona zdrowia") return project.category === "ochrona zdrowia";
         if (filter === "mobile" || filter === "mobilne") return project.category === "mobilne";
-        if (filter === "telecom" || filter === "telekomunikacja") return project.category === "telekomunikacja";
+        if (filter === "telekomunikacja" || filter === "telekomunikacja") return project.category === "telekomunikacja";
         return true;
       });
 

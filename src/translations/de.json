@@ -1,3 +1,4 @@
+
 {
   "nav.home": "Startseite",
   "nav.about": "Über mich",
@@ -63,6 +64,10 @@
   "projects.small.mobile.description": "Gestaltung einer mobilen Anwendung zur Verwaltung von Logistik und Lieferungen in Echtzeit für ein Transportunternehmen.",
   "projects.small.telecom.title": "Konfigurationssystem für Telekommunikationsdienste",
   "projects.small.telecom.description": "Gestaltung einer Benutzeroberfläche für ein Konfigurations- und Verwaltungssystem für Telekommunikationsdienste für Geschäftskunden.",
+  "projects.small.mobileapp.title": "Mobile Banking-Anwendung",
+  "projects.small.mobileapp.description": "Entwicklung einer modernen mobilen Banking-Anwendung mit Fokus auf benutzerfreundliche Oberfläche, sichere Transaktionen und Funktionen zur Verwaltung persönlicher Finanzen.",
+  "projects.small.pos.title": "POS-System-Benutzeroberfläche",
+  "projects.small.pos.description": "Gestaltung einer intuitiven Kassensystem-Benutzeroberfläche für Einzelhandelsunternehmen, die die Effizienz des Kassenvorgangs verbessert und umfassende Verkaufsanalysen bietet.",
   "ai.timeline.title": "Interaktive KI-Zeitleiste",
   "ai.timeline.description": "Entdecken Sie meine berufliche Reise durch eine interaktive, von KI unterstützte Zeitleiste. Stellen Sie Fragen zu meinen Projekten, Fähigkeiten und Erfahrungen, um personalisierte, detaillierte Einblicke zu erhalten.",
   "ai.simulator.title": "Design-Prozess-Simulator",
