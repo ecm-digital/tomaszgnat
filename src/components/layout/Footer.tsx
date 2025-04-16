@@ -1,9 +1,17 @@
 
 import { FaLinkedin, FaTwitter, FaDribbble, FaMedium } from 'react-icons/fa';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { Bot } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Footer = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  
+  const aiAssistantText = language === 'en' 
+    ? "AI Assistant" 
+    : language === 'de' 
+      ? "KI-Assistent" 
+      : "Asystent AI";
   
   return (
     <footer className="bg-gray-900 text-white py-10">
@@ -31,6 +39,34 @@ const Footer = () => {
         </div>
         
         <hr className="border-gray-800 my-8" />
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Contact</h3>
+            <p className="text-gray-400 mb-2">hello@tomaszgnat.com</p>
+            <p className="text-gray-400">+48 123 456 789</p>
+          </div>
+          
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Services</h3>
+            <ul className="text-gray-400 space-y-2">
+              <li><a href="#services" className="hover:text-white transition duration-300">UX/UI Design</a></li>
+              <li><a href="#expertise" className="hover:text-white transition duration-300">Discovery Process</a></li>
+              <li><a href="#process" className="hover:text-white transition duration-300">Design Systems</a></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h3 className="text-lg font-semibold mb-4">Resources</h3>
+            <ul className="text-gray-400 space-y-2">
+              <li><Link to="/ai-assistant" className="hover:text-white transition duration-300 flex items-center">
+                <Bot className="w-4 h-4 mr-2" /> {aiAssistantText}
+              </Link></li>
+              <li><a href="#projects" className="hover:text-white transition duration-300">Case Studies</a></li>
+              <li><a href="#about" className="hover:text-white transition duration-300">About Me</a></li>
+            </ul>
+          </div>
+        </div>
         
         <div className="text-center text-gray-500 text-sm">
           &copy; {new Date().getFullYear()} Tomasz Gnat. {t('footer.copyright')}

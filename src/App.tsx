@@ -12,6 +12,7 @@ import TransplantCaseStudy from "./pages/TransplantCaseStudy";
 import PartnerPortalCaseStudy from "./pages/PartnerPortalCaseStudy";
 import EcommerceB2BCaseStudy from "./pages/EcommerceB2BCaseStudy";
 import EcommerceManagementCaseStudy from "./pages/EcommerceManagementCaseStudy";
+import AIAssistantPage from "./pages/AIAssistant";
 import ScrollToTop from "./components/utils/ScrollToTop";
 import { LanguageProvider } from "./contexts/LanguageContext";
 
@@ -33,6 +34,7 @@ const App = () => (
             <Route path="/partner-portal-case-study" element={<PartnerPortalCaseStudy />} />
             <Route path="/ecommerce-b2b-case-study" element={<EcommerceB2BCaseStudy />} />
             <Route path="/ecommerce-management-case-study" element={<EcommerceManagementCaseStudy />} />
+            <Route path="/ai-assistant" element={<AIAssistantPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
