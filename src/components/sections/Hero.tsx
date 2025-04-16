@@ -2,12 +2,17 @@
 import React, { useEffect, useRef } from "react";
 import { Cloud, CloudSun, Sparkles } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const Hero = () => {
   const canvasRef = useRef<HTMLDivElement>(null);
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const [isLoaded, setIsLoaded] = React.useState(false);
 
   useEffect(() => {
+    // Set content as loaded immediately
+    setIsLoaded(true);
+    
     const elements = Array(8).fill(0).map((_, i) => {
       const el = document.createElement('div');
       const isCloud = Math.random() > 0.5;
@@ -35,27 +40,52 @@ const Hero = () => {
     };
   }, []);
 
+  // Pre-load the image
+  useEffect(() => {
+    const img = new Image();
+    img.src = "https://static.wixstatic.com/media/9522e3_6585eacfd13a42c6863ffc5644ae351a~mv2.jpg";
+    img.onload = () => setIsLoaded(true);
+  }, []);
+
   return (
     <section id="hero" className="hero-section py-12 md:py-16 flex items-center relative overflow-hidden bg-gradient-to-b from-blue-50 to-white">
       <div ref={canvasRef} className="absolute inset-0 z-0 overflow-hidden"></div>
       <div className="container mx-auto px-6 z-10">
         <div className="flex flex-col-reverse md:flex-row items-center">
           <div className="md:w-1/2 mt-8 md:mt-0">
-            <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-3">{t('hero.title')}</h1>
-            <h2 className="text-xl md:text-2xl text-gray-600 mb-4">{t('hero.subtitle')}</h2>
-            <p className="text-lg text-gray-700 mb-6">{t('hero.description')}</p>
-            <div className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4">
-              <a href="#projekty" className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition duration-300 text-center">{t('hero.cta.projects')}</a>
-              <a href="#kontakt" className="bg-white hover:bg-gray-100 text-blue-600 border border-blue-600 font-medium py-2 px-6 rounded-lg transition duration-300 text-center">{t('hero.cta.contact')}</a>
-            </div>
+            {isLoaded ? (
+              <>
+                <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-3 animate-fade-in">{t('hero.title')}</h1>
+                <h2 className="text-xl md:text-2xl text-gray-600 mb-4 animate-fade-in" style={{ animationDelay: '100ms' }}>{t('hero.subtitle')}</h2>
+                <p className="text-lg text-gray-700 mb-6 animate-fade-in" style={{ animationDelay: '200ms' }}>{t('hero.description')}</p>
+                <div className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 animate-fade-in" style={{ animationDelay: '300ms' }}>
+                  <a href="#projekty" className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition duration-300 text-center">{t('hero.cta.projects')}</a>
+                  <a href="#kontakt" className="bg-white hover:bg-gray-100 text-blue-600 border border-blue-600 font-medium py-2 px-6 rounded-lg transition duration-300 text-center">{t('hero.cta.contact')}</a>
+                </div>
+              </>
+            ) : (
+              <>
+                <Skeleton className="h-12 w-3/4 mb-3" />
+                <Skeleton className="h-8 w-2/3 mb-4" />
+                <Skeleton className="h-6 w-full mb-6" />
+                <div className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4">
+                  <Skeleton className="h-10 w-32" />
+                  <Skeleton className="h-10 w-32" />
+                </div>
+              </>
+            )}
           </div>
           <div className="md:w-1/2 flex justify-center">
             <div className="relative">
-              <img 
-                src="https://static.wixstatic.com/media/9522e3_6585eacfd13a42c6863ffc5644ae351a~mv2.jpg" 
-                alt="Tomasz Gnat" 
-                className="rounded-full w-60 h-60 md:w-80 md:h-80 object-cover shadow-lg border-4 border-white" 
-              />
+              {isLoaded ? (
+                <img 
+                  src="https://static.wixstatic.com/media/9522e3_6585eacfd13a42c6863ffc5644ae351a~mv2.jpg" 
+                  alt="Tomasz Gnat" 
+                  className="rounded-full w-60 h-60 md:w-80 md:h-80 object-cover shadow-lg border-4 border-white animate-fade-in" 
+                />
+              ) : (
+                <Skeleton className="rounded-full w-60 h-60 md:w-80 md:h-80" />
+              )}
               <div className="absolute -z-10 inset-0 bg-blue-100 rounded-full blur-xl opacity-50 animate-pulse"></div>
             </div>
           </div>

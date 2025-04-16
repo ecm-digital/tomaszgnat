@@ -1,3 +1,4 @@
+
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 import Hero from "../components/sections/Hero";
@@ -8,9 +9,18 @@ import Projects from "../components/sections/Projects";
 import Services from "../components/sections/Services";
 import IndustrySpecializations from "../components/sections/IndustrySpecializations";
 import Contact from "../components/sections/Contact";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const Index = () => {
+  const { language } = useLanguage();
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    // Ensure content is loaded
+    setIsLoaded(true);
+  }, [language]);
+
   useEffect(() => {
     const handleAnchorClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
