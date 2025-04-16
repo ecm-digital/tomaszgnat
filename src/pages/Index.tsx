@@ -9,7 +9,7 @@ import Projects from "../components/sections/Projects";
 import Services from "../components/sections/Services";
 import IndustrySpecializations from "../components/sections/IndustrySpecializations";
 import Contact from "../components/sections/Contact";
-import HelpYourCompany from "../components/sections/HelpYourCompany";
+// Removed HelpYourCompany import
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -50,7 +50,7 @@ const Index = () => {
       <Hero />
       <About />
       <Services />
-      <HelpYourCompany />
+      {/* Removed HelpYourCompany component */}
       <Expertise />
       <IndustrySpecializations />
       <Process />
