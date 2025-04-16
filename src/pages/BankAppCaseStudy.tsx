@@ -425,29 +425,6 @@ const BankAppCaseStudy = () => {
             </div>
           </div>
 
-          {/* Testimonial */}
-          <div className="mb-16">
-            <div className="bg-white rounded-lg shadow-lg p-8 border border-gray-100">
-              <div className="text-blue-600 mb-4 text-3xl">
-                <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                </svg>
-              </div>
-              <p className="text-lg text-gray-700 mb-6 italic">
-                Współpraca z Tomaszem była kluczowa dla sukcesu naszego projektu redesignu. Jego metodyczne podejście i głębokie zrozumienie potrzeb użytkowników pozwolił nam stworzyć system, który nie tylko wygląda nowocześnie, ale przede wszystkim znacząco poprawił efektywność naszych pracowników.
-              </p>
-              <div className="flex items-center">
-                <div className="rounded-full bg-blue-100 w-12 h-12 flex items-center justify-center text-blue-600 font-bold text-xl">
-                  KL
-                </div>
-                <div className="ml-4">
-                  <h4 className="font-semibold">Katarzyna Lewandowska</h4>
-                  <p className="text-gray-600 text-sm">UX Lead, Islandzki Bank</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
           {/* Next Project Navigation */}
           <div className="border-t border-gray-200 pt-12">
             <div className="flex flex-col sm:flex-row justify-between items-center">
