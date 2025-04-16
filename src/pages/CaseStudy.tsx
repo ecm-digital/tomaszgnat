@@ -1,3 +1,4 @@
+
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Card, CardContent } from "@/components/ui/card";
 import Header from "../components/layout/Header";
@@ -287,7 +288,7 @@ const CaseStudy = () => {
             </div>
           </div>
 
-          {/* Solutions & Insights */}
+          {/* Solutions & Insights - IMAGES REMOVED */}
           <div className="mb-16">
             <h2 className="text-3xl font-bold mb-6 relative after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-[60px] after:h-[3px] after:bg-blue-600">Rozwiązania</h2>
             
@@ -377,11 +378,11 @@ const CaseStudy = () => {
                     </li>
                     <li className="flex items-start">
                       <Check className="text-green-600 w-5 h-5 mt-0.5 mr-3 flex-shrink-0" />
-                      <p className="text-gray-700">Zwiększenie zdolności zespołu do obsługi większej liczby konfiguracji miesięcznie o 45%</p>
+                      <p className="text-gray-700">Zwiększenie zdolności zespołu do obsługi większej liczby urządzeń dzięki krótszemu czasowi konfiguracji</p>
                     </li>
                     <li className="flex items-start">
                       <Check className="text-green-600 w-5 h-5 mt-0.5 mr-3 flex-shrink-0" />
-                      <p className="text-gray-700">Poprawa współpracy między różnymi działami dzięki przejrzystym wizualizacjom systemu</p>
+                      <p className="text-gray-700">Poprawa wizerunku firmy dzięki nowoczesnym narzędziom pracy</p>
                     </li>
                   </ul>
                 </div>
@@ -389,53 +390,30 @@ const CaseStudy = () => {
             </div>
           </div>
 
-          {/* Key Learnings Section */}
+          {/* Key Learnings */}
           <div className="mb-16">
             <h2 className="text-3xl font-bold mb-6 relative after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-[60px] after:h-[3px] after:bg-blue-600">Kluczowe wnioski</h2>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
               <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
-                <h3 className="text-xl font-semibold mb-4 text-blue-600">Prostota jest kluczem</h3>
+                <h3 className="text-xl font-semibold mb-4 text-blue-600">Użytkownik w centrum</h3>
                 <p className="text-gray-700">
-                  Nawet najbardziej złożone zadanie można przedstawić w sposób przystępny i intuicyjny. Uproszczenie nie oznacza ograniczenia funkcjonalności, ale lepsze jej zaprezentowanie.
+                  Projektowanie z perspektywy rzeczywistych użytkowników, a nie specyfikacji technicznych, prowadzi do bardziej intuicyjnych i efektywnych rozwiązań.
                 </p>
               </div>
               
               <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
-                <h3 className="text-xl font-semibold mb-4 text-blue-600">Kontekst ma znaczenie</h3>
+                <h3 className="text-xl font-semibold mb-4 text-blue-600">Walidacja + feedback</h3>
                 <p className="text-gray-700">
-                  Zrozumienie środowiska pracy użytkowników (terenowe warunki, różne urządzenia) miało kluczowe znaczenie dla stworzenia odpowiedniego rozwiązania.
+                  Natychmiastowa walidacja i przejrzysty feedback to kluczowe elementy w zmniejszaniu liczby błędów w złożonych systemach technicznych.
                 </p>
               </div>
               
               <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
-                <h3 className="text-xl font-semibold mb-4 text-blue-600">Zapobieganie błędom</h3>
+                <h3 className="text-xl font-semibold mb-4 text-blue-600">Równowaga złożoności</h3>
                 <p className="text-gray-700">
-                  Znacznie skuteczniejsze jest projektowanie systemu, który zapobiega błędom, niż takiego, który jedynie pomaga je naprawiać po fakcie.
+                  Sukces interfejsu technicznego polega na znalezieniu równowagi między uproszczeniem dla początkujących a zachowaniem zaawansowanych funkcji dla ekspertów.
                 </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Testimonial */}
-          <div className="mb-16">
-            <div className="bg-white rounded-lg shadow-lg p-8 border border-gray-100">
-              <div className="text-blue-600 mb-4 text-3xl">
-                <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-                </svg>
-              </div>
-              <p className="text-lg text-gray-700 mb-6 italic">
-                Tomasz wykazał się niezwykłą umiejętnością zrozumienia złożonych potrzeb naszych użytkowników i przekształcenia ich w intuicyjny, elegancki design. Jego praca znacząco poprawiła doświadczenie użytkowników naszego systemu, co przełożyło się na zwiększoną efektywność i zadowolenie zespołu inżynierskiego.
-              </p>
-              <div className="flex items-center">
-                <div className="rounded-full bg-blue-100 w-12 h-12 flex items-center justify-center text-blue-600 font-bold text-xl">
-                  MK
-                </div>
-                <div className="ml-4">
-                  <h4 className="font-semibold">Marek Kowalski</h4>
-                  <p className="text-gray-600 text-sm">Product Manager, Firma Telekomunikacyjna</p>
-                </div>
               </div>
             </div>
           </div>
@@ -443,11 +421,11 @@ const CaseStudy = () => {
           {/* Next Project Navigation */}
           <div className="border-t border-gray-200 pt-12">
             <div className="flex flex-col sm:flex-row justify-between items-center">
-              <Link to="/#projekty" className="mb-4 sm:mb-0 inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors">
-                <ArrowLeft className="w-4 h-4 mr-2" /> Powrót do projektów
+              <Link to="/ecommerce-management-case-study" className="mb-4 sm:mb-0 inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors">
+                <ArrowLeft className="w-4 h-4 mr-2" /> Poprzedni projekt: System zarządzania e-commerce
               </Link>
-              <Link to="/bank-app-case-study" className="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors">
-                Następny projekt: Aplikacja dla pracowników banku <ArrowRight className="w-4 h-4 ml-2" />
+              <Link to="/telecom-config-case-study" className="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors">
+                Następny projekt: Konfiguracja usług telekomunikacyjnych <ArrowRight className="w-4 h-4 ml-2" />
               </Link>
             </div>
           </div>

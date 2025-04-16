@@ -188,19 +188,12 @@ const EcommerceManagementCaseStudy = () => {
             </div>
           </div>
 
-          {/* Solutions & Insights */}
+          {/* Solutions & Insights - IMAGES REMOVED */}
           <div className="mb-16">
             <h2 className="text-3xl font-bold mb-6 relative after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-[60px] after:h-[3px] after:bg-blue-600">Rozwiązania</h2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">
               <div>
-                <div className="rounded-lg overflow-hidden mb-6">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_f095698e771c4c3481f939784b398608~mv2.png" 
-                    alt="Dashboard zarządzania platformą" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">Zintegrowany dashboard</h3>
                 <p className="text-gray-700">
                   Zaprojektowałem centralny dashboard, który zapewnia szybki dostęp do kluczowych metryk i najważniejszych zadań, dostosowany do roli użytkownika w organizacji.
@@ -208,13 +201,6 @@ const EcommerceManagementCaseStudy = () => {
               </div>
               
               <div>
-                <div className="rounded-lg overflow-hidden mb-6 bg-blue-50">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_19a9e75937a949eb874690852d4a7bb9~mv2.png" 
-                    alt="System zarządzania produktami" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">Zaawansowane zarządzanie produktami</h3>
                 <p className="text-gray-700">
                   Stworzyłem moduł zarządzania katalogiem produktów, który umożliwia masową edycję, zaawansowane filtrowanie oraz sprawne zarządzanie wariantami i cechami produktów.
@@ -224,13 +210,6 @@ const EcommerceManagementCaseStudy = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">
               <div>
-                <div className="rounded-lg overflow-hidden mb-6 bg-blue-50">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_4a940095fee64439b2c933537095a3f0~mv2.png" 
-                    alt="System przetwarzania zamówień" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">Usprawniona obsługa zamówień</h3>
                 <p className="text-gray-700">
                   Zaprojektowałem intuicyjny system zarządzania zamówieniami z zaawansowaną automatyzacją procesów i przejrzystą wizualizacją statusów, który znacząco przyspiesza przetwarzanie zamówień.
@@ -238,13 +217,6 @@ const EcommerceManagementCaseStudy = () => {
               </div>
               
               <div>
-                <div className="rounded-lg overflow-hidden mb-6 bg-blue-50">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_02324cb9e24f490c975b49c0375cc0c1~mv2.png" 
-                    alt="System analityczny" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">Zaawansowana analityka</h3>
                 <p className="text-gray-700">
                   Stworzyłem kompleksowy moduł analityczny, który umożliwia tworzenie niestandardowych raportów, śledzenie KPI i identyfikowanie trendów handlowych w czasie rzeczywistym.

@@ -1,3 +1,4 @@
+
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Card, CardContent } from "@/components/ui/card";
 import Header from "../components/layout/Header";
@@ -187,7 +188,7 @@ const PartnerPortalCaseStudy = () => {
             </div>
           </div>
 
-          {/* Solutions & Insights */}
+          {/* Solutions & Insights - IMAGES REMOVED */}
           <div className="mb-16">
             <h2 className="text-3xl font-bold mb-6 relative after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-[60px] after:h-[3px] after:bg-blue-600">Rozwiązania</h2>
             

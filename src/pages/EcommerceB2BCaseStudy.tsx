@@ -188,19 +188,12 @@ const EcommerceB2BCaseStudy = () => {
             </div>
           </div>
 
-          {/* Solutions & Insights */}
+          {/* Solutions & Insights - IMAGES REMOVED */}
           <div className="mb-16">
             <h2 className="text-3xl font-bold mb-6 relative after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-[60px] after:h-[3px] after:bg-blue-600">Rozwiązania</h2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">
               <div>
-                <div className="rounded-lg overflow-hidden mb-6">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_19a9e75937a949eb874690852d4a7bb9~mv2.png" 
-                    alt="Panel zamówień B2B" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">Zaawansowany system zamówień</h3>
                 <p className="text-gray-700">
                   Zaprojektowałem intuicyjny interfejs zamówień, który obsługuje złożone konfiguracje produktów, wielopoziomowe zatwierdzenia i indywidualne warunki cenowe dla różnych klientów.
@@ -208,13 +201,6 @@ const EcommerceB2BCaseStudy = () => {
               </div>
               
               <div>
-                <div className="rounded-lg overflow-hidden mb-6 bg-blue-50">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_4a940095fee64439b2c933537095a3f0~mv2.png" 
-                    alt="Panel zarządzania kontami" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">Hierarchiczny system uprawnień</h3>
                 <p className="text-gray-700">
                   Stworzyłem system zarządzania kontami, który pozwala na definiowanie różnych ról i uprawnień w ramach organizacji klienta, z możliwością kontrolowania limitów zamówień i zatwierdzania transakcji.
@@ -224,13 +210,6 @@ const EcommerceB2BCaseStudy = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">
               <div>
-                <div className="rounded-lg overflow-hidden mb-6 bg-blue-50">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_f095698e771c4c3481f939784b398608~mv2.png" 
-                    alt="Panel analityczny" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">Narzędzia analityczne</h3>
                 <p className="text-gray-700">
                   Zaprojektowałem zestaw dashboardów analitycznych, które umożliwiają klientom B2B śledzenie historii zamówień, wydatków, statusów dostaw i innych kluczowych metryk biznesowych.
@@ -238,13 +217,6 @@ const EcommerceB2BCaseStudy = () => {
               </div>
               
               <div>
-                <div className="rounded-lg overflow-hidden mb-6 bg-blue-50">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_02324cb9e24f490c975b49c0375cc0c1~mv2.png" 
-                    alt="Konfiguracja produktów" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">Inteligentny konfigurator produktów</h3>
                 <p className="text-gray-700">
                   Stworzyłem intuicyjny konfigurator produktów, który prowadzi użytkowników przez proces wyboru kompatybilnych komponentów i rozwiązań, eliminując błędy w specyfikacjach technicznych.
