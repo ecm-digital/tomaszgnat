@@ -103,63 +103,41 @@
 
 /* Portfolio Specific Styles */
 .section {
-  padding: 80px 0;
+  @apply py-12 md:py-20;
 }
 
 .hero-section {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
+  @apply min-h-[90vh] md:min-h-screen flex items-center;
 }
 
 .section-title {
-  position: relative;
-  margin-bottom: 40px;
+  @apply relative mb-8 md:mb-12;
 }
 
 .section-title:after {
   content: '';
-  position: absolute;
-  bottom: -10px;
-  left: 0;
-  width: 60px;
-  height: 3px;
-  background-color: #3B82F6;
+  @apply absolute bottom-[-10px] left-0 w-[60px] h-[3px] bg-blue-600;
 }
 
 .project-card {
-  transition: all 0.3s ease;
+  @apply transition-all duration-300;
 }
 
 .project-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  @apply transform -translate-y-2 shadow-xl;
 }
 
 .skill-item {
-  background-color: rgba(59, 130, 246, 0.1);
-  border-radius: 20px;
-  padding: 8px 16px;
-  margin-right: 10px;
-  margin-bottom: 10px;
-  display: inline-block;
-  font-size: 0.9rem;
+  @apply bg-blue-100 bg-opacity-50 rounded-full px-3 py-1 mr-2 mb-2 inline-block text-sm text-blue-800;
 }
 
 .company-logo {
-  max-height: 60px;
-  margin: 15px;
-  filter: grayscale(100%);
-  transition: all 0.3s ease;
-}
-
-.company-logo:hover {
-  filter: grayscale(0%);
+  @apply max-h-[40px] sm:max-h-[50px] md:max-h-[60px] mx-3 my-3 filter grayscale hover:filter-none transition-all duration-300;
 }
 
 /* Smooth scrolling for anchor links */
 html {
-  scroll-behavior: smooth;
+  @apply scroll-smooth;
 }
 
 /* Add animation keyframes */
@@ -176,4 +154,57 @@ html {
 
 .animate-fade-in {
   animation: fade-in 0.5s ease-out forwards;
+}
+
+/* Responsive spacing utilities */
+.container {
+  @apply px-4 sm:px-6 lg:px-8;
+}
+
+/* Responsive text utilities */
+.responsive-text-sm {
+  @apply text-sm sm:text-base;
+}
+
+.responsive-text-base {
+  @apply text-base sm:text-lg md:text-xl;
+}
+
+.responsive-text-lg {
+  @apply text-lg sm:text-xl md:text-2xl;
+}
+
+.responsive-text-xl {
+  @apply text-xl sm:text-2xl md:text-3xl;
+}
+
+.responsive-text-2xl {
+  @apply text-2xl sm:text-3xl md:text-4xl;
+}
+
+/* Responsive layout utilities */
+.responsive-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8;
+}
+
+.responsive-padding {
+  @apply py-6 sm:py-8 md:py-12 px-4 sm:px-6 md:px-8;
+}
+
+.responsive-margin {
+  @apply my-6 sm:my-8 md:my-12 mx-4 sm:mx-6 md:mx-8;
+}
+
+/* Mobile-first approach for flex direction */
+.responsive-flex-col {
+  @apply flex flex-col md:flex-row;
+}
+
+.responsive-flex-col-reverse {
+  @apply flex flex-col-reverse md:flex-row;
+}
+
+/* Mobile navigation overlay */
+.mobile-nav-overlay {
+  @apply fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden;
 }
