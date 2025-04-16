@@ -1,4 +1,3 @@
-
 import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Card, CardContent } from "@/components/ui/card";
 import Header from "../components/layout/Header";
@@ -298,13 +297,6 @@ const TransplantCaseStudy = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">
               <div>
-                <div className="rounded-lg overflow-hidden mb-6">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_a5925c31f9bb4a3ea962533aad777543~mv2.png" 
-                    alt="Zintegrowany panel zarządzania" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">Zintegrowany panel zarządzania</h3>
                 <p className="text-gray-700">
                   Zaprojektowałem centralny dashboard dostosowany do różnych ról użytkowników, zapewniający szybki dostęp do najważniejszych informacji i zadań, z wyraźnymi alertami dla krytycznych działań.
@@ -312,13 +304,6 @@ const TransplantCaseStudy = () => {
               </div>
               
               <div>
-                <div className="rounded-lg overflow-hidden mb-6 bg-blue-50">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_f095698e771c4c3481f939784b398608~mv2.png" 
-                    alt="System dopasowania dawców i biorców" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">System dopasowania dawców i biorców</h3>
                 <p className="text-gray-700">
                   Stworzyłem intuicyjny interfejs do zarządzania listami oczekujących i dopasowywania dawców do biorców, z wizualną prezentacją stopnia zgodności i priorytetyzacją przypadków.
@@ -328,13 +313,6 @@ const TransplantCaseStudy = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12">
               <div>
-                <div className="rounded-lg overflow-hidden mb-6 bg-blue-50">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_4a940095fee64439b2c933537095a3f0~mv2.png" 
-                    alt="Moduł logistyczny" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">Moduł logistyczny</h3>
                 <p className="text-gray-700">
                   Zaprojektowałem system śledzenia transportu narządów w czasie rzeczywistym, z automatycznymi powiadomieniami dla wszystkich zaangażowanych stron i szybką identyfikacją potencjalnych opóźnień.
@@ -342,13 +320,6 @@ const TransplantCaseStudy = () => {
               </div>
               
               <div>
-                <div className="rounded-lg overflow-hidden mb-6 bg-blue-50">
-                  <img 
-                    src="https://static.wixstatic.com/media/9522e3_19a9e75937a949eb874690852d4a7bb9~mv2.png" 
-                    alt="System komunikacji" 
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
                 <h3 className="text-xl font-semibold mb-3">System komunikacji</h3>
                 <p className="text-gray-700">
                   Zintegrowałem bezpieczny, szybki system komunikacji między wszystkimi uczestnikami procesu, z możliwością udostępniania dokumentacji medycznej i konsultacji w czasie rzeczywistym.
