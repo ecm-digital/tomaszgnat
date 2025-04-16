@@ -1,6 +1,13 @@
 
+// Define type for global dataLayer
+declare global {
+  interface Window {
+    dataLayer: any[];
+  }
+}
+
 export const initGoogleAnalytics = () => {
-  // Ensure window and dataLayer are available
+  // Ensure window is available
   if (typeof window !== 'undefined') {
     window.dataLayer = window.dataLayer || [];
     

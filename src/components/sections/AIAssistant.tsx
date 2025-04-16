@@ -3,16 +3,23 @@ import { Bot, Search, MessageSquare, Star } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useState } from 'react';
+import AIChat from '../ai/AIChat';
+import DesignTipsGenerator from '../ai/DesignTipsGenerator';
 
 interface AssistantCardProps {
   icon: React.ReactNode;
   title: string;
   description: string;
+  onClick?: () => void;
 }
 
-const AssistantCard = ({ icon, title, description }: AssistantCardProps) => {
+const AssistantCard = ({ icon, title, description, onClick }: AssistantCardProps) => {
   return (
-    <Card className="border-none shadow-md hover:shadow-lg transition-shadow duration-300">
+    <Card 
+      className="border-none shadow-md hover:shadow-lg transition-shadow duration-300 cursor-pointer"
+      onClick={onClick}
+    >
       <CardContent className="p-6">
         <div className="w-12 h-12 rounded-full bg-purple-50 flex items-center justify-center mb-4">
           <div className="text-purple-600">
@@ -28,6 +35,7 @@ const AssistantCard = ({ icon, title, description }: AssistantCardProps) => {
 
 const AIAssistant = () => {
   const { language } = useLanguage();
+  const [activeTab, setActiveTab] = useState<'none' | 'chat' | 'tips'>('none');
   
   const features = language === 'en' ? [
     {
@@ -42,8 +50,8 @@ const AIAssistant = () => {
     },
     {
       icon: <Star className="w-6 h-6" />,
-      title: "Service recommendation",
-      description: "Get personalized service recommendations tailored to your project's needs."
+      title: "Design tips",
+      description: "Get personalized design tips tailored to your specific needs and project requirements."
     }
   ] : language === 'de' ? [
     {
@@ -58,8 +66,8 @@ const AIAssistant = () => {
     },
     {
       icon: <Star className="w-6 h-6" />,
-      title: "Serviceempfehlung",
-      description: "Erhalten Sie personalisierte Serviceempfehlungen, die auf die Bedürfnisse Ihres Projekts zugeschnitten sind."
+      title: "Design-Tipps",
+      description: "Erhalten Sie personalisierte Design-Tipps, die auf Ihre spezifischen Bedürfnisse und Projektanforderungen zugeschnitten sind."
     }
   ] : [
     {
@@ -74,8 +82,8 @@ const AIAssistant = () => {
     },
     {
       icon: <Star className="w-6 h-6" />,
-      title: "Rekomendacja usług",
-      description: "Otrzymaj spersonalizowane rekomendacje usług dopasowane do potrzeb Twojego projektu."
+      title: "Wskazówki projektowe",
+      description: "Otrzymaj spersonalizowane wskazówki projektowe dopasowane do Twoich specyficznych potrzeb i wymagań projektu."
     }
   ];
 
@@ -92,10 +100,16 @@ const AIAssistant = () => {
       : "Wykorzystaj moc sztucznej inteligencji w swoim projekcie";
 
   const buttonText = language === 'en' 
-    ? "Start AI consultation" 
+    ? "Back to services" 
     : language === 'de' 
-      ? "KI-Beratung starten" 
-      : "Rozpocznij konsultację AI";
+      ? "Zurück zu den Diensten" 
+      : "Powrót do usług";
+
+  const handleCardClick = (index: number) => {
+    if (index === 1) setActiveTab('chat');
+    else if (index === 2) setActiveTab('tips');
+    else setActiveTab('none');
+  };
 
   return (
     <section id="ai-assistant" className="section py-20 bg-gray-50">
@@ -105,22 +119,33 @@ const AIAssistant = () => {
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">{subtitle}</p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          {features.map((feature, index) => (
-            <AssistantCard
-              key={index}
-              icon={feature.icon}
-              title={feature.title}
-              description={feature.description}
-            />
-          ))}
-        </div>
-        
-        <div className="text-center">
-          <Button size="lg" className="bg-purple-600 hover:bg-purple-700">
-            <Bot className="mr-2 h-5 w-5" /> {buttonText}
-          </Button>
-        </div>
+        {activeTab === 'none' ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            {features.map((feature, index) => (
+              <AssistantCard
+                key={index}
+                icon={feature.icon}
+                title={feature.title}
+                description={feature.description}
+                onClick={() => handleCardClick(index)}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="max-w-3xl mx-auto mb-12">
+            {activeTab === 'chat' ? <AIChat /> : <DesignTipsGenerator />}
+            
+            <div className="mt-8 text-center">
+              <Button 
+                variant="outline" 
+                onClick={() => setActiveTab('none')}
+                className="mt-4"
+              >
+                {buttonText}
+              </Button>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

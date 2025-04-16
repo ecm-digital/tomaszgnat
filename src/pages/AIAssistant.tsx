@@ -4,6 +4,7 @@ import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 import AIAssistantSection from "../components/sections/AIAssistant";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { Helmet } from "react-helmet";
 
 const AIAssistantPage = () => {
   const { language } = useLanguage();
@@ -14,12 +15,25 @@ const AIAssistantPage = () => {
       ? "KI-Assistent" 
       : "Asystent AI";
 
+  const pageDescription = language === 'en'
+    ? "Interactive AI assistant for UX/UI design and discovery process"
+    : language === 'de'
+      ? "Interaktiver KI-Assistent für UX/UI-Design und Discovery-Prozess"
+      : "Interaktywny asystent AI do projektowania UX/UI i procesu discovery";
+
   return (
     <div className="bg-white">
+      <Helmet>
+        <title>{pageTitle} | Tomasz Gnat</title>
+        <meta name="description" content={pageDescription} />
+      </Helmet>
       <Header />
       <div className="pt-24 pb-10 bg-gray-50">
         <div className="container mx-auto px-6">
           <h1 className="text-4xl font-bold text-center mb-2">{pageTitle}</h1>
+          <p className="text-center text-gray-600 max-w-2xl mx-auto">
+            {pageDescription}
+          </p>
         </div>
       </div>
       <AIAssistantSection />
