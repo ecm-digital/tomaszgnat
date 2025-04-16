@@ -35,15 +35,24 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
 
   useEffect(() => {
     const loadTranslations = async () => {
-      const plTranslations = await import('../translations/pl.json');
-      const enTranslations = await import('../translations/en.json');
-      const deTranslations = await import('../translations/de.json');
-      
-      setTranslations({
-        pl: plTranslations,
-        en: enTranslations,
-        de: deTranslations
-      });
+      try {
+        const plModule = await import('../translations/pl.json');
+        const enModule = await import('../translations/en.json');
+        const deModule = await import('../translations/de.json');
+        
+        // Handle both default export and direct export formats
+        const plTranslations = 'default' in plModule ? plModule.default : plModule;
+        const enTranslations = 'default' in enModule ? enModule.default : enModule;
+        const deTranslations = 'default' in deModule ? deModule.default : deModule;
+        
+        setTranslations({
+          pl: plTranslations,
+          en: enTranslations,
+          de: deTranslations
+        });
+      } catch (error) {
+        console.error('Error loading translations:', error);
+      }
     };
     
     loadTranslations();
