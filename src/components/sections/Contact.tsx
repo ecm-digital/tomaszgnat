@@ -34,8 +34,8 @@ const Contact = () => {
     {
       icon: <FaPhone />,
       title: "Telefon",
-      link: "+48 123 456 789",
-      href: "tel:+48123456789"
+      link: "+48 535 330 323",
+      href: "tel:+48535330323"
     },
     {
       icon: <FaLinkedin />,
