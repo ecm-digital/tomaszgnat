@@ -23,7 +23,6 @@ const Header = () => {
           <a href="#expertise" className="text-gray-600 hover:text-blue-600 transition duration-300">Expertise</a>
           <a href="#projekty" className="text-gray-600 hover:text-blue-600 transition duration-300">Projekty</a>
           <a href="#proces" className="text-gray-600 hover:text-blue-600 transition duration-300">Proces</a>
-          <a href="#referencje" className="text-gray-600 hover:text-blue-600 transition duration-300">Referencje</a>
           <a href="#kontakt" className="text-gray-600 hover:text-blue-600 transition duration-300">Kontakt</a>
         </nav>
         <div className="md:hidden">
