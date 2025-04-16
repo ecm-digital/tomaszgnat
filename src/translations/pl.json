@@ -1,4 +1,3 @@
-
 {
   "nav.home": "Strona główna",
   "nav.about": "O mnie",
@@ -65,7 +64,7 @@
   "projects.small.telecom.title": "System konfiguracji usług telekomunikacyjnych",
   "projects.small.telecom.description": "Projektowanie interfejsu dla systemu konfiguracji i zarządzania usługami telekomunikacyjnymi dla klientów biznesowych.",
   "ai.timeline.title": "Interaktywny Timeline AI",
-  "ai.timeline.description": "Interaktywna oś czasu Twojej kariery, która wykorzystuje AI do generowania szczegółowych opisów projektów, umiejętności i doświadczeń na podstawie pytań użytkownika.",
+  "ai.timeline.description": "Odkryj moją drogę zawodową poprzez interaktywną oś czasu wspieraną przez AI. Zadawaj pytania o moje projekty, umiejętności i doświadczenia, aby uzyskać spersonalizowane, szczegółowe informacje.",
   "ai.simulator.title": "Symulator procesu projektowego",
-  "ai.simulator.description": "Interaktywna symulacja Twojego procesu projektowego, gdzie klienci/rekruterzy mogą przejść przez uproszczoną wersję pracy z Tobą nad hipotetycznym projektem, z AI generującym odpowiedzi i rezultaty."
+  "ai.simulator.description": "Przeżyj mój proces projektowy poprzez interaktywną symulację. Przejdź razem ze mną przez hipotetyczny projekt, gdzie AI generuje odpowiedzi w czasie rzeczywistym i prezentuje moje podejście do rozwiązywania wyzwań projektowych."
 }

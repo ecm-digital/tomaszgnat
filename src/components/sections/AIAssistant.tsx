@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Bot, Search, MessageSquare, Star, Compass, FileText, MonitorSmartphone, Settings, Clock, Play } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -62,7 +61,7 @@ const AIAssistant = () => {
   const [activeTab, setActiveTab] = useState<'none' | 'analysis' | 'chat' | 'tips'>('none');
   const [showFeatures, setShowFeatures] = useState<boolean>(true);
   
-  const allFeatures = language === 'en' ? [
+  const features = language === 'en' ? [
     {
       icon: <Search className="w-6 h-6" />,
       title: "Project analysis",
@@ -84,13 +83,13 @@ const AIAssistant = () => {
     {
       icon: <Clock className="w-6 h-6" />,
       title: "Interactive AI Timeline",
-      description: "Interactive timeline of your career that uses AI to generate detailed descriptions of projects, skills, and experiences based on user questions.",
+      description: t('ai.timeline.description'),
       status: 'coming-soon' as const
     },
     {
       icon: <Play className="w-6 h-6" />,
       title: "Design Process Simulator",
-      description: "Interactive simulation of your design process where clients/recruiters can go through a simplified version of working with you on a hypothetical project, with AI generating responses and results.",
+      description: t('ai.simulator.description'),
       status: 'coming-soon' as const
     },
     {
@@ -139,13 +138,13 @@ const AIAssistant = () => {
     {
       icon: <Clock className="w-6 h-6" />,
       title: "Interaktive KI-Zeitleiste",
-      description: "Interaktive Zeitleiste Ihrer Karriere, die KI nutzt, um detaillierte Beschreibungen von Projekten, Fähigkeiten und Erfahrungen basierend auf Benutzerfragen zu generieren.",
+      description: t('ai.timeline.description'),
       status: 'coming-soon' as const
     },
     {
       icon: <Play className="w-6 h-6" />,
       title: "Design-Prozess-Simulator", 
-      description: "Interaktive Simulation Ihres Designprozesses, bei der Kunden/Recruiter eine vereinfachte Version der Zusammenarbeit mit Ihnen an einem hypothetischen Projekt durchlaufen können, wobei KI Antworten und Ergebnisse generiert.",
+      description: t('ai.simulator.description'),
       status: 'coming-soon' as const
     },
     {
@@ -194,13 +193,13 @@ const AIAssistant = () => {
     {
       icon: <Clock className="w-6 h-6" />,
       title: "Interaktywny Timeline AI",
-      description: "Interaktywna oś czasu Twojej kariery, która wykorzystuje AI do generowania szczegółowych opisów projektów, umiejętności i doświadczeń na podstawie pytań użytkownika.",
+      description: t('ai.timeline.description'),
       status: 'coming-soon' as const
     },
     {
       icon: <Play className="w-6 h-6" />,
       title: "Symulator procesu projektowego",
-      description: "Interaktywna symulacja Twojego procesu projektowego, gdzie klienci/rekruterzy mogą przejść przez uproszczoną wersję pracy z Tobą nad hipotetycznym projektem, z AI generującym odpowiedzi i rezultaty.",
+      description: t('ai.simulator.description'),
       status: 'coming-soon' as const
     },
     {
@@ -274,7 +273,7 @@ const AIAssistant = () => {
         
         {activeTab === 'none' && showFeatures ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-            {allFeatures.map((feature, index) => (
+            {features.map((feature, index) => (
               <AssistantCard
                 key={index}
                 icon={feature.icon}

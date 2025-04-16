@@ -1,4 +1,3 @@
-
 {
   "nav.home": "Home",
   "nav.about": "About me",
@@ -65,7 +64,7 @@
   "projects.small.telecom.title": "Telecom Services Configuration System",
   "projects.small.telecom.description": "Designing an interface for a configuration and management system for telecommunications services for business customers.",
   "ai.timeline.title": "Interactive AI Timeline",
-  "ai.timeline.description": "Interactive timeline of your career that uses AI to generate detailed descriptions of projects, skills, and experiences based on user questions.",
+  "ai.timeline.description": "Explore your career journey through an interactive AI-powered timeline. Ask questions about my projects, skills, and experiences to get personalized, in-depth insights.",
   "ai.simulator.title": "Design Process Simulator",
-  "ai.simulator.description": "Interactive simulation of your design process where clients/recruiters can go through a simplified version of working with you on a hypothetical project, with AI generating responses and results."
+  "ai.simulator.description": "Experience my design process through an interactive simulation. Walk through a hypothetical project together, with AI generating real-time responses and showcasing my approach to solving design challenges."
 }

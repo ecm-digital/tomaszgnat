@@ -1,4 +1,3 @@
-
 {
   "nav.home": "Startseite",
   "nav.about": "Über mich",
@@ -65,7 +64,7 @@
   "projects.small.telecom.title": "Konfigurationssystem für Telekommunikationsdienste",
   "projects.small.telecom.description": "Gestaltung einer Benutzeroberfläche für ein Konfigurations- und Verwaltungssystem für Telekommunikationsdienste für Geschäftskunden.",
   "ai.timeline.title": "Interaktive KI-Zeitleiste",
-  "ai.timeline.description": "Interaktive Zeitleiste Ihrer Karriere, die KI nutzt, um detaillierte Beschreibungen von Projekten, Fähigkeiten und Erfahrungen basierend auf Benutzerfragen zu generieren.",
+  "ai.timeline.description": "Entdecken Sie meine berufliche Reise durch eine interaktive, von KI unterstützte Zeitleiste. Stellen Sie Fragen zu meinen Projekten, Fähigkeiten und Erfahrungen, um personalisierte, detaillierte Einblicke zu erhalten.",
   "ai.simulator.title": "Design-Prozess-Simulator",
-  "ai.simulator.description": "Interaktive Simulation Ihres Designprozesses, bei der Kunden/Recruiter eine vereinfachte Version der Zusammenarbeit mit Ihnen an einem hypothetischen Projekt durchlaufen können, wobei KI Antworten und Ergebnisse generiert."
+  "ai.simulator.description": "Erleben Sie meinen Designprozess durch eine interaktive Simulation. Gehen Sie gemeinsam durch ein hypothetisches Projekt, wobei KI Echtzeitantworten generiert und meinen Ansatz zur Lösung von Designherausforderungen aufzeigt."
 }
