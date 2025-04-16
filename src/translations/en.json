@@ -27,5 +27,18 @@
   "services.consulting": "Consulting Services",
   "expertise.title": "Areas of Expertise",
   "process.title": "My Process",
-  "industry.title": "Industry Specializations"
+  "industry.title": "Industry Specializations",
+  "projects.title": "Selected Projects",
+  "projects.more": "More Projects",
+  "projects.filter.all": "All",
+  "projects.filter.ecommerce": "E-commerce",
+  "projects.filter.banking": "Banking",
+  "projects.filter.healthcare": "Healthcare",
+  "projects.filter.mobile": "Mobile",
+  "projects.filter.telecom": "Telecom",
+  "projects.viewMore": "View more",
+  "projects.viewCaseStudy": "View full case study",
+  "projects.client": "Client:",
+  "projects.role": "My Role:",
+  "projects.results": "Key Results:"
 }

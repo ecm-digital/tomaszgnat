@@ -27,5 +27,18 @@
   "services.consulting": "Beratungsdienstleistungen",
   "expertise.title": "Fachgebiete",
   "process.title": "Mein Prozess",
-  "industry.title": "Branchenspezialisierungen"
+  "industry.title": "Branchenspezialisierungen",
+  "projects.title": "Ausgewählte Projekte",
+  "projects.more": "Mehr Projekte",
+  "projects.filter.all": "Alle",
+  "projects.filter.ecommerce": "E-Commerce",
+  "projects.filter.banking": "Banking",
+  "projects.filter.healthcare": "Gesundheitswesen",
+  "projects.filter.mobile": "Mobile",
+  "projects.filter.telecom": "Telekommunikation",
+  "projects.viewMore": "Mehr anzeigen",
+  "projects.viewCaseStudy": "Vollständige Fallstudie ansehen",
+  "projects.client": "Kunde:",
+  "projects.role": "Meine Rolle:",
+  "projects.results": "Wichtigste Ergebnisse:"
 }

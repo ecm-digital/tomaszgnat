@@ -27,5 +27,18 @@
   "services.consulting": "Usługi konsultingowe",
   "expertise.title": "Obszary ekspertyzy",
   "process.title": "Mój proces",
-  "industry.title": "Specjalizacje branżowe"
+  "industry.title": "Specjalizacje branżowe",
+  "projects.title": "Wybrane projekty",
+  "projects.more": "Więcej projektów",
+  "projects.filter.all": "Wszystkie",
+  "projects.filter.ecommerce": "E-commerce",
+  "projects.filter.banking": "Bankowość",
+  "projects.filter.healthcare": "Ochrona zdrowia",
+  "projects.filter.mobile": "Mobilne",
+  "projects.filter.telecom": "Telekomunikacja",
+  "projects.viewMore": "Zobacz więcej",
+  "projects.viewCaseStudy": "Zobacz pełne case study",
+  "projects.client": "Klient:",
+  "projects.role": "Moja rola:",
+  "projects.results": "Kluczowe rezultaty:"
 }
