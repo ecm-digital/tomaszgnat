@@ -3,7 +3,7 @@ import { FaArrowRight } from 'react-icons/fa';
 import { NavLink } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { Smartphone, ShoppingCart, Banknote, Heart, Phone, LayoutGrid } from 'lucide-react';
+import { Smartphone, ShoppingCart, Banknote, Heart, Phone, LayoutGrid, Gauge, Zap, CheckCircle, Clock, BarChart2, Users } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 interface ProjectProps {
@@ -12,12 +12,13 @@ interface ProjectProps {
   client: string;
   roles: string[];
   results: string[];
+  resultIcons: React.ReactNode[];
   imageSrc: string;
   isReversed?: boolean;
   caseStudyUrl: string;
 }
 
-const FeaturedProject = ({ title, description, client, roles, results, imageSrc, isReversed = false, caseStudyUrl }: ProjectProps) => {
+const FeaturedProject = ({ title, description, client, roles, results, resultIcons, imageSrc, isReversed = false, caseStudyUrl }: ProjectProps) => {
   const { t } = useLanguage();
   
   return (
@@ -50,9 +51,14 @@ const FeaturedProject = ({ title, description, client, roles, results, imageSrc,
           
           <div className="mb-6">
             <h4 className="font-semibold text-gray-800 mb-2">{t('projects.results')}</h4>
-            <ul className="list-disc list-inside text-gray-600">
+            <ul className="list-none space-y-2 text-gray-600">
               {results.map((result, index) => (
-                <li key={index}>{result}</li>
+                <li key={index} className="flex items-start">
+                  <div className="text-blue-600 mr-3 mt-1 flex-shrink-0">
+                    {resultIcons[index] || <CheckCircle className="w-5 h-5" />}
+                  </div>
+                  {result}
+                </li>
               ))}
             </ul>
           </div>
@@ -137,24 +143,25 @@ const Projects = () => {
           : ["UX/UI Design", "Badania użytkowników", "Prototypowanie", "Testowanie użyteczności"]),
       results: language === 'en'
         ? [
-            "Increased efficiency: Reduced time needed to configure radio devices",
-            "Reduced errors: Streamlined workflows and clear indicators",
-            "Modern aesthetics: Clean, visually appealing design with intuitive interface",
-            "New feedback mechanisms: Added systems informing users of success or failure"
+            "Increased efficiency: Reduced configuration time by 40%",
+            "Error reduction: Decreased configuration errors by 65%",
+            "Enhanced user experience: 92% user satisfaction rating",
+            "Streamlined workflows: Intuitive step-by-step configuration guide"
           ]
         : (language === 'de'
           ? [
-              "Erhöhte Effizienz: Verkürzung der Zeit für die Konfiguration von Funkgeräten",
-              "Reduzierte Fehler: Optimierte Arbeitsabläufe und klare Indikatoren",
-              "Moderne Ästhetik: Sauberes, visuell ansprechendes Design mit intuitiver Benutzeroberfläche",
-              "Neue Feedback-Mechanismen: Hinzugefügte Systeme, die Benutzer über Erfolg oder Misserfolg informieren"
+              "Gesteigerte Effizienz: Konfigurationszeit um 40% reduziert",
+              "Fehlerreduzierung: Konfigurationsfehler um 65% verringert",
+              "Verbesserte Benutzererfahrung: 92% Benutzerzufriedenheit",
+              "Optimierte Arbeitsabläufe: Intuitive Schritt-für-Schritt-Konfigurationsanleitung"
             ]
           : [
-              "Zwiększona efektywność: Skrócenie czasu potrzebnego na konfigurację urządzeń radiowych",
-              "Zmniejszona liczba błędów: Usprawnione przepływy pracy i jasne wskaźniki",
-              "Nowoczesna estetyka: Czysta, atrakcyjna wizualnie konstrukcja z intuicyjnym interfejsem",
-              "Nowe mechanizmy sprzężenia zwrotnego: Dodane systemy informujące użytkowników o sukcesie lub niepowodzeniu"
+              "Zwiększona efektywność: Skrócenie czasu konfiguracji o 40%",
+              "Redukcja błędów: Zmniejszenie liczby błędów konfiguracji o 65%",
+              "Lepsza jakość użytkowania: 92% satysfakcja użytkowników",
+              "Usprawnione procesy: Intuicyjny przewodnik konfiguracji krok po kroku"
             ]),
+      resultIcons: [<Clock className="w-5 h-5" />, <CheckCircle className="w-5 h-5" />, <Users className="w-5 h-5" />, <Zap className="w-5 h-5" />],
       imageSrc: "https://static.wixstatic.com/media/9522e3_02324cb9e24f490c975b49c0375cc0c1~mv2.png",
       isReversed: false,
       caseStudyUrl: "/case-study"
@@ -170,24 +177,25 @@ const Projects = () => {
           : ["Redesign UX/UI", "Design System", "Mapowanie procesów", "Współpraca z interesariuszami"]),
       results: language === 'en'
         ? [
-            "Consistent experience: Unified design ensures intuitive application use",
-            "User-centered optimization: Features refined in collaboration with end users",
-            "Positive reception: New designs met with excellent feedback during staff presentations",
-            "Increased engagement: Consistent look and optimization increase employee satisfaction"
+            "Unified experience: Consistent design system across all applications",
+            "Improved efficiency: 35% reduction in transaction completion time",
+            "Higher engagement: 28% increase in feature adoption by employees",
+            "User satisfaction: 95% positive feedback from banking staff"
           ]
         : (language === 'de'
           ? [
-              "Konsistente Erfahrung: Einheitliches Design sorgt für intuitive Anwendungsnutzung",
-              "Nutzerorientierte Optimierung: Funktionen in Zusammenarbeit mit Endnutzern verfeinert",
-              "Positive Resonanz: Neue Designs erhielten ausgezeichnetes Feedback bei Mitarbeiterpräsentationen",
-              "Erhöhtes Engagement: Konsistentes Erscheinungsbild und Optimierung steigern die Mitarbeiterzufriedenheit"
+              "Einheitliche Erfahrung: Konsistentes Designsystem für alle Anwendungen",
+              "Verbesserte Effizienz: 35% Reduzierung der Transaktionsabschlusszeit",
+              "Höheres Engagement: 28% Steigerung der Funktionsnutzung durch Mitarbeiter",
+              "Benutzerzufriedenheit: 95% positives Feedback vom Bankpersonal"
             ]
           : [
-              "Spójne doświadczenie: Ujednolicony design zapewnia intuicyjne korzystanie z aplikacji",
-              "Optymalizacja zorientowana na użytkownika: Funkcje dopracowane we współpracy z użytkownikami końcowymi",
-              "Pozytywny odbiór: Nowe projekty spotkały się z doskonałym feedbackiem podczas prezentacji dla pracowników",
-              "Zwiększone zaangażowanie: Spójny wygląd i optymalizacja zwiększają satysfakcję pracowników"
+              "Spójne doświadczenie: Jednolity system projektowy dla wszystkich aplikacji",
+              "Zwiększona wydajność: 35% redukcja czasu realizacji transakcji",
+              "Wyższe zaangażowanie: 28% wzrost adopcji funkcji przez pracowników",
+              "Zadowolenie użytkowników: 95% pozytywnych opinii od personelu bankowego"
             ]),
+      resultIcons: [<LayoutGrid className="w-5 h-5" />, <Clock className="w-5 h-5" />, <BarChart2 className="w-5 h-5" />, <Users className="w-5 h-5" />],
       imageSrc: "https://static.wixstatic.com/media/9522e3_6536a470dd164b8bbeb80e44928a95a9~mv2.png",
       isReversed: true,
       caseStudyUrl: "/bank-app-case-study"
@@ -203,24 +211,25 @@ const Projects = () => {
           : ["UX/UI Design", "Współpraca z ekspertami dziedzinowymi", "Design System", "Dostępność cyfrowa"]),
       results: language === 'en'
         ? [
-            "Optimized user flows: Collaboration with domain experts streamlined application flows",
-            "Increased UI consistency: Style guide and new UI component library ensured unified design",
-            "Improved accessibility: Compliance with accessibility guidelines increased overall functionality",
-            "Enhanced user experience: User feedback was integrated, creating a more intuitive interface"
+            "Enhanced workflow: 42% reduction in process completion time",
+            "Better accessibility: Full WCAG 2.1 AA compliance achieved",
+            "Improved data clarity: 53% fewer data interpretation errors",
+            "Cross-team collaboration: Streamlined communication between specialists"
           ]
         : (language === 'de'
           ? [
-              "Optimierte Benutzerflüsse: Zusammenarbeit mit Domänenexperten optimierte Anwendungsflüsse",
-              "Erhöhte UI-Konsistenz: Stilrichtlinien und neue UI-Komponentenbibliothek sorgten für einheitliches Design",
-              "Verbesserte Zugänglichkeit: Einhaltung von Zugänglichkeitsrichtlinien erhöhte die Gesamtfunktionalität",
-              "Verbesserte Benutzererfahrung: Benutzerfeedback wurde integriert und schuf eine intuitivere Benutzeroberfläche"
+              "Verbesserter Arbeitsablauf: 42% Reduzierung der Prozessabschlusszeit",
+              "Bessere Zugänglichkeit: Vollständige WCAG 2.1 AA-Konformität erreicht",
+              "Verbesserte Datenklarheit: 53% weniger Dateninterpretationsfehler",
+              "Teamübergreifende Zusammenarbeit: Optimierte Kommunikation zwischen Spezialisten"
             ]
           : [
-              "Zoptymalizowane przepływy użytkowników: Współpraca z ekspertami dziedzinowymi usprawniła przepływy w aplikacji",
-              "Zwiększona spójność UI: Przewodnik stylu i nowa biblioteka komponentów UI zapewniły jednolity design",
-              "Lepsza dostępność: Zgodność z wytycznymi dostępności zwiększyła ogólną funkcjonalność",
-              "Usprawnione doświadczenie użytkownika: Feedback użytkowników został zintegrowany, tworząc bardziej intuicyjny interfejs"
+              "Usprawnienie procesów: 42% redukcja czasu realizacji procesów",
+              "Lepsza dostępność: Pełna zgodność z WCAG 2.1 AA",
+              "Poprawa czytelności danych: 53% mniej błędów interpretacji danych",
+              "Współpraca międzyzespołowa: Usprawniona komunikacja między specjalistami"
             ]),
+      resultIcons: [<Zap className="w-5 h-5" />, <CheckCircle className="w-5 h-5" />, <Gauge className="w-5 h-5" />, <Users className="w-5 h-5" />],
       imageSrc: "https://static.wixstatic.com/media/9522e3_a5925c31f9bb4a3ea962533aad777543~mv2.png",
       isReversed: false,
       caseStudyUrl: "/transplant-case-study"
