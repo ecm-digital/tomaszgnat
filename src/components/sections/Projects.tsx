@@ -1,4 +1,3 @@
-
 import { FaArrowRight } from 'react-icons/fa';
 import { NavLink } from 'react-router-dom';
 import { useState, useEffect } from 'react';
@@ -320,10 +319,6 @@ const Projects = () => {
         </h2>
         
         <div className="bg-white rounded-xl p-10 shadow-sm mb-16">
-          <h3 className="text-2xl font-semibold mb-8 text-center">
-            {t('projects.featured.title')}
-          </h3>
-          
           {featuredProjects.map((project, index) => (
             <FeaturedProject key={index} {...project} />
           ))}
