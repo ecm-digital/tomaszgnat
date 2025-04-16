@@ -1,0 +1,21 @@
+
+{
+  "nav.home": "Strona główna",
+  "nav.about": "O mnie",
+  "nav.expertise": "Expertise",
+  "nav.projects": "Projekty",
+  "nav.process": "Proces",
+  "nav.contact": "Kontakt",
+  "hero.title": "Product Designer & Discovery Consultant",
+  "hero.subtitle": "Transformuję złożone wyzwania w intuicyjne rozwiązania cyfrowe",
+  "hero.description": "Pomagam firmom i przedsiębiorcom poprawiać doświadczenia użytkowników z ich produktami, optymalizując procesy i koszty w celu zwiększenia zyskowności.",
+  "hero.cta.projects": "Zobacz projekty",
+  "hero.cta.contact": "Skontaktuj się",
+  "contact.title": "Rozpocznijmy współpracę",
+  "contact.description": "Jeśli szukasz doświadczonego projektanta produktu, który pomoże Ci przekształcić Twoje pomysły w wyjątkowe doświadczenia cyfrowe, skontaktuj się ze mną. Wspólnie stworzymy produkt, który zachwaci Twoich użytkowników i spełni cele biznesowe.",
+  "contact.email": "Email",
+  "contact.phone": "Telefon",
+  "contact.linkedin": "LinkedIn",
+  "contact.cta": "Napisz do mnie",
+  "footer.copyright": "Wszelkie prawa zastrzeżone."
+}

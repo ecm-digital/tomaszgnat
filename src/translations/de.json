@@ -1,0 +1,21 @@
+
+{
+  "nav.home": "Startseite",
+  "nav.about": "Über mich",
+  "nav.expertise": "Expertise",
+  "nav.projects": "Projekte",
+  "nav.process": "Prozess",
+  "nav.contact": "Kontakt",
+  "hero.title": "Produktdesigner & Discovery-Berater",
+  "hero.subtitle": "Ich transformiere komplexe Herausforderungen in intuitive digitale Lösungen",
+  "hero.description": "Ich helfe Unternehmen und Unternehmern, die Benutzererfahrung mit ihren Produkten zu verbessern, indem ich Prozesse und Kosten optimiere, um die Rentabilität zu steigern.",
+  "hero.cta.projects": "Projekte ansehen",
+  "hero.cta.contact": "Kontaktieren Sie mich",
+  "contact.title": "Lassen Sie uns zusammenarbeiten",
+  "contact.description": "Wenn Sie einen erfahrenen Produktdesigner suchen, der Ihnen hilft, Ihre Ideen in außergewöhnliche digitale Erlebnisse umzusetzen, kontaktieren Sie mich. Gemeinsam werden wir ein Produkt schaffen, das Ihre Benutzer begeistert und Ihre Geschäftsziele erfüllt.",
+  "contact.email": "E-Mail",
+  "contact.phone": "Telefon",
+  "contact.linkedin": "LinkedIn",
+  "contact.cta": "Schreiben Sie mir",
+  "footer.copyright": "Alle Rechte vorbehalten."
+}

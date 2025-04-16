@@ -1,9 +1,11 @@
 
 import React, { useEffect, useRef } from "react";
 import { Cloud, CloudSun, Sparkles } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const Hero = () => {
   const canvasRef = useRef<HTMLDivElement>(null);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const elements = Array(8).fill(0).map((_, i) => {
@@ -39,12 +41,12 @@ const Hero = () => {
       <div className="container mx-auto px-6 z-10">
         <div className="flex flex-col-reverse md:flex-row items-center">
           <div className="md:w-1/2 mt-8 md:mt-0">
-            <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-3">Product Designer & Discovery Consultant</h1>
-            <h2 className="text-xl md:text-2xl text-gray-600 mb-4">Transformuję złożone wyzwania w intuicyjne rozwiązania cyfrowe</h2>
-            <p className="text-lg text-gray-700 mb-6">Pomagam firmom i przedsiębiorcom poprawiać doświadczenia użytkowników z ich produktami, optymalizując procesy i koszty w celu zwiększenia zyskowności.</p>
+            <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-3">{t('hero.title')}</h1>
+            <h2 className="text-xl md:text-2xl text-gray-600 mb-4">{t('hero.subtitle')}</h2>
+            <p className="text-lg text-gray-700 mb-6">{t('hero.description')}</p>
             <div className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4">
-              <a href="#projekty" className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition duration-300 text-center">Zobacz projekty</a>
-              <a href="#kontakt" className="bg-white hover:bg-gray-100 text-blue-600 border border-blue-600 font-medium py-2 px-6 rounded-lg transition duration-300 text-center">Skontaktuj się</a>
+              <a href="#projekty" className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition duration-300 text-center">{t('hero.cta.projects')}</a>
+              <a href="#kontakt" className="bg-white hover:bg-gray-100 text-blue-600 border border-blue-600 font-medium py-2 px-6 rounded-lg transition duration-300 text-center">{t('hero.cta.contact')}</a>
             </div>
           </div>
           <div className="md:w-1/2 flex justify-center">

@@ -13,28 +13,31 @@ import PartnerPortalCaseStudy from "./pages/PartnerPortalCaseStudy";
 import EcommerceB2BCaseStudy from "./pages/EcommerceB2BCaseStudy";
 import EcommerceManagementCaseStudy from "./pages/EcommerceManagementCaseStudy";
 import ScrollToTop from "./components/utils/ScrollToTop";
+import { LanguageProvider } from "./contexts/LanguageContext";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/case-study" element={<CaseStudy />} />
-          <Route path="/bank-app-case-study" element={<BankAppCaseStudy />} />
-          <Route path="/transplant-case-study" element={<TransplantCaseStudy />} />
-          <Route path="/partner-portal-case-study" element={<PartnerPortalCaseStudy />} />
-          <Route path="/ecommerce-b2b-case-study" element={<EcommerceB2BCaseStudy />} />
-          <Route path="/ecommerce-management-case-study" element={<EcommerceManagementCaseStudy />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
+      <LanguageProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <ScrollToTop />
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/case-study" element={<CaseStudy />} />
+            <Route path="/bank-app-case-study" element={<BankAppCaseStudy />} />
+            <Route path="/transplant-case-study" element={<TransplantCaseStudy />} />
+            <Route path="/partner-portal-case-study" element={<PartnerPortalCaseStudy />} />
+            <Route path="/ecommerce-b2b-case-study" element={<EcommerceB2BCaseStudy />} />
+            <Route path="/ecommerce-management-case-study" element={<EcommerceManagementCaseStudy />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </LanguageProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );

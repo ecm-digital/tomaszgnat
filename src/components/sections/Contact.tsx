@@ -1,5 +1,6 @@
 
 import { FaEnvelope, FaPhone, FaLinkedin } from 'react-icons/fa';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface ContactCardProps {
   icon: React.ReactNode;
@@ -24,22 +25,24 @@ const ContactCard = ({ icon, title, link, href }: ContactCardProps) => (
 );
 
 const Contact = () => {
+  const { t } = useLanguage();
+  
   const contactMethods = [
     {
       icon: <FaEnvelope />,
-      title: "Email",
+      title: t('contact.email'),
       link: "kontakt@tomaszgnat.com",
       href: "mailto:kontakt@tomaszgnat.com"
     },
     {
       icon: <FaPhone />,
-      title: "Telefon",
+      title: t('contact.phone'),
       link: "+48 535 330 323",
       href: "tel:+48535330323"
     },
     {
       icon: <FaLinkedin />,
-      title: "LinkedIn",
+      title: t('contact.linkedin'),
       link: "linkedin.com/in/tomaszgnat",
       href: "https://linkedin.com/in/tomaszgnat"
     }
@@ -49,8 +52,8 @@ const Contact = () => {
     <section id="kontakt" className="section bg-blue-600 text-white py-20">
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-6">Rozpocznijmy współpracę</h2>
-          <p className="text-lg mb-8">Jeśli szukasz doświadczonego projektanta produktu, który pomoże Ci przekształcić Twoje pomysły w wyjątkowe doświadczenia cyfrowe, skontaktuj się ze mną. Wspólnie stworzymy produkt, który zachwaci Twoich użytkowników i spełni cele biznesowe.</p>
+          <h2 className="text-3xl font-bold mb-6">{t('contact.title')}</h2>
+          <p className="text-lg mb-8">{t('contact.description')}</p>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
             {contactMethods.map((method, index) => (
@@ -65,7 +68,7 @@ const Contact = () => {
           </div>
           
           <a href="mailto:kontakt@tomaszgnat.com" className="inline-block bg-white text-blue-600 font-medium py-3 px-8 rounded-lg hover:bg-blue-50 transition duration-300">
-            Napisz do mnie
+            {t('contact.cta')}
           </a>
         </div>
       </div>

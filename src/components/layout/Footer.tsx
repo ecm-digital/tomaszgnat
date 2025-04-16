@@ -1,7 +1,10 @@
 
 import { FaLinkedin, FaTwitter, FaDribbble, FaMedium } from 'react-icons/fa';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const Footer = () => {
+  const { t } = useLanguage();
+  
   return (
     <footer className="bg-gray-900 text-white py-10">
       <div className="container mx-auto px-6">
@@ -30,7 +33,7 @@ const Footer = () => {
         <hr className="border-gray-800 my-8" />
         
         <div className="text-center text-gray-500 text-sm">
-          &copy; {new Date().getFullYear()} Tomasz Gnat. Wszelkie prawa zastrzeżone.
+          &copy; {new Date().getFullYear()} Tomasz Gnat. {t('footer.copyright')}
         </div>
       </div>
     </footer>
