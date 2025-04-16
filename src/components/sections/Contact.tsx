@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { FaEnvelope, FaPhone, FaLinkedin, FaLocationArrow } from 'react-icons/fa';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -186,7 +185,9 @@ const Contact = () => {
                           name="name"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-gray-700 font-medium">{t('contact.form.name') || "Name"}</FormLabel>
+                              <FormLabel>
+                                {t('contact.form.name') || "Name"}
+                              </FormLabel>
                               <FormControl>
                                 <Input 
                                   placeholder="John Doe" 
@@ -204,7 +205,9 @@ const Contact = () => {
                           name="email"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-gray-700 font-medium">{t('contact.form.email') || "Email"}</FormLabel>
+                              <FormLabel>
+                                {t('contact.form.email') || "Email"}
+                              </FormLabel>
                               <FormControl>
                                 <Input 
                                   placeholder="john@example.com" 
@@ -224,7 +227,9 @@ const Contact = () => {
                         name="subject"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-gray-700 font-medium">{t('contact.form.subject') || "Subject"}</FormLabel>
+                            <FormLabel>
+                              {t('contact.form.subject') || "Subject"}
+                            </FormLabel>
                             <FormControl>
                               <Input 
                                 placeholder="Project Inquiry" 
@@ -242,7 +247,9 @@ const Contact = () => {
                         name="message"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-gray-700 font-medium">{t('contact.form.message') || "Message"}</FormLabel>
+                            <FormLabel>
+                              {t('contact.form.message') || "Message"}
+                            </FormLabel>
                             <FormControl>
                               <Textarea 
                                 placeholder="Tell us about your project..." 
