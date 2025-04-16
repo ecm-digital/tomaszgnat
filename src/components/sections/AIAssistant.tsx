@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Bot, Search, MessageSquare, Star, Compass, FileText, MonitorSmartphone, Settings } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -11,38 +12,11 @@ interface AssistantCardProps {
   icon: React.ReactNode;
   title: string;
   description: string;
-  onClick?: () => void;
-}
-
-const AssistantCard = ({ icon, title, description, onClick }: AssistantCardProps) => {
-  return (
-    <Card 
-      className="border-none shadow-md hover:shadow-lg transition-shadow duration-300 cursor-pointer"
-      onClick={onClick}
-    >
-      <CardContent className="p-6">
-        <div className="w-12 h-12 rounded-full bg-purple-50 flex items-center justify-center mb-4">
-          <div className="text-purple-600">
-            {icon}
-          </div>
-        </div>
-        <h3 className="text-xl font-semibold mb-3">{title}</h3>
-        <p className="text-gray-600">{description}</p>
-      </CardContent>
-    </Card>
-  );
-};
-
-interface AIFeatureCardProps {
-  icon: React.ReactNode;
-  title: string;
-  description: string;
   status: 'available' | 'coming-soon';
-  path?: string;
   onClick?: () => void;
 }
 
-const AIFeatureCard = ({ icon, title, description, status, onClick }: AIFeatureCardProps) => {
+const AssistantCard = ({ icon, title, description, status, onClick }: AssistantCardProps) => {
   const { language } = useLanguage();
   
   const statusText = status === 'available' 
@@ -88,61 +62,23 @@ const AIAssistant = () => {
   const [activeTab, setActiveTab] = useState<'none' | 'analysis' | 'chat' | 'tips'>('none');
   const [showFeatures, setShowFeatures] = useState<boolean>(true);
   
-  const features = language === 'en' ? [
+  const allFeatures = language === 'en' ? [
     {
       icon: <Search className="w-6 h-6" />,
       title: "Project analysis",
-      description: "Describe your project, and AI will analyze its needs and suggest the best solutions."
+      description: "Describe your project, and AI will analyze its needs and suggest the best solutions.",
+      status: 'available' as const
     },
     {
       icon: <MessageSquare className="w-6 h-6" />,
       title: "Assistant chat",
-      description: "Ask questions about UX/UI design, discovery process, or experience from similar projects."
+      description: "Ask questions about UX/UI design, discovery process, or experience from similar projects.",
+      status: 'available' as const
     },
     {
       icon: <Star className="w-6 h-6" />,
       title: "Design tips",
-      description: "Get personalized design tips tailored to your specific needs and project requirements."
-    }
-  ] : language === 'de' ? [
-    {
-      icon: <Search className="w-6 h-6" />,
-      title: "Projektanalyse",
-      description: "Beschreiben Sie Ihr Projekt, und die KI wird dessen Anforderungen analysieren und die besten Lösungen vorschlagen."
-    },
-    {
-      icon: <MessageSquare className="w-6 h-6" />,
-      title: "Assistenten-Chat",
-      description: "Stellen Sie Fragen zu UX/UI-Design, Entdeckungsprozessen oder Erfahrungen aus ähnlichen Projekten."
-    },
-    {
-      icon: <Star className="w-6 h-6" />,
-      title: "Design-Tipps",
-      description: "Erhalten Sie personalisierte Design-Tipps, die auf Ihre spezifischen Bedürfnisse und Projektanforderungen zugeschnitten sind."
-    }
-  ] : [
-    {
-      icon: <Search className="w-6 h-6" />,
-      title: "Analiza projektu",
-      description: "Opisz swój projekt, a AI przeanalizuje jego potrzeby i zaproponuje najlepsze rozwiązania."
-    },
-    {
-      icon: <MessageSquare className="w-6 h-6" />,
-      title: "Czat z asystentem",
-      description: "Zadawaj pytania dotyczące projektowania UX/UI, procesu discovery lub doświadczeń z podobnych projektów."
-    },
-    {
-      icon: <Star className="w-6 h-6" />,
-      title: "Wskazówki projektowe",
-      description: "Otrzymaj spersonalizowane wskazówki projektowe dopasowane do Twoich specyficznych potrzeb i wymagań projektu."
-    }
-  ];
-  
-  const allFeatures = language === 'en' ? [
-    {
-      icon: <MessageSquare className="w-6 h-6" />,
-      title: "UX/UI AI Assistant",
-      description: "Intelligent assistant to answer questions about services, provide project recommendations, schedule consultations, and explain methodologies.",
+      description: "Get personalized design tips tailored to your specific needs and project requirements.",
       status: 'available' as const
     },
     {
@@ -171,9 +107,21 @@ const AIAssistant = () => {
     }
   ] : language === 'de' ? [
     {
+      icon: <Search className="w-6 h-6" />,
+      title: "Projektanalyse",
+      description: "Beschreiben Sie Ihr Projekt, und die KI wird dessen Anforderungen analysieren und die besten Lösungen vorschlagen.",
+      status: 'available' as const
+    },
+    {
       icon: <MessageSquare className="w-6 h-6" />,
-      title: "UX/UI KI-Assistent",
-      description: "Intelligenter Assistent, der Fragen zu Dienstleistungen beantwortet, Projektempfehlungen gibt, Beratungstermine vereinbart und Methoden erklärt.",
+      title: "Assistenten-Chat",
+      description: "Stellen Sie Fragen zu UX/UI-Design, Entdeckungsprozessen oder Erfahrungen aus ähnlichen Projekten.",
+      status: 'available' as const
+    },
+    {
+      icon: <Star className="w-6 h-6" />,
+      title: "Design-Tipps",
+      description: "Erhalten Sie personalisierte Design-Tipps, die auf Ihre spezifischen Bedürfnisse und Projektanforderungen zugeschnitten sind.",
       status: 'available' as const
     },
     {
@@ -202,9 +150,21 @@ const AIAssistant = () => {
     }
   ] : [
     {
+      icon: <Search className="w-6 h-6" />,
+      title: "Analiza projektu",
+      description: "Opisz swój projekt, a AI przeanalizuje jego potrzeby i zaproponuje najlepsze rozwiązania.",
+      status: 'available' as const
+    },
+    {
       icon: <MessageSquare className="w-6 h-6" />,
-      title: "Asystent AI UX/UI",
-      description: "Inteligentny asystent widoczny w prawym dolnym rogu strony, który pomaga odwiedzającym uzyskać odpowiedzi na pytania o usługi, otrzymać rekomendacje, umówić konsultację i pogłębić wiedzę o procesie pracy.",
+      title: "Czat z asystentem",
+      description: "Zadawaj pytania dotyczące projektowania UX/UI, procesu discovery lub doświadczeń z podobnych projektów.",
+      status: 'available' as const
+    },
+    {
+      icon: <Star className="w-6 h-6" />,
+      title: "Wskazówki projektowe",
+      description: "Otrzymaj spersonalizowane wskazówki projektowe dopasowane do Twoich specyficznych potrzeb i wymagań projektu.",
       status: 'available' as const
     },
     {
@@ -234,10 +194,10 @@ const AIAssistant = () => {
   ];
 
   const title = language === 'en' 
-    ? "AI Assistant" 
+    ? "Tomasz Gnat's AI Assistants" 
     : language === 'de' 
-      ? "KI-Assistent" 
-      : "Asystent AI";
+      ? "KI-Assistenten von Tomasz Gnat" 
+      : "Asystenci AI Tomasza Gnata";
   
   const subtitle = language === 'en' 
     ? "Leverage the power of artificial intelligence in your project" 
@@ -251,95 +211,13 @@ const AIAssistant = () => {
       ? "Zurück" 
       : "Powrót";
       
-  const allFeaturesTitle = language === 'en'
-    ? "All AI Features"
-    : language === 'de'
-      ? "Alle KI-Funktionen"
-      : "Wszystkie funkcje AI";
-      
-  const quickToolsTitle = language === 'en'
-    ? "Quick Tools"
-    : language === 'de'
-      ? "Schnellwerkzeuge"
-      : "Szybkie narzędzia";
-      
-  const benefitsTitle = language === 'en' 
-    ? "Benefits" 
-    : language === 'de' 
-      ? "Vorteile" 
-      : "Korzyści";
-      
-  const forRecruitment = language === 'en' 
-    ? "For Recruitment" 
-    : language === 'de' 
-      ? "Für die Rekrutierung" 
-      : "Dla rekrutacji";
-      
-  const forClients = language === 'en' 
-    ? "For Clients" 
-    : language === 'de' 
-      ? "Für Kunden" 
-      : "Dla klientów";
-      
-  const recruitmentBenefits = language === 'en' 
-    ? [
-        "Demonstration of innovation - showing you're up to date with the latest technologies",
-        "Standing out from the competition - your CV/portfolio immediately stands out",
-        "Skill presentation - showing the ability to implement advanced, interactive solutions",
-        "Confirmation of UX/UI knowledge - implementing AI in a user-friendly way confirms your competencies"
-      ] 
-    : language === 'de' 
-      ? [
-          "Demonstration von Innovation - zeigt, dass Sie mit den neuesten Technologien Schritt halten",
-          "Abhebung von der Konkurrenz - Ihr Lebenslauf/Portfolio hebt sich sofort ab",
-          "Präsentation von Fähigkeiten - zeigt die Fähigkeit, fortschrittliche, interaktive Lösungen zu implementieren",
-          "Bestätigung des UX/UI-Wissens - die Implementierung von KI auf benutzerfreundliche Weise bestätigt Ihre Kompetenzen"
-        ] 
-      : [
-          "Demonstracja innowacyjności - pokazujesz, że jesteś na bieżąco z najnowszymi technologiami",
-          "Wyróżnienie na tle konkurencji - Twoje CV/portfolio natychmiast wyróżnia się na tle standardowych stron",
-          "Prezentacja umiejętności - pokazujesz zdolność do wdrażania zaawansowanych, interaktywnych rozwiązań",
-          "Potwierdzenie znajomości UX/UI - implementacja AI w przyjazny dla użytkownika sposób potwierdza Twoje kompetencje"
-        ];
-        
-  const clientBenefits = language === 'en' 
-    ? [
-        "Immediate value - visitors immediately receive concrete value (analyses, recommendations)",
-        "Acceleration of the sales process - automation of initial consultation stages",
-        "Lead qualification - identification of the most promising potential clients",
-        "Building trust - demonstrating your expertise and processes in an interactive way"
-      ] 
-    : language === 'de' 
-      ? [
-          "Sofortiger Wert - Besucher erhalten sofort konkreten Wert (Analysen, Empfehlungen)",
-          "Beschleunigung des Verkaufsprozesses - Automatisierung der ersten Beratungsphasen",
-          "Lead-Qualifizierung - Identifizierung der vielversprechendsten potenziellen Kunden",
-          "Aufbau von Vertrauen - Demonstration Ihrer Expertise und Prozesse auf interaktive Weise"
-        ] 
-      : [
-          "Natychmiastowa wartość - odwiedzający od razu otrzymują konkretną wartość (analizy, rekomendacje)",
-          "Przyspieszenie procesu sprzedażowego - automatyzacja wstępnych etapów konsultacji",
-          "Kwalifikacja leadów - identyfikacja najbardziej obiecujących potencjalnych klientów",
-          "Budowanie zaufania - demonstracja Twojej ekspertyzy i procesów w interaktywny sposób"
-        ];
-
-  const handleCardClick = (index: number) => {
-    if (index === 0) setActiveTab('analysis');
-    else if (index === 1) setActiveTab('chat');
-    else if (index === 2) setActiveTab('tips');
-    else setActiveTab('none');
-    
-    setShowFeatures(false);
-  };
-  
-  const handleFeatureClick = (feature: any) => {
+  const handleFeatureClick = (feature: any, index: number) => {
     if (feature.status === 'available') {
-      if (feature.title.includes('UX/UI AI Assistant') || 
-          feature.title.includes('UX/UI KI-Assistent') || 
-          feature.title.includes('Asystent AI UX/UI')) {
-        setShowFeatures(false);
-        setActiveTab('chat');
-      }
+      if (index === 0) setActiveTab('analysis');
+      else if (index === 1) setActiveTab('chat');
+      else if (index === 2) setActiveTab('tips');
+      
+      setShowFeatures(false);
     }
   };
   
@@ -357,38 +235,18 @@ const AIAssistant = () => {
         </div>
         
         {activeTab === 'none' && showFeatures ? (
-          <>
-            <div className="mb-16">
-              <h3 className="text-2xl font-bold mb-6">{quickToolsTitle}</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {features.map((feature, index) => (
-                  <AssistantCard
-                    key={index}
-                    icon={feature.icon}
-                    title={feature.title}
-                    description={feature.description}
-                    onClick={() => handleCardClick(index)}
-                  />
-                ))}
-              </div>
-            </div>
-            
-            <div className="mb-16">
-              <h3 className="text-2xl font-bold mb-6">{allFeaturesTitle}</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {allFeatures.map((feature, index) => (
-                  <AIFeatureCard
-                    key={index}
-                    icon={feature.icon}
-                    title={feature.title}
-                    description={feature.description}
-                    status={feature.status}
-                    onClick={() => handleFeatureClick(feature)}
-                  />
-                ))}
-              </div>
-            </div>
-          </>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+            {allFeatures.map((feature, index) => (
+              <AssistantCard
+                key={index}
+                icon={feature.icon}
+                title={feature.title}
+                description={feature.description}
+                status={feature.status}
+                onClick={() => handleFeatureClick(feature, index)}
+              />
+            ))}
+          </div>
         ) : (
           <div className="max-w-3xl mx-auto mb-12">
             {activeTab === 'analysis' ? <ProjectAnalysis /> : 

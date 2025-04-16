@@ -10,16 +10,16 @@ const AIAssistantPage = () => {
   const { language } = useLanguage();
   
   const pageTitle = language === 'en' 
-    ? "AI Assistant" 
+    ? "Tomasz Gnat's AI Assistants" 
     : language === 'de' 
-      ? "KI-Assistent" 
-      : "Asystent AI";
+      ? "KI-Assistenten von Tomasz Gnat" 
+      : "Asystenci AI Tomasza Gnata";
 
   const pageDescription = language === 'en'
-    ? "Interactive AI assistant for UX/UI design and discovery process"
+    ? "Interactive AI assistants for UX/UI design and discovery process"
     : language === 'de'
-      ? "Interaktiver KI-Assistent für UX/UI-Design und Discovery-Prozess"
-      : "Interaktywny asystent AI do projektowania UX/UI i procesu discovery";
+      ? "Interaktive KI-Assistenten für UX/UI-Design und Discovery-Prozess"
+      : "Interaktywni asystenci AI do projektowania UX/UI i procesu discovery";
 
   return (
     <div className="bg-white">
