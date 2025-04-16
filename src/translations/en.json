@@ -1,3 +1,4 @@
+
 {
   "nav.home": "Home",
   "nav.about": "About me",
@@ -61,6 +62,18 @@
   "projects.small.mobileapp.description": "Designing a comprehensive mobile application for employees to easily access and understand the company's code of conduct, ensuring compliance and ethical standards are readily available.",
   "projects.small.pos.title": "POS System Interface",
   "projects.small.pos.description": "Designing an intuitive point-of-sale system interface for retail businesses that improves checkout efficiency and provides comprehensive sales analytics.",
+  "projects.small.autism.title": "Web App for Parents of Children with Autism",
+  "projects.small.autism.description": "Designing an intuitive web application that helps parents of children with autism track progress, organize therapies, and share experiences.",
+  "projects.small.supplements.title": "Supplementation Management App",
+  "projects.small.supplements.description": "Creating an application to help plan, track, and optimize supplementation for health-conscious individuals and athletes.",
+  "projects.small.smartglasses.title": "Smart Glasses E-commerce Store",
+  "projects.small.smartglasses.description": "Designing an e-commerce store specializing in Smart Glasses, with advanced search and product comparison features.",
+  "projects.small.realestate.title": "Real Estate Agency Website",
+  "projects.small.realestate.description": "Creating a modern website for a real estate agency, with an intuitive property search and attractive listing presentations.",
+  "projects.small.digital.title": "Digital Agency Website",
+  "projects.small.digital.description": "Designing a dynamic website for a digital agency, showcasing project portfolio and services in an innovative way.",
+  "projects.small.workout.title": "Mobile Workout App",
+  "projects.small.workout.description": "Creating a mobile application dedicated to exercises on the Kingsmith FBB1C bench, with personalized training plans and progress tracking.",
   "ai.timeline.title": "Interactive AI Timeline",
   "ai.timeline.description": "Explore your career journey through an interactive AI-powered timeline. Ask questions about my projects, skills, and experiences to get personalized, in-depth insights.",
   "ai.simulator.title": "Design Process Simulator",

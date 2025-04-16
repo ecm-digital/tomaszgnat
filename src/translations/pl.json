@@ -1,3 +1,4 @@
+
 {
   "nav.home": "Strona główna",
   "nav.about": "O mnie",
@@ -61,6 +62,18 @@
   "projects.small.mobileapp.description": "Projektowanie kompleksowej aplikacji mobilnej dla pracowników, która umożliwia łatwy dostęp i zrozumienie kodeksu postępowania firmy, zapewniając przestrzeganie standardów etycznych.",
   "projects.small.pos.title": "Interfejs systemu POS",
   "projects.small.pos.description": "Projektowanie intuicyjnego interfejsu systemu sprzedaży detalicznej, który poprawia efektywność obsługi klientów i zapewnia kompleksową analitykę sprzedaży.",
+  "projects.small.autism.title": "Aplikacja dla rodziców dzieci z autyzmem",
+  "projects.small.autism.description": "Projektowanie intuicyjnej aplikacji webowej, która pomaga rodzicom dzieci z autyzmem śledzić postępy, organizować terapie i dzielić się doświadczeniami.",
+  "projects.small.supplements.title": "Aplikacja do zarządzania suplementacją",
+  "projects.small.supplements.description": "Tworzenie aplikacji pomagającej w planowaniu, śledzeniu i optymalizacji suplementacji dla osób dbających o zdrowie i sportowców.",
+  "projects.small.smartglasses.title": "Sklep internetowy ze Smart Glasses",
+  "projects.small.smartglasses.description": "Projektowanie sklepu e-commerce specjalizującego się w Smart Glasses, z zaawansowanymi funkcjami wyszukiwania i porównywania produktów.",
+  "projects.small.realestate.title": "Strona internetowa agencji nieruchomości",
+  "projects.small.realestate.description": "Tworzenie nowoczesnej strony internetowej dla agencji nieruchomości, z intuicyjną wyszukiwarką i atrakcyjną prezentacją ofert.",
+  "projects.small.digital.title": "Strona internetowa agencji digitalowej",
+  "projects.small.digital.description": "Projektowanie dynamicznej strony internetowej dla agencji digitalowej, prezentującej portfolio projektów i usługi w innowacyjny sposób.",
+  "projects.small.workout.title": "Aplikacja mobilna do ćwiczeń",
+  "projects.small.workout.description": "Tworzenie aplikacji mobilnej dedykowanej do ćwiczeń na ławeczce Kingsmith FBB1C, z personalizowanymi planami treningowymi i śledzeniem postępów.",
   "ai.timeline.title": "Interaktywny Timeline AI",
   "ai.timeline.description": "Odkryj moją drogę zawodową poprzez interaktywną oś czasu wspieraną przez AI. Zadawaj pytania o moje projekty, umiejętności i doświadczenia, aby uzyskać spersonalizowane, szczegółowe informacje.",
   "ai.simulator.title": "Symulator procesu projektowego",

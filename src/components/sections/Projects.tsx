@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
 import { NavLink } from 'react-router-dom';
@@ -287,17 +288,45 @@ const Projects = () => {
       category: "e-commerce"
     },
     {
-      title: t('projects.small.personal.title') || "Personal Dashboard",
-      description: t('projects.small.personal.description') || "A personal project for tracking daily activities and managing personal tasks with custom visualizations.",
-      imageSrc: "https://static.wixstatic.com/media/9522e3_f095698e771c4c3481f939784b398608~mv2.png",
-      caseStudyUrl: "/personal-dashboard-case-study",
+      title: t('projects.small.autism.title'),
+      description: t('projects.small.autism.description'),
+      imageSrc: "https://images.unsplash.com/photo-1498050108023-c5249f4df085",
+      caseStudyUrl: "/autism-app-case-study",
       category: "osobiste"
     },
     {
-      title: t('projects.small.photoapp.title') || "Photo Organization App",
-      description: t('projects.small.photoapp.description') || "A personal project to organize and catalog photography collections with AI-powered tagging.",
-      imageSrc: "https://static.wixstatic.com/media/9522e3_19a9e75937a949eb874690852d4a7bb9~mv2.png",
-      caseStudyUrl: "/photo-app-case-study",
+      title: t('projects.small.supplements.title'),
+      description: t('projects.small.supplements.description'),
+      imageSrc: "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7",
+      caseStudyUrl: "/supplements-app-case-study",
+      category: "osobiste"
+    },
+    {
+      title: t('projects.small.smartglasses.title'),
+      description: t('projects.small.smartglasses.description'),
+      imageSrc: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6",
+      caseStudyUrl: "/smartglasses-store-case-study",
+      category: "osobiste"
+    },
+    {
+      title: t('projects.small.realestate.title'),
+      description: t('projects.small.realestate.description'),
+      imageSrc: "https://images.unsplash.com/photo-1460925895917-afdab827c52f",
+      caseStudyUrl: "/realestate-website-case-study",
+      category: "osobiste"
+    },
+    {
+      title: t('projects.small.digital.title'),
+      description: t('projects.small.digital.description'),
+      imageSrc: "https://images.unsplash.com/photo-1483058712412-4245e9b90334",
+      caseStudyUrl: "/digital-agency-website-case-study",
+      category: "osobiste"
+    },
+    {
+      title: t('projects.small.workout.title'),
+      description: t('projects.small.workout.description'),
+      imageSrc: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158",
+      caseStudyUrl: "/workout-app-case-study",
       category: "osobiste"
     }
   ];
