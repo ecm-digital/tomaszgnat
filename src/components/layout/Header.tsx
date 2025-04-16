@@ -7,6 +7,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const { t } = useLanguage();
   const isMobile = useIsMobile();
@@ -16,6 +17,15 @@ const Header = () => {
   };
 
   useEffect(() => {
+    // Handle scroll for header background change
+    const handleScroll = () => {
+      if (window.scrollY > 50) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+
     // Close menu when clicking outside
     const handleClickOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
@@ -32,10 +42,12 @@ const Header = () => {
 
     document.addEventListener('mousedown', handleClickOutside);
     window.addEventListener('resize', handleResize);
+    window.addEventListener('scroll', handleScroll);
     
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 
@@ -46,25 +58,29 @@ const Header = () => {
     }
   };
 
+  const headerClasses = scrolled 
+    ? "fixed w-full bg-white shadow-md z-50 transition-all duration-300" 
+    : "fixed w-full bg-white shadow-sm z-50 transition-all duration-300";
+
   return (
-    <header className="fixed w-full bg-white shadow-sm z-50">
+    <header className={headerClasses}>
       <div className="container mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
-        <a href="#" className="text-xl sm:text-2xl font-bold text-blue-600">Tomasz Gnat</a>
+        <a href="#" className="text-xl sm:text-2xl font-bold text-blue-600 hover-bright">Tomasz Gnat</a>
         
         {/* Desktop Menu */}
         <nav className="hidden md:flex md:items-center md:space-x-8">
-          <a href="#o-mnie" className="text-gray-600 hover:text-blue-600 transition duration-300">{t('nav.about')}</a>
-          <a href="#expertise" className="text-gray-600 hover:text-blue-600 transition duration-300">{t('nav.expertise')}</a>
-          <a href="#projekty" className="text-gray-600 hover:text-blue-600 transition duration-300">{t('nav.projects')}</a>
-          <a href="#proces" className="text-gray-600 hover:text-blue-600 transition duration-300">{t('nav.process')}</a>
-          <a href="#kontakt" className="text-gray-600 hover:text-blue-600 transition duration-300">{t('nav.contact')}</a>
+          <a href="#o-mnie" className="animate-link">{t('nav.about')}</a>
+          <a href="#expertise" className="animate-link">{t('nav.expertise')}</a>
+          <a href="#projekty" className="animate-link">{t('nav.projects')}</a>
+          <a href="#proces" className="animate-link">{t('nav.process')}</a>
+          <a href="#kontakt" className="animate-link">{t('nav.contact')}</a>
           <LanguageSelector />
         </nav>
         
         {/* Mobile Menu Button */}
         <div className="md:hidden">
           <button 
-            className="text-gray-600 hover:text-blue-600 focus:outline-none p-2"
+            className="text-gray-600 hover:text-blue-600 focus:outline-none p-2 hover-scale"
             onClick={toggleMenu}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           >
@@ -86,35 +102,35 @@ const Header = () => {
           <nav className="container mx-auto px-6 py-3 flex flex-col space-y-4">
             <a 
               href="#o-mnie" 
-              className="text-gray-600 hover:text-blue-600 transition duration-300 py-2 border-b border-gray-100"
+              className="text-gray-600 hover:text-blue-600 transition duration-300 py-2 border-b border-gray-100 hover-lift"
               onClick={handleNavLinkClick}
             >
               {t('nav.about')}
             </a>
             <a 
               href="#expertise" 
-              className="text-gray-600 hover:text-blue-600 transition duration-300 py-2 border-b border-gray-100"
+              className="text-gray-600 hover:text-blue-600 transition duration-300 py-2 border-b border-gray-100 hover-lift"
               onClick={handleNavLinkClick}
             >
               {t('nav.expertise')}
             </a>
             <a 
               href="#projekty" 
-              className="text-gray-600 hover:text-blue-600 transition duration-300 py-2 border-b border-gray-100"
+              className="text-gray-600 hover:text-blue-600 transition duration-300 py-2 border-b border-gray-100 hover-lift"
               onClick={handleNavLinkClick}
             >
               {t('nav.projects')}
             </a>
             <a 
               href="#proces" 
-              className="text-gray-600 hover:text-blue-600 transition duration-300 py-2 border-b border-gray-100"
+              className="text-gray-600 hover:text-blue-600 transition duration-300 py-2 border-b border-gray-100 hover-lift"
               onClick={handleNavLinkClick}
             >
               {t('nav.process')}
             </a>
             <a 
               href="#kontakt" 
-              className="text-gray-600 hover:text-blue-600 transition duration-300 py-2 border-b border-gray-100"
+              className="text-gray-600 hover:text-blue-600 transition duration-300 py-2 border-b border-gray-100 hover-lift"
               onClick={handleNavLinkClick}
             >
               {t('nav.contact')}

@@ -16,8 +16,8 @@ interface ExpertiseItemProps {
 }
 
 const ExpertiseItem = ({ title, description, icon }: ExpertiseItemProps) => (
-  <div className="bg-white p-8 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
-    <div className="text-blue-600 mb-4">
+  <div className="bg-white p-8 rounded-lg shadow-md hover-lift interactive-card">
+    <div className="text-blue-600 mb-4 icon-container">
       {icon}
     </div>
     <h3 className="text-xl font-semibold mb-3">{title}</h3>

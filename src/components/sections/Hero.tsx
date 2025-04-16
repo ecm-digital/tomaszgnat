@@ -19,7 +19,7 @@ const Hero = () => {
       const el = document.createElement('div');
       const isCloud = Math.random() > 0.5;
       
-      el.className = `absolute opacity-20 ${isCloud ? 'text-blue-300' : 'text-yellow-300'} animate-pulse`;
+      el.className = `absolute opacity-20 ${isCloud ? 'text-blue-300' : 'text-yellow-300'} animate-pulse-subtle`;
       el.style.animationDuration = `${7 + Math.random() * 10}s`;
       el.style.left = `${Math.random() * 100}%`;
       el.style.top = `${Math.random() * 100}%`;
@@ -63,12 +63,12 @@ const Hero = () => {
                     <img 
                       src="https://static.wixstatic.com/media/9522e3_6585eacfd13a42c6863ffc5644ae351a~mv2.jpg" 
                       alt="Tomasz Gnat" 
-                      className="rounded-full w-48 h-48 sm:w-56 sm:h-56 object-cover shadow-lg border-4 border-white animate-fade-in" 
+                      className="rounded-full w-48 h-48 sm:w-56 sm:h-56 object-cover shadow-lg border-4 border-white animate-fade-in hover-scale" 
                     />
                   ) : (
                     <Skeleton className="rounded-full w-48 h-48 sm:w-56 sm:h-56" />
                   )}
-                  <div className="absolute -z-10 inset-0 bg-blue-100 rounded-full blur-xl opacity-50 animate-pulse"></div>
+                  <div className="absolute -z-10 inset-0 bg-blue-100 rounded-full blur-xl opacity-50 animate-pulse-subtle"></div>
                 </div>
               </div>
               <div className="w-full text-center">
@@ -78,8 +78,8 @@ const Hero = () => {
                     <h2 className="text-lg sm:text-xl text-gray-600 mb-3 animate-fade-in" style={{ animationDelay: '100ms' }}>{t('hero.subtitle')}</h2>
                     <p className="text-base sm:text-lg text-gray-700 mb-4 animate-fade-in" style={{ animationDelay: '200ms' }}>{t('hero.description')}</p>
                     <div className="flex flex-col space-y-3 animate-fade-in" style={{ animationDelay: '300ms' }}>
-                      <a href="#projekty" className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition duration-300 text-center">{t('hero.cta.projects')}</a>
-                      <a href="#kontakt" className="bg-white hover:bg-gray-100 text-blue-600 border border-blue-600 font-medium py-2 px-6 rounded-lg transition duration-300 text-center">{t('hero.cta.contact')}</a>
+                      <a href="#projekty" className="button-primary">{t('hero.cta.projects')}</a>
+                      <a href="#kontakt" className="button-secondary">{t('hero.cta.contact')}</a>
                     </div>
                   </>
                 ) : (
@@ -105,8 +105,8 @@ const Hero = () => {
                     <h2 className="text-xl md:text-2xl text-gray-600 mb-4 animate-fade-in" style={{ animationDelay: '100ms' }}>{t('hero.subtitle')}</h2>
                     <p className="text-lg text-gray-700 mb-6 animate-fade-in" style={{ animationDelay: '200ms' }}>{t('hero.description')}</p>
                     <div className="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4 animate-fade-in" style={{ animationDelay: '300ms' }}>
-                      <a href="#projekty" className="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition duration-300 text-center">{t('hero.cta.projects')}</a>
-                      <a href="#kontakt" className="bg-white hover:bg-gray-100 text-blue-600 border border-blue-600 font-medium py-2 px-6 rounded-lg transition duration-300 text-center">{t('hero.cta.contact')}</a>
+                      <a href="#projekty" className="button-primary">{t('hero.cta.projects')}</a>
+                      <a href="#kontakt" className="button-secondary">{t('hero.cta.contact')}</a>
                     </div>
                   </>
                 ) : (
@@ -127,12 +127,12 @@ const Hero = () => {
                     <img 
                       src="https://static.wixstatic.com/media/9522e3_6585eacfd13a42c6863ffc5644ae351a~mv2.jpg" 
                       alt="Tomasz Gnat" 
-                      className="rounded-full w-60 h-60 md:w-80 md:h-80 object-cover shadow-lg border-4 border-white animate-fade-in" 
+                      className="rounded-full w-60 h-60 md:w-80 md:h-80 object-cover shadow-lg border-4 border-white animate-fade-in hover-scale" 
                     />
                   ) : (
                     <Skeleton className="rounded-full w-60 h-60 md:w-80 md:h-80" />
                   )}
-                  <div className="absolute -z-10 inset-0 bg-blue-100 rounded-full blur-xl opacity-50 animate-pulse"></div>
+                  <div className="absolute -z-10 inset-0 bg-blue-100 rounded-full blur-xl opacity-50 animate-pulse-subtle"></div>
                 </div>
               </div>
             </>
