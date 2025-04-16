@@ -1,6 +1,7 @@
+
 import { FaArrowRight } from 'react-icons/fa';
 import { Link, NavLink } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Smartphone, ShoppingCart, Banknote, Heart, Phone, LayoutGrid } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -117,9 +118,11 @@ const Projects = () => {
     return pl;
   };
   
-  useState(() => {
+  // Fix this useEffect to update the activeFilter based on language
+  useEffect(() => {
     if (language === 'en') setActiveFilter("all");
-    if (language === 'de') setActiveFilter("alle");
+    else if (language === 'de') setActiveFilter("alle");
+    else setActiveFilter("wszystkie");
   }, [language]);
   
   const featuredProjects = [
