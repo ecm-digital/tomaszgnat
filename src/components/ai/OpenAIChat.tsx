@@ -1,207 +1,39 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
+
+import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { toast } from '@/components/ui/sonner';
-import { Bot, User, Send, Loader2, Sparkles } from 'lucide-react';
+import { Sparkles, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Textarea } from '@/components/ui/textarea';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
-
-const getOpenAIResponse = async (message: string, apiKey: string): Promise<string> => {
-  try {
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'gpt-4o-mini',
-        messages: [
-          {
-            role: 'system',
-            content: 'Jesteś asystentem AI specjalizującym się w UX/UI design i strategii produktowej. Odpowiadaj fachowo i precyzyjnie, bazując na swojej wiedzy i doświadczeniu Tomasza Gnata w zakresie projektowania.'
-          },
-          {
-            role: 'user',
-            content: message
-          }
-        ],
-        temperature: 0.7,
-        max_tokens: 1000,
-      }),
-    });
-
-    if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(errorData.error?.message || 'Błąd podczas komunikacji z API');
-    }
-
-    const data = await response.json();
-    return data.choices[0].message.content;
-  } catch (error) {
-    console.error('Błąd API OpenAI:', error);
-    throw error;
-  }
-};
-
-interface Message {
-  id: string;
-  content: string;
-  sender: 'user' | 'ai';
-  timestamp: Date;
-}
+import ChatMessage from './components/ChatMessage';
+import ChatInput from './components/ChatInput';
+import ApiKeyDialog from './components/ApiKeyDialog';
+import { useOpenAIChat } from './hooks/useOpenAIChat';
 
 const OpenAIChat: React.FC = () => {
   const { language } = useLanguage();
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [newMessage, setNewMessage] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-  const [apiKey, setApiKey] = useState('');
-  const [isApiKeyDialogOpen, setIsApiKeyDialogOpen] = useState(false);
-  
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
-  
-  const placeholderText = language === 'en' 
-    ? "Type your message here..." 
-    : language === 'de' 
-      ? "Geben Sie Ihre Nachricht hier ein..." 
-      : "Wpisz swoją wiadomość tutaj...";
-      
-  const sendButtonText = language === 'en' 
-    ? "Send" 
-    : language === 'de' 
-      ? "Senden" 
-      : "Wyślij";
-      
-  const initialMessageText = language === 'en'
-    ? "Hello! I'm an advanced AI assistant powered by GPT. How can I help with your UX/UI design or project needs today?"
-    : language === 'de'
-      ? "Hallo! Ich bin ein fortschrittlicher KI-Assistent, der von GPT unterstützt wird. Wie kann ich Ihnen heute bei Ihren UX/UI-Design- oder Projektanforderungen helfen?"
-      : "Cześć! Jestem zaawansowanym asystentem AI opartym na GPT. Jak mogę pomóc Ci dzisiaj w projektowaniu UX/UI lub potrzebach projektowych?";
-      
-  const apiKeyPlaceholder = language === 'en'
-    ? "Enter your OpenAI API Key"
-    : language === 'de'
-      ? "Geben Sie Ihren OpenAI API-Schlüssel ein"
-      : "Wprowadź swój klucz API OpenAI";
-      
-  const saveButtonText = language === 'en'
-    ? "Save & Connect"
-    : language === 'de'
-      ? "Speichern & Verbinden"
-      : "Zapisz i połącz";
-      
-  const apiKeyDialogTitle = language === 'en'
-    ? "OpenAI API Key"
-    : language === 'de'
-      ? "OpenAI API-Schlüssel"
-      : "Klucz API OpenAI";
-      
-  const apiKeyDialogDescription = language === 'en'
-    ? "Enter your OpenAI API key to enable advanced AI capabilities. Your key is stored locally and is never sent to our servers."
-    : language === 'de'
-      ? "Geben Sie Ihren OpenAI API-Schlüssel ein, um erweiterte KI-Funktionen zu aktivieren. Ihr Schlüssel wird lokal gespeichert und niemals an unsere Server gesendet."
-      : "Wprowadź swój klucz API OpenAI, aby odblokować zaawansowane funkcje AI. Twój klucz jest przechowywany lokalnie i nigdy nie jest wysyłany na nasze serwery.";
-  
-  useEffect(() => {
-    if (messages.length === 0) {
-      setMessages([{
-        id: '0',
-        content: initialMessageText,
-        sender: 'ai',
-        timestamp: new Date()
-      }]);
-    }
-    
-    const storedApiKey = localStorage.getItem('openai-api-key');
-    if (storedApiKey) {
-      setApiKey(storedApiKey);
-    } else {
-      setIsApiKeyDialogOpen(true);
-    }
-  }, [language]);
-  
-  const handleSaveApiKey = () => {
-    if (apiKey.trim()) {
-      localStorage.setItem('openai-api-key', apiKey);
-      setIsApiKeyDialogOpen(false);
-      toast.success(
-        language === 'en'
-          ? "API key saved successfully"
-          : language === 'de'
-            ? "API-Schlüssel erfolgreich gespeichert"
-            : "Klucz API zapisany pomyślnie"
-      );
-    } else {
-      toast.error(
-        language === 'en'
-          ? "Please enter a valid API key"
-          : language === 'de'
-            ? "Bitte geben Sie einen gültigen API-Schlüssel ein"
-            : "Wprowadź prawidłowy klucz API"
-      );
-    }
-  };
-  
-  const handleSendMessage = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!newMessage.trim()) return;
-    
-    if (!apiKey) {
-      setIsApiKeyDialogOpen(true);
-      return;
-    }
-    
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      content: newMessage,
-      sender: 'user',
-      timestamp: new Date()
-    };
-    
-    setMessages(prev => [...prev, userMessage]);
-    setNewMessage('');
-    setIsLoading(true);
-    
-    try {
-      const response = await getOpenAIResponse(newMessage, apiKey);
-      
-      const aiMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        content: response,
-        sender: 'ai',
-        timestamp: new Date()
-      };
-      
-      setMessages(prev => [...prev, aiMessage]);
-    } catch (error) {
-      let errorMsg = 
-        language === 'en' 
-          ? "Failed to get response" 
-          : language === 'de' 
-            ? "Antwort konnte nicht abgerufen werden" 
-            : "Nie udało się uzyskać odpowiedzi";
-            
-      if (error instanceof Error) {
-        errorMsg += `: ${error.message}`;
-      }
-      
-      toast.error(errorMsg);
-      
-      if (!apiKey) {
-        setIsApiKeyDialogOpen(true);
-      }
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  const {
+    messages,
+    newMessage,
+    setNewMessage,
+    isLoading,
+    apiKey,
+    setApiKey,
+    isApiKeyDialogOpen,
+    setIsApiKeyDialogOpen,
+    messagesEndRef,
+    handleSaveApiKey,
+    handleSendMessage,
+    getUITranslations
+  } = useOpenAIChat();
+
+  const {
+    placeholderText,
+    sendButtonText,
+    apiKeyPlaceholder,
+    saveButtonText,
+    apiKeyDialogTitle,
+    apiKeyDialogDescription
+  } = getUITranslations();
   
   return (
     <>
@@ -220,34 +52,7 @@ const OpenAIChat: React.FC = () => {
           <ScrollArea className="h-[400px] p-4">
             <div className="space-y-4">
               {messages.map((message) => (
-                <div 
-                  key={message.id} 
-                  className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
-                >
-                  <div 
-                    className={`flex items-start gap-2 max-w-[80%] ${
-                      message.sender === 'user' 
-                        ? 'bg-indigo-100 text-gray-800' 
-                        : 'bg-gray-100 text-gray-800'
-                    } p-3 rounded-lg`}
-                  >
-                    <div className={`rounded-full p-1 ${
-                      message.sender === 'user' 
-                        ? 'bg-indigo-200' 
-                        : 'bg-gray-200'
-                    }`}>
-                      {message.sender === 'user' 
-                        ? <User className="h-4 w-4 text-indigo-700" /> 
-                        : <Bot className="h-4 w-4 text-gray-700" />}
-                    </div>
-                    <div>
-                      <p className="text-sm">{message.content}</p>
-                      <p className="text-xs text-gray-500 mt-1">
-                        {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                <ChatMessage key={message.id} message={message} />
               ))}
               {isLoading && (
                 <div className="flex justify-start">
@@ -268,59 +73,29 @@ const OpenAIChat: React.FC = () => {
           </ScrollArea>
         </CardContent>
         <CardFooter className="border-t p-4">
-          <form onSubmit={handleSendMessage} className="flex w-full gap-2">
-            <Input
-              value={newMessage}
-              onChange={(e) => setNewMessage(e.target.value)}
-              placeholder={placeholderText}
-              disabled={isLoading}
-              className="flex-1"
-            />
-            <Button 
-              type="submit" 
-              size="sm" 
-              disabled={isLoading || !newMessage.trim() || !apiKey}
-              className="bg-indigo-600 hover:bg-indigo-700"
-            >
-              {isLoading ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <>
-                  <Send className="h-4 w-4 mr-2" />
-                  {sendButtonText}
-                </>
-              )}
-            </Button>
-          </form>
+          <ChatInput 
+            newMessage={newMessage}
+            setNewMessage={setNewMessage}
+            handleSendMessage={handleSendMessage}
+            isLoading={isLoading}
+            placeholder={placeholderText}
+            sendButtonText={sendButtonText}
+            apiKey={apiKey}
+          />
         </CardFooter>
       </Card>
       
-      <Dialog open={isApiKeyDialogOpen} onOpenChange={setIsApiKeyDialogOpen}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle>{apiKeyDialogTitle}</DialogTitle>
-          </DialogHeader>
-          <div className="py-4">
-            <p className="text-sm text-gray-500 mb-4">
-              {apiKeyDialogDescription}
-            </p>
-            <Textarea
-              value={apiKey}
-              onChange={(e) => setApiKey(e.target.value)}
-              placeholder={apiKeyPlaceholder}
-              className="w-full"
-            />
-          </div>
-          <DialogFooter>
-            <Button 
-              onClick={handleSaveApiKey}
-              className="bg-indigo-600 hover:bg-indigo-700"
-            >
-              {saveButtonText}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <ApiKeyDialog 
+        isOpen={isApiKeyDialogOpen}
+        setIsOpen={setIsApiKeyDialogOpen}
+        apiKey={apiKey}
+        setApiKey={setApiKey}
+        handleSaveApiKey={handleSaveApiKey}
+        title={apiKeyDialogTitle}
+        description={apiKeyDialogDescription}
+        placeholder={apiKeyPlaceholder}
+        saveButtonText={saveButtonText}
+      />
     </>
   );
 };
