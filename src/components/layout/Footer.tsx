@@ -1,4 +1,3 @@
-
 import { FaLinkedin, FaTwitter, FaDribbble, FaMedium } from 'react-icons/fa';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Bot } from 'lucide-react';
@@ -7,11 +6,11 @@ import { Link } from 'react-router-dom';
 const Footer = () => {
   const { t, language } = useLanguage();
   
-  const aiAssistantText = language === 'en' 
+  const aiAssistantText = (language === 'en' 
     ? "AI Assistant" 
     : language === 'de' 
       ? "KI-Assistent" 
-      : "Asystent AI";
+      : "Asystent AI") + " (Beta)";
   
   return (
     <footer className="bg-gray-900 text-white py-10">
@@ -44,7 +43,7 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Contact</h3>
             <p className="text-gray-400 mb-2">hello@tomaszgnat.com</p>
-            <p className="text-gray-400">+48 123 456 789</p>
+            <p className="text-gray-400">+48535330323</p>
           </div>
           
           <div>
