@@ -271,34 +271,6 @@ const Projects = () => {
       category: "e-commerce"
     },
     {
-      title: t('projects.small.banking.title'),
-      description: t('projects.small.banking.description'),
-      imageSrc: "https://static.wixstatic.com/media/9522e3_02324cb9e24f490c975b49c0375cc0c1~mv2.png",
-      caseStudyUrl: "/banking-app-case-study",
-      category: "bankowość"
-    },
-    {
-      title: t('projects.small.monitoring.title'),
-      description: t('projects.small.monitoring.description'),
-      imageSrc: "https://static.wixstatic.com/media/9522e3_a5925c31f9bb4a3ea962533aad777543~mv2.png",
-      caseStudyUrl: "/healthcare-monitoring-case-study",
-      category: "ochrona zdrowia"
-    },
-    {
-      title: t('projects.small.mobile.title'),
-      description: t('projects.small.mobile.description'),
-      imageSrc: "https://static.wixstatic.com/media/9522e3_6536a470dd164b8bbeb80e44928a95a9~mv2.png",
-      caseStudyUrl: "/logistics-app-case-study",
-      category: "mobilne"
-    },
-    {
-      title: t('projects.small.telecom.title'),
-      description: t('projects.small.telecom.description'),
-      imageSrc: "https://static.wixstatic.com/media/9522e3_f095698e771c4c3481f939784b398608~mv2.png",
-      caseStudyUrl: "/telecom-config-case-study",
-      category: "telekomunikacja"
-    },
-    {
       title: t('projects.small.mobileapp.title'),
       description: t('projects.small.mobileapp.description'),
       imageSrc: "https://static.wixstatic.com/media/9522e3_6536a470dd164b8bbeb80e44928a95a9~mv2.png",
