@@ -5,7 +5,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { 
   Smartphone, ShoppingCart, Banknote, Heart, Phone, LayoutGrid, 
   Gauge, Zap, CheckCircle, Clock, BarChart2, Users, ChevronLeft, ChevronRight, 
-  TabletSmartphone, Printer
+  TabletSmartphone, Printer, Briefcase
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { 
@@ -125,6 +125,7 @@ const Projects = () => {
       if (pl === "ochrona zdrowia") return "healthcare";
       if (pl === "mobilne") return "mobile";
       if (pl === "telekomunikacja") return "telecom";
+      if (pl === "osobiste") return "personal";
     }
     if (language === 'de') {
       if (pl === "wszystkie") return "alle";
@@ -133,6 +134,7 @@ const Projects = () => {
       if (pl === "ochrona zdrowia") return "gesundheitswesen";
       if (pl === "mobilne") return "mobile";
       if (pl === "telekomunikacja") return "telekommunikation";
+      if (pl === "osobiste") return "persönlich";
     }
     return pl;
   };
@@ -238,7 +240,7 @@ const Projects = () => {
           : [
               "Usprawnienie procesów: 42% redukcja czasu realizacji procesów",
               "Lepsza dostępność: Pełna zgodność z WCAG 2.1 AA",
-              "Poprawa czytelności danych: 53% mniej błędów interpretacji danych",
+              "Poprawa czytelności danych: 53% mniej b��ędów interpretacji danych",
               "Współpraca międzyzespołowa: Usprawniona komunikacja między specjalistami"
             ]),
       resultIcons: [<Zap className="w-5 h-5" />, <CheckCircle className="w-5 h-5" />, <Gauge className="w-5 h-5" />, <Users className="w-5 h-5" />],
@@ -283,6 +285,20 @@ const Projects = () => {
       imageSrc: "https://static.wixstatic.com/media/9522e3_02324cb9e24f490c975b49c0375cc0c1~mv2.png",
       caseStudyUrl: "/pos-system-case-study",
       category: "e-commerce"
+    },
+    {
+      title: t('projects.small.personal.title') || "Personal Dashboard",
+      description: t('projects.small.personal.description') || "A personal project for tracking daily activities and managing personal tasks with custom visualizations.",
+      imageSrc: "https://static.wixstatic.com/media/9522e3_f095698e771c4c3481f939784b398608~mv2.png",
+      caseStudyUrl: "/personal-dashboard-case-study",
+      category: "osobiste"
+    },
+    {
+      title: t('projects.small.photoapp.title') || "Photo Organization App",
+      description: t('projects.small.photoapp.description') || "A personal project to organize and catalog photography collections with AI-powered tagging.",
+      imageSrc: "https://static.wixstatic.com/media/9522e3_19a9e75937a949eb874690852d4a7bb9~mv2.png",
+      caseStudyUrl: "/photo-app-case-study",
+      category: "osobiste"
     }
   ];
 
@@ -295,6 +311,7 @@ const Projects = () => {
         if (filter === "healthcare" || filter === "ochrona zdrowia") return project.category === "ochrona zdrowia";
         if (filter === "mobile" || filter === "mobilne") return project.category === "mobilne";
         if (filter === "telekomunikacja" || filter === "telekomunikacja") return project.category === "telekomunikacja";
+        if (filter === "personal" || filter === "osobiste" || filter === "persönlich") return project.category === "osobiste";
         return true;
       });
 
@@ -339,6 +356,10 @@ const Projects = () => {
               <ToggleGroupItem value={getFilterValue("telekomunikacja")} aria-label="Show telecom projects" className="flex items-center gap-2">
                 <Phone className="h-4 w-4" />
                 <span>{t('projects.filter.telecom')}</span>
+              </ToggleGroupItem>
+              <ToggleGroupItem value={getFilterValue("osobiste")} aria-label="Show personal projects" className="flex items-center gap-2">
+                <Briefcase className="h-4 w-4" />
+                <span>{t('projects.filter.personal') || "Personal Projects"}</span>
               </ToggleGroupItem>
             </ToggleGroup>
           </div>
