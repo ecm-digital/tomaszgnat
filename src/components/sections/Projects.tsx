@@ -5,7 +5,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { 
   Smartphone, ShoppingCart, Banknote, Heart, Phone, LayoutGrid, 
   Gauge, Zap, CheckCircle, Clock, BarChart2, Users, ChevronLeft, ChevronRight, 
-  TabletSmartphone, Printer, Briefcase, Brain, Pills, Glasses, Home, Globe, Dumbbell
+  TabletSmartphone, Printer, Briefcase, Brain, Pill, Glasses, Home, Globe, Dumbbell
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { 
@@ -321,6 +321,13 @@ const Projects = () => {
       imageSrc: "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2070",
       caseStudyUrl: "/workout-app-case-study",
       category: "osobiste"
+    },
+    {
+      title: t('projects.featured.bank.title'),
+      description: t('projects.featured.bank.description'),
+      imageSrc: "https://static.wixstatic.com/media/9522e3_6536a470dd164b8bbeb80e44928a95a9~mv2.png",
+      caseStudyUrl: "/bank-app-case-study",
+      category: "bankowość"
     }
   ];
 
