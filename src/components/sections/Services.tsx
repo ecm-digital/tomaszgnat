@@ -1,4 +1,3 @@
-
 import { Search, Laptop, LineChart, Palette, Users, Globe } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { useLanguage } from '@/contexts/LanguageContext';
