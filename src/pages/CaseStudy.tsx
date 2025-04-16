@@ -472,10 +472,10 @@ const CaseStudy = () => {
           {/* Next Project Navigation */}
           <div className="border-t border-gray-200 pt-12">
             <div className="flex flex-col sm:flex-row justify-between items-center">
-              <Link to="/" className="mb-4 sm:mb-0 inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors">
-                <ArrowLeft className="w-4 h-4 mr-2" /> Powrót do strony głównej
+              <Link to="/#projekty" className="mb-4 sm:mb-0 inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors">
+                <ArrowLeft className="w-4 h-4 mr-2" /> Powrót do projektów
               </Link>
-              <Link to="/" className="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors">
+              <Link to="/bank-app-case-study" className="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors">
                 Następny projekt: Aplikacja dla pracowników banku <ArrowRight className="w-4 h-4 ml-2" />
               </Link>
             </div>

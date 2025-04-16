@@ -1,6 +1,5 @@
-
 import { FaArrowRight } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 
 interface ProjectProps {
   title: string;
@@ -50,10 +49,10 @@ const FeaturedProject = ({ title, description, client, roles, results, imageSrc,
           </ul>
         </div>
         
-        <Link to={caseStudyUrl} className="inline-flex items-center text-blue-600 font-medium hover:text-blue-800 transition duration-300">
+        <NavLink to={caseStudyUrl} className="inline-flex items-center text-blue-600 font-medium hover:text-blue-800 transition duration-300">
           Zobacz pełne case study
           <FaArrowRight className="ml-2" />
-        </Link>
+        </NavLink>
       </div>
     </div>
   </div>
@@ -72,10 +71,10 @@ const SmallProject = ({ title, description, imageSrc, caseStudyUrl }: SmallProje
     <div className="p-6">
       <h4 className="font-semibold text-lg mb-2">{title}</h4>
       <p className="text-gray-600 mb-4">{description}</p>
-      <Link to={caseStudyUrl} className="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center">
+      <NavLink to={caseStudyUrl} className="text-blue-600 hover:text-blue-800 font-medium inline-flex items-center">
         Zobacz więcej
         <FaArrowRight className="ml-2 w-4 h-4" />
-      </Link>
+      </NavLink>
     </div>
   </div>
 );
