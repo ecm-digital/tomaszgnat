@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef } from 'react';
 import { FaBars, FaTimes } from 'react-icons/fa';
 import LanguageSelector from './LanguageSelector';
@@ -17,7 +16,6 @@ const Header = () => {
   };
 
   useEffect(() => {
-    // Handle scroll for header background change
     const handleScroll = () => {
       if (window.scrollY > 50) {
         setScrolled(true);
@@ -26,14 +24,12 @@ const Header = () => {
       }
     };
 
-    // Close menu when clicking outside
     const handleClickOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setIsMenuOpen(false);
       }
     };
 
-    // Close menu when window is resized to desktop size
     const handleResize = () => {
       if (window.innerWidth >= 768) {
         setIsMenuOpen(false);
@@ -51,7 +47,6 @@ const Header = () => {
     };
   }, []);
 
-  // Close menu when a link is clicked
   const handleNavLinkClick = () => {
     if (isMobile) {
       setIsMenuOpen(false);
@@ -67,17 +62,15 @@ const Header = () => {
       <div className="container mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
         <a href="#" className="text-xl sm:text-2xl font-bold text-blue-600 hover-bright">Tomasz Gnat</a>
         
-        {/* Desktop Menu */}
         <nav className="hidden md:flex md:items-center md:space-x-8">
           <a href="#o-mnie" className="animate-link">{t('nav.about')}</a>
           <a href="#expertise" className="animate-link">{t('nav.expertise')}</a>
-          <a href="#projekty" className="animate-link">{t('nav.projects')}</a>
           <a href="#proces" className="animate-link">{t('nav.process')}</a>
+          <a href="#projekty" className="animate-link">{t('nav.projects')}</a>
           <a href="#kontakt" className="animate-link">{t('nav.contact')}</a>
           <LanguageSelector />
         </nav>
         
-        {/* Mobile Menu Button */}
         <div className="md:hidden">
           <button 
             className="text-gray-600 hover:text-blue-600 focus:outline-none p-2 hover-scale"
@@ -93,12 +86,8 @@ const Header = () => {
         </div>
       </div>
       
-      {/* Mobile Menu */}
       {isMenuOpen && (
-        <div 
-          ref={menuRef}
-          className="md:hidden bg-white border-t border-gray-100 shadow-lg animate-fade-in"
-        >
+        <div ref={menuRef} className="md:hidden bg-white border-t border-gray-100 shadow-lg animate-fade-in">
           <nav className="container mx-auto px-6 py-3 flex flex-col space-y-4">
             <a 
               href="#o-mnie" 
@@ -115,18 +104,18 @@ const Header = () => {
               {t('nav.expertise')}
             </a>
             <a 
-              href="#projekty" 
-              className="text-gray-600 hover:text-blue-600 transition duration-300 py-2 border-b border-gray-100 hover-lift"
-              onClick={handleNavLinkClick}
-            >
-              {t('nav.projects')}
-            </a>
-            <a 
               href="#proces" 
               className="text-gray-600 hover:text-blue-600 transition duration-300 py-2 border-b border-gray-100 hover-lift"
               onClick={handleNavLinkClick}
             >
               {t('nav.process')}
+            </a>
+            <a 
+              href="#projekty" 
+              className="text-gray-600 hover:text-blue-600 transition duration-300 py-2 border-b border-gray-100 hover-lift"
+              onClick={handleNavLinkClick}
+            >
+              {t('nav.projects')}
             </a>
             <a 
               href="#kontakt" 
