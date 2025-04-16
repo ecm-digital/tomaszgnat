@@ -6,6 +6,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { useState } from 'react';
 import AIChat from '../ai/AIChat';
 import DesignTipsGenerator from '../ai/DesignTipsGenerator';
+import ProjectAnalysis from '../ai/ProjectAnalysis';
 
 interface AssistantCardProps {
   icon: React.ReactNode;
@@ -35,7 +36,7 @@ const AssistantCard = ({ icon, title, description, onClick }: AssistantCardProps
 
 const AIAssistant = () => {
   const { language } = useLanguage();
-  const [activeTab, setActiveTab] = useState<'none' | 'chat' | 'tips'>('none');
+  const [activeTab, setActiveTab] = useState<'none' | 'analysis' | 'chat' | 'tips'>('none');
   
   const features = language === 'en' ? [
     {
@@ -106,7 +107,8 @@ const AIAssistant = () => {
       : "Powrót do usług";
 
   const handleCardClick = (index: number) => {
-    if (index === 1) setActiveTab('chat');
+    if (index === 0) setActiveTab('analysis');
+    else if (index === 1) setActiveTab('chat');
     else if (index === 2) setActiveTab('tips');
     else setActiveTab('none');
   };
@@ -133,7 +135,8 @@ const AIAssistant = () => {
           </div>
         ) : (
           <div className="max-w-3xl mx-auto mb-12">
-            {activeTab === 'chat' ? <AIChat /> : <DesignTipsGenerator />}
+            {activeTab === 'analysis' ? <ProjectAnalysis /> : 
+             activeTab === 'chat' ? <AIChat /> : <DesignTipsGenerator />}
             
             <div className="mt-8 text-center">
               <Button 
