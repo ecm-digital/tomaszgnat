@@ -68,7 +68,6 @@ const Header = () => {
           <a href="#o-mnie" className="animate-link">{t('nav.about')}</a>
           <a href="#expertise" className="animate-link">{t('nav.expertise')}</a>
           <a href="#proces" className="animate-link">{t('nav.process')}</a>
-          <a href="#freelance" className="animate-link">{t('nav.freelance')}</a>
           <a href="#projekty" className="animate-link">{t('nav.projects')}</a>
           <a href="#kontakt" className="animate-link">{t('nav.contact')}</a>
           <LanguageSelector />
@@ -112,13 +111,6 @@ const Header = () => {
               onClick={handleNavLinkClick}
             >
               {t('nav.process')}
-            </a>
-            <a 
-              href="#freelance" 
-              className="text-gray-600 hover:text-blue-600 transition duration-300 py-2 border-b border-gray-100 hover-lift"
-              onClick={handleNavLinkClick}
-            >
-              {t('nav.freelance')}
             </a>
             <a 
               href="#projekty" 
