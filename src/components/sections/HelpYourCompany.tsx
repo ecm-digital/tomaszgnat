@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { Separator } from "@/components/ui/separator";
 
 const HelpYourCompany = () => {
   const { language } = useLanguage();
