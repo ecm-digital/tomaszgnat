@@ -1,17 +1,16 @@
-
 import { FaLinkedin, FaTwitter, FaDribbble, FaMedium } from 'react-icons/fa';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Bot } from 'lucide-react';
+import { Bot, BadgeCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Footer = () => {
   const { t, language } = useLanguage();
   
-  const aiAssistantText = (language === 'en' 
-    ? "AI Assistant" 
+  const aiAssistantsText = (language === 'en' 
+    ? "AI Assistants" 
     : language === 'de' 
-      ? "KI-Assistent" 
-      : "Asystent AI") + " (Beta)";
+      ? "KI-Assistenten" 
+      : "Asystenci AI");
   
   const aiFeaturesText = language === 'en'
     ? "AI Features"
@@ -65,9 +64,19 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-4">Resources</h3>
             <ul className="text-gray-400 space-y-2">
-              <li><Link to="/ai-assistant" className="hover:text-white transition duration-300 flex items-center">
-                <Bot className="w-4 h-4 mr-2" /> {aiAssistantText}
-              </Link></li>
+              <li>
+                <Link 
+                  to="/ai-assistant" 
+                  className="hover:text-white transition duration-300 flex items-center"
+                >
+                  <Bot className="w-4 h-4 mr-2" /> 
+                  {aiAssistantsText}
+                  <BadgeCheck 
+                    className="w-4 h-4 ml-2 text-blue-400" 
+                    strokeWidth={2.5} 
+                  />
+                </Link>
+              </li>
               <li><a href="#projects" className="hover:text-white transition duration-300">Case Studies</a></li>
               <li><a href="#about" className="hover:text-white transition duration-300">About Me</a></li>
             </ul>
