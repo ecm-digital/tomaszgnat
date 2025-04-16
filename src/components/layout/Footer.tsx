@@ -13,6 +13,12 @@ const Footer = () => {
       ? "KI-Assistent" 
       : "Asystent AI") + " (Beta)";
   
+  const aiFeaturesText = language === 'en'
+    ? "AI Features"
+    : language === 'de'
+      ? "KI-Funktionen"
+      : "Funkcje AI";
+  
   return (
     <footer className="bg-gray-900 text-white py-10">
       <div className="container mx-auto px-6">
