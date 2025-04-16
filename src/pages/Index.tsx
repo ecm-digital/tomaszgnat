@@ -1,4 +1,3 @@
-
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 import Hero from "../components/sections/Hero";
@@ -6,10 +5,8 @@ import About from "../components/sections/About";
 import Expertise from "../components/sections/Expertise";
 import Process from "../components/sections/Process";
 import Projects from "../components/sections/Projects";
-import Services from "../components/sections/Services";
 import IndustrySpecializations from "../components/sections/IndustrySpecializations";
 import Contact from "../components/sections/Contact";
-// Removed HelpYourCompany import
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -18,7 +15,6 @@ const Index = () => {
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    // Ensure content is loaded
     setIsLoaded(true);
   }, [language]);
 
@@ -49,8 +45,6 @@ const Index = () => {
       <Header />
       <Hero />
       <About />
-      <Services />
-      {/* Removed HelpYourCompany component */}
       <Expertise />
       <IndustrySpecializations />
       <Process />
