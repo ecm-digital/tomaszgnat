@@ -41,6 +41,51 @@ const Index = () => {
     };
   }, []);
 
+  // Add RTL-specific styles if language is Arabic
+  useEffect(() => {
+    const style = document.createElement('style');
+    if (language === 'ar') {
+      style.textContent = `
+        body {
+          font-family: 'Noto Sans Arabic', 'Noto Sans', sans-serif;
+        }
+        [dir="rtl"] .flex-row {
+          flex-direction: row-reverse;
+        }
+        [dir="rtl"] .space-x-4 > :not([hidden]) ~ :not([hidden]) {
+          --tw-space-x-reverse: 1;
+        }
+        [dir="rtl"] .mr-1, [dir="rtl"] .mr-2, [dir="rtl"] .mr-3, [dir="rtl"] .mr-4 {
+          margin-right: 0;
+          margin-left: 0.25rem;
+        }
+        [dir="rtl"] .ml-1, [dir="rtl"] .ml-2, [dir="rtl"] .ml-3, [dir="rtl"] .ml-4 {
+          margin-left: 0;
+          margin-right: 0.25rem;
+        }
+        [dir="rtl"] .text-left {
+          text-align: right;
+        }
+        [dir="rtl"] .text-right {
+          text-align: left;
+        }
+      `;
+      document.head.appendChild(style);
+    } else {
+      // Remove RTL styles if they exist
+      const existingStyle = document.querySelector('style');
+      if (existingStyle && existingStyle.textContent?.includes('[dir="rtl"]')) {
+        existingStyle.remove();
+      }
+    }
+
+    return () => {
+      if (style && document.head.contains(style)) {
+        document.head.removeChild(style);
+      }
+    };
+  }, [language]);
+
   return (
     <div className="bg-white">
       <Header />

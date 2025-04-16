@@ -1,7 +1,7 @@
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
-type Language = 'pl' | 'en' | 'de';
+type Language = 'pl' | 'en' | 'de' | 'ar';
 
 interface LanguageContextType {
   language: Language;
@@ -39,16 +39,19 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
         const plModule = await import('../translations/pl.json');
         const enModule = await import('../translations/en.json');
         const deModule = await import('../translations/de.json');
+        const arModule = await import('../translations/ar.json');
         
         // Handle both default export and direct export formats
         const plTranslations = 'default' in plModule ? plModule.default : plModule;
         const enTranslations = 'default' in enModule ? enModule.default : enModule;
         const deTranslations = 'default' in deModule ? deModule.default : deModule;
+        const arTranslations = 'default' in arModule ? arModule.default : arModule;
         
         setTranslations({
           pl: plTranslations,
           en: enTranslations,
-          de: deTranslations
+          de: deTranslations,
+          ar: arTranslations
         });
       } catch (error) {
         console.error('Error loading translations:', error);
@@ -61,6 +64,13 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
   useEffect(() => {
     localStorage.setItem('language', language);
     document.documentElement.lang = language;
+    
+    // Set RTL direction for Arabic
+    if (language === 'ar') {
+      document.documentElement.dir = 'rtl';
+    } else {
+      document.documentElement.dir = 'ltr';
+    }
   }, [language]);
 
   const setLanguage = (newLanguage: Language) => {

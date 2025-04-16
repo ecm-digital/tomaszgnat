@@ -20,6 +20,7 @@ import SmartglassesStoreCaseStudy from "./pages/SmartglassesStoreCaseStudy";
 import RealEstateWebsiteCaseStudy from "./pages/RealEstateWebsiteCaseStudy";
 import DigitalAgencyWebsiteCaseStudy from "./pages/DigitalAgencyWebsiteCaseStudy";
 import WorkoutAppCaseStudy from "./pages/WorkoutAppCaseStudy";
+import TelecomConfigCaseStudy from "./pages/TelecomConfigCaseStudy";
 import ScrollToTop from "./components/utils/ScrollToTop";
 import { LanguageProvider } from "./contexts/LanguageContext";
 
@@ -43,6 +44,7 @@ const App = () => (
             <Route path="/ecommerce-b2b-case-study" element={<EcommerceB2BCaseStudy />} />
             <Route path="/ecommerce-management-case-study" element={<EcommerceManagementCaseStudy />} />
             <Route path="/pos-system-case-study" element={<CaseStudy />} />
+            <Route path="/telecom-config-case-study" element={<TelecomConfigCaseStudy />} />
             <Route path="/ai-assistant" element={<AIAssistantPage />} />
             <Route path="/ai-features" element={<AIAssistantPage />} />
             <Route path="/mobile-code-of-conduct-case-study" element={<CaseStudy />} />
