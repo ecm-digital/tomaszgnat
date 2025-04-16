@@ -1,6 +1,6 @@
 
 import { FaArrowRight } from 'react-icons/fa';
-import { Link, NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Smartphone, ShoppingCart, Banknote, Heart, Phone, LayoutGrid } from 'lucide-react';
@@ -118,7 +118,7 @@ const Projects = () => {
     return pl;
   };
   
-  // Fix this useEffect to update the activeFilter based on language
+  // Update the activeFilter based on language
   useEffect(() => {
     if (language === 'en') setActiveFilter("all");
     else if (language === 'de') setActiveFilter("alle");
@@ -127,21 +127,9 @@ const Projects = () => {
   
   const featuredProjects = [
     {
-      title: language === 'en' 
-        ? "Radio Equipment Configuration System" 
-        : (language === 'de' 
-          ? "Konfigurationssystem für Funkgeräte" 
-          : "System konfiguracji urządzeń radiowych"),
-      description: language === 'en'
-        ? "Designing an intuitive user interface for a radio equipment configuration system for a telecommunications company, which significantly streamlines the process and reduces errors."
-        : (language === 'de'
-          ? "Entwicklung einer intuitiven Benutzeroberfläche für ein Konfigurationssystem für Funkgeräte für ein Telekommunikationsunternehmen, das den Prozess erheblich rationalisiert und Fehler reduziert."
-          : "Zaprojektowanie intuicyjnego interfejsu użytkownika dla systemu konfiguracji urządzeń radiowych dla firmy telekomunikacyjnej, który znacznie usprawnia proces i zmniejsza liczbę błędów."),
-      client: language === 'en' 
-        ? "Telecommunications Solutions Company" 
-        : (language === 'de' 
-          ? "Telekommunikationslösungsunternehmen" 
-          : "Firma rozwiązań telekomunikacyjnych"),
+      title: t('projects.featured.radio.title'),
+      description: t('projects.featured.radio.description'),
+      client: t('projects.featured.radio.client'),
       roles: language === 'en'
         ? ["UX/UI Design", "User Research", "Prototyping", "Usability Testing"]
         : (language === 'de'
@@ -172,31 +160,67 @@ const Projects = () => {
       caseStudyUrl: "/case-study"
     },
     {
-      title: "Aplikacja dla pracowników banku",
-      description: "Przeprojektowanie aplikacji wewnętrznej dla pracowników islandzkiego banku, skupiające się na poprawie użyteczności, spójności wizualnej i efektywności procesów.",
-      client: "Islandzki bank",
-      roles: ["Redesign UX/UI", "Design System", "Mapowanie procesów", "Współpraca z interesariuszami"],
-      results: [
-        "Spójne doświadczenie: Ujednolicony design zapewnia intuicyjne korzystanie z aplikacji",
-        "Optymalizacja zorientowana na użytkownika: Funkcje dopracowane we współpracy z użytkownikami końcowymi",
-        "Pozytywny odbiór: Nowe projekty spotkały się z doskonałym feedbackiem podczas prezentacji dla pracowników",
-        "Zwiększone zaangażowanie: Spójny wygląd i optymalizacja zwiększają satysfakcję pracowników"
-      ],
+      title: t('projects.featured.bank.title'),
+      description: t('projects.featured.bank.description'),
+      client: t('projects.featured.bank.client'),
+      roles: language === 'en'
+        ? ["UX/UI Redesign", "Design System", "Process Mapping", "Stakeholder Collaboration"]
+        : (language === 'de'
+          ? ["UX/UI-Neugestaltung", "Design-System", "Prozessabbildung", "Stakeholder-Zusammenarbeit"]
+          : ["Redesign UX/UI", "Design System", "Mapowanie procesów", "Współpraca z interesariuszami"]),
+      results: language === 'en'
+        ? [
+            "Consistent experience: Unified design ensures intuitive application use",
+            "User-centered optimization: Features refined in collaboration with end users",
+            "Positive reception: New designs met with excellent feedback during staff presentations",
+            "Increased engagement: Consistent look and optimization increase employee satisfaction"
+          ]
+        : (language === 'de'
+          ? [
+              "Konsistente Erfahrung: Einheitliches Design sorgt für intuitive Anwendungsnutzung",
+              "Nutzerorientierte Optimierung: Funktionen in Zusammenarbeit mit Endnutzern verfeinert",
+              "Positive Resonanz: Neue Designs erhielten ausgezeichnetes Feedback bei Mitarbeiterpräsentationen",
+              "Erhöhtes Engagement: Konsistentes Erscheinungsbild und Optimierung steigern die Mitarbeiterzufriedenheit"
+            ]
+          : [
+              "Spójne doświadczenie: Ujednolicony design zapewnia intuicyjne korzystanie z aplikacji",
+              "Optymalizacja zorientowana na użytkownika: Funkcje dopracowane we współpracy z użytkownikami końcowymi",
+              "Pozytywny odbiór: Nowe projekty spotkały się z doskonałym feedbackiem podczas prezentacji dla pracowników",
+              "Zwiększone zaangażowanie: Spójny wygląd i optymalizacja zwiększają satysfakcję pracowników"
+            ]),
       imageSrc: "https://static.wixstatic.com/media/9522e3_6536a470dd164b8bbeb80e44928a95a9~mv2.png",
       isReversed: true,
       caseStudyUrl: "/bank-app-case-study"
     },
     {
-      title: "System zarządzania transplantacjami",
-      description: "Projektowanie złożonego systemu do zarządzania procesami transplantacji dla instytucji opieki zdrowotnej, z uwzględnieniem specyficznych potrzeb medycznych i wysokich standardów użyteczności.",
-      client: "Publiczna instytucja opieki zdrowotnej",
-      roles: ["UX/UI Design", "Współpraca z ekspertami dziedzinowymi", "Design System", "Dostępność cyfrowa"],
-      results: [
-        "Zoptymalizowane przepływy użytkowników: Współpraca z ekspertami dziedzinowymi usprawniła przepływy w aplikacji",
-        "Zwiększona spójność UI: Przewodnik stylu i nowa biblioteka komponentów UI zapewniły jednolity design",
-        "Lepsza dostępność: Zgodność z wytycznymi dostępności zwiększyła ogólną funkcjonalność",
-        "Usprawnione doświadczenie użytkownika: Feedback użytkowników został zintegrowany, tworząc bardziej intuicyjny interfejs"
-      ],
+      title: t('projects.featured.transplant.title'),
+      description: t('projects.featured.transplant.description'),
+      client: t('projects.featured.transplant.client'),
+      roles: language === 'en'
+        ? ["UX/UI Design", "Domain Expert Collaboration", "Design System", "Digital Accessibility"]
+        : (language === 'de'
+          ? ["UX/UI-Design", "Zusammenarbeit mit Domänenexperten", "Design-System", "Digitale Zugänglichkeit"]
+          : ["UX/UI Design", "Współpraca z ekspertami dziedzinowymi", "Design System", "Dostępność cyfrowa"]),
+      results: language === 'en'
+        ? [
+            "Optimized user flows: Collaboration with domain experts streamlined application flows",
+            "Increased UI consistency: Style guide and new UI component library ensured unified design",
+            "Improved accessibility: Compliance with accessibility guidelines increased overall functionality",
+            "Enhanced user experience: User feedback was integrated, creating a more intuitive interface"
+          ]
+        : (language === 'de'
+          ? [
+              "Optimierte Benutzerflüsse: Zusammenarbeit mit Domänenexperten optimierte Anwendungsflüsse",
+              "Erhöhte UI-Konsistenz: Stilrichtlinien und neue UI-Komponentenbibliothek sorgten für einheitliches Design",
+              "Verbesserte Zugänglichkeit: Einhaltung von Zugänglichkeitsrichtlinien erhöhte die Gesamtfunktionalität",
+              "Verbesserte Benutzererfahrung: Benutzerfeedback wurde integriert und schuf eine intuitivere Benutzeroberfläche"
+            ]
+          : [
+              "Zoptymalizowane przepływy użytkowników: Współpraca z ekspertami dziedzinowymi usprawniła przepływy w aplikacji",
+              "Zwiększona spójność UI: Przewodnik stylu i nowa biblioteka komponentów UI zapewniły jednolity design",
+              "Lepsza dostępność: Zgodność z wytycznymi dostępności zwiększyła ogólną funkcjonalność",
+              "Usprawnione doświadczenie użytkownika: Feedback użytkowników został zintegrowany, tworząc bardziej intuicyjny interfejs"
+            ]),
       imageSrc: "https://static.wixstatic.com/media/9522e3_a5925c31f9bb4a3ea962533aad777543~mv2.png",
       isReversed: false,
       caseStudyUrl: "/transplant-case-study"
@@ -205,58 +229,50 @@ const Projects = () => {
 
   const smallProjects = [
     {
-      title: language === 'en' 
-        ? "Company Partner Portal" 
-        : (language === 'de' 
-          ? "Unternehmenspartnerportal" 
-          : "Portal dla partnerów firmy"),
-      description: language === 'en'
-        ? "Redesign of a partner portal for a retail company, focusing on improving user experience and simplifying business processes."
-        : (language === 'de'
-          ? "Neugestaltung eines Partnerportals für ein Einzelhandelsunternehmen mit Fokus auf die Verbesserung der Benutzererfahrung und Vereinfachung der Geschäftsprozesse."
-          : "Redesign portalu dla partnerów firmy z branży retail, skupiający się na poprawie doświadczenia użytkownika i uproszczeniu procesów biznesowych."),
+      title: t('projects.small.portal.title'),
+      description: t('projects.small.portal.description'),
       imageSrc: "https://static.wixstatic.com/media/9522e3_4a940095fee64439b2c933537095a3f0~mv2.png",
       caseStudyUrl: "/partner-portal-case-study",
       category: "e-commerce"
     },
     {
-      title: "E-commerce B2B",
-      description: "Projektowanie platformy e-commerce B2B dla firmy z branży elektrotechnicznej, ze szczególnym uwzględnieniem złożonych procesów zamawiania i relacji B2B.",
+      title: t('projects.small.ecommerce.title'),
+      description: t('projects.small.ecommerce.description'),
       imageSrc: "https://static.wixstatic.com/media/9522e3_19a9e75937a949eb874690852d4a7bb9~mv2.png",
       caseStudyUrl: "/ecommerce-b2b-case-study",
       category: "e-commerce"
     },
     {
-      title: "System zarządzania e-commerce",
-      description: "Projektowanie systemu backoffice do zarządzania platformą e-commerce, z naciskiem na efektywność operacyjną i intuicyjny interfejs dla pracowników.",
+      title: t('projects.small.management.title'),
+      description: t('projects.small.management.description'),
       imageSrc: "https://static.wixstatic.com/media/9522e3_f095698e771c4c3481f939784b398608~mv2.png",
       caseStudyUrl: "/ecommerce-management-case-study",
       category: "e-commerce"
     },
     {
-      title: "Aplikacja bankowa dla klientów indywidualnych",
-      description: "Projekt interfejsu aplikacji bankowej z nowoczesnymi funkcjami zarządzania finansami osobistymi i intuicyjną nawigacją.",
+      title: t('projects.small.banking.title'),
+      description: t('projects.small.banking.description'),
       imageSrc: "https://static.wixstatic.com/media/9522e3_02324cb9e24f490c975b49c0375cc0c1~mv2.png",
       caseStudyUrl: "/banking-app-case-study",
       category: "bankowość"
     },
     {
-      title: "System monitorowania zdrowia pacjentów",
-      description: "Projektowanie platformy do monitorowania parametrów zdrowotnych pacjentów z przewlekłymi chorobami, z naciskiem na dostępność i łatwość użycia.",
+      title: t('projects.small.monitoring.title'),
+      description: t('projects.small.monitoring.description'),
       imageSrc: "https://static.wixstatic.com/media/9522e3_a5925c31f9bb4a3ea962533aad777543~mv2.png",
       caseStudyUrl: "/healthcare-monitoring-case-study",
       category: "ochrona zdrowia"
     },
     {
-      title: "Aplikacja mobilna do zarządzania dostawami",
-      description: "Projektowanie aplikacji mobilnej do zarządzania logistyką i dostawami w czasie rzeczywistym dla firmy transportowej.",
+      title: t('projects.small.mobile.title'),
+      description: t('projects.small.mobile.description'),
       imageSrc: "https://static.wixstatic.com/media/9522e3_6536a470dd164b8bbeb80e44928a95a9~mv2.png",
       caseStudyUrl: "/logistics-app-case-study",
       category: "mobilne"
     },
     {
-      title: "System konfiguracji usług telekomunikacyjnych",
-      description: "Projektowanie interfejsu dla systemu konfiguracji i zarządzania usługami telekomunikacyjnymi dla klientów biznesowych.",
+      title: t('projects.small.telecom.title'),
+      description: t('projects.small.telecom.description'),
       imageSrc: "https://static.wixstatic.com/media/9522e3_f095698e771c4c3481f939784b398608~mv2.png",
       caseStudyUrl: "/telecom-config-case-study",
       category: "telekomunikacja"
