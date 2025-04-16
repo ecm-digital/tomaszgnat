@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Bot, Search, MessageSquare, Star, Compass, FileText, MonitorSmartphone, Settings, Clock, Play } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -57,7 +58,7 @@ const AssistantCard = ({ icon, title, description, status, onClick }: AssistantC
 };
 
 const AIAssistant = () => {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const [activeTab, setActiveTab] = useState<'none' | 'analysis' | 'chat' | 'tips'>('none');
   const [showFeatures, setShowFeatures] = useState<boolean>(true);
   
@@ -267,7 +268,7 @@ const AIAssistant = () => {
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold mb-4">Moi Asystenci AI</h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Twoi osobistni pomocnicy w świecie designu i innowacji
+            Twoi osobistyi pomocnicy w świecie designu i innowacji
           </p>
         </div>
         
