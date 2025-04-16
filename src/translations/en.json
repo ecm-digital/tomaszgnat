@@ -17,5 +17,15 @@
   "contact.phone": "Phone",
   "contact.linkedin": "LinkedIn",
   "contact.cta": "Write to me",
-  "footer.copyright": "All rights reserved."
+  "footer.copyright": "All rights reserved.",
+  "about.title": "About Me",
+  "about.skills": "Key Skills",
+  "about.tools": "Tools",
+  "about.values": "My Values",
+  "services.title": "How can I help your company?",
+  "services.design": "Design Services",
+  "services.consulting": "Consulting Services",
+  "expertise.title": "Areas of Expertise",
+  "process.title": "My Process",
+  "industry.title": "Industry Specializations"
 }

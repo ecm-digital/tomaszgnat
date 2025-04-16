@@ -17,5 +17,15 @@
   "contact.phone": "Telefon",
   "contact.linkedin": "LinkedIn",
   "contact.cta": "Schreiben Sie mir",
-  "footer.copyright": "Alle Rechte vorbehalten."
+  "footer.copyright": "Alle Rechte vorbehalten.",
+  "about.title": "Über Mich",
+  "about.skills": "Kernkompetenzen",
+  "about.tools": "Werkzeuge",
+  "about.values": "Meine Werte",
+  "services.title": "Wie kann ich Ihrem Unternehmen helfen?",
+  "services.design": "Designdienstleistungen",
+  "services.consulting": "Beratungsdienstleistungen",
+  "expertise.title": "Fachgebiete",
+  "process.title": "Mein Prozess",
+  "industry.title": "Branchenspezialisierungen"
 }

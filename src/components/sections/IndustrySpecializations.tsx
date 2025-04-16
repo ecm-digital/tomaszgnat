@@ -2,6 +2,7 @@
 import React from 'react';
 import { Building, ShoppingBag, Activity, DollarSign, Monitor, Rocket } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface IndustryCardProps {
   icon: React.ReactNode;
@@ -26,7 +27,40 @@ const IndustryCard = ({ icon, title, description }: IndustryCardProps) => {
 };
 
 const IndustrySpecializations = () => {
-  const industries = [
+  const { language } = useLanguage();
+  
+  const industries = language === 'en' ? [
+    {
+      icon: <Building className="w-6 h-6" />,
+      title: "Banking & Finance",
+      description: "I design intuitive banking and financial applications that simplify complex processes. I help financial institutions deliver transparent and secure digital experiences for customers."
+    },
+    {
+      icon: <ShoppingBag className="w-6 h-6" />,
+      title: "E-commerce & Retail",
+      description: "I create engaging B2B and B2C shopping platforms that increase conversion and customer loyalty. By streamlining purchasing paths and management processes, I help increase revenue."
+    },
+    {
+      icon: <Activity className="w-6 h-6" />,
+      title: "Healthcare",
+      description: "I design medical systems and health applications that improve the experiences of patients and medical staff. My solutions streamline information flow and care coordination."
+    },
+    {
+      icon: <DollarSign className="w-6 h-6" />,
+      title: "Fintech",
+      description: "I create modern fintech solutions that combine innovation with security. I help startups and financial companies bring breakthrough digital products to market."
+    },
+    {
+      icon: <Monitor className="w-6 h-6" />,
+      title: "SaaS & B2B Platforms",
+      description: "I design complex B2B systems and partner portals that increase business collaboration efficiency. My solutions optimize processes and improve user experiences."
+    },
+    {
+      icon: <Rocket className="w-6 h-6" />,
+      title: "Startups & Innovation",
+      description: "I help startups define and validate their products. Through rapid prototyping and iterative testing, I support the development of innovative solutions and acquiring first users."
+    }
+  ] : [
     {
       icon: <Building className="w-6 h-6" />,
       title: "Bankowość i Finanse",
@@ -62,8 +96,14 @@ const IndustrySpecializations = () => {
   return (
     <section id="specjalizacje" className="section py-20 bg-gray-50">
       <div className="container mx-auto px-6">
-        <h2 className="section-title text-3xl font-bold mb-12 relative after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-[60px] after:h-[3px] after:bg-purple-600">Specjalizacje branżowe</h2>
-        <p className="text-lg mb-10 max-w-3xl">Mam doświadczenie w projektowaniu produktów dla różnych branż. Każda z nich ma swoje unikalne wyzwania i wymagania, które znam i rozumiem. Oto jak mogę pomóc w konkretnych sektorach:</p>
+        <h2 className="section-title text-3xl font-bold mb-12 relative after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-[60px] after:h-[3px] after:bg-purple-600">
+          {language === 'en' ? 'Industry Specializations' : 'Specjalizacje branżowe'}
+        </h2>
+        <p className="text-lg mb-10 max-w-3xl">
+          {language === 'en'
+            ? "I have experience designing products for various industries. Each has its unique challenges and requirements that I understand. Here's how I can help in specific sectors:"
+            : "Mam doświadczenie w projektowaniu produktów dla różnych branż. Każda z nich ma swoje unikalne wyzwania i wymagania, które znam i rozumiem. Oto jak mogę pomóc w konkretnych sektorach:"}
+        </p>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {industries.map((industry, index) => (

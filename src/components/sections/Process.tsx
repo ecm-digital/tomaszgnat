@@ -1,4 +1,6 @@
 
+import { useLanguage } from '@/contexts/LanguageContext';
+
 interface ProcessStepProps {
   number: string;
   title: string;
@@ -22,7 +24,41 @@ const ProcessStep = ({ number, title, description, quote }: ProcessStepProps) =>
 );
 
 const Process = () => {
-  const steps = [
+  const { language } = useLanguage();
+  
+  const steps = language === 'en' ? [
+    {
+      number: "1",
+      title: "Understanding",
+      description: "I begin by focusing on a deep understanding of the problem, user needs, and business goals. I conduct interviews, analyze data, and uncover key insights.",
+      quote: "\"Taking time to thoroughly understand the problem is half the battle in product design.\""
+    },
+    {
+      number: "2",
+      title: "Definition",
+      description: "I define clear project goals, key user paths, and success metrics. I create personas and user experience maps to better understand their needs and pain points."
+    },
+    {
+      number: "3",
+      title: "Ideation",
+      description: "I generate diverse ideas and solutions. I use creative techniques such as brainstorming, sketching, and co-design workshops with stakeholders and the product team."
+    },
+    {
+      number: "4",
+      title: "Prototyping",
+      description: "I transform ideas into tangible prototypes with varying levels of detail - from sketches and wireframes to interactive mockups. This helps quickly visualize and evaluate solutions."
+    },
+    {
+      number: "5",
+      title: "Testing",
+      description: "I verify prototypes with real users through usability tests, interviews, and other research methods. I collect valuable feedback and identify areas for improvement."
+    },
+    {
+      number: "6",
+      title: "Implementation & Iteration",
+      description: "I collaborate with development teams to implement solutions. After launch, I collect data, monitor results, and make iterative improvements based on actual usage."
+    }
+  ] : [
     {
       number: "1",
       title: "Zrozumienie",
@@ -59,7 +95,9 @@ const Process = () => {
   return (
     <section id="proces" className="section bg-gray-50 py-20">
       <div className="container mx-auto px-6">
-        <h2 className="section-title text-3xl font-bold mb-12 relative after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-[60px] after:h-[3px] after:bg-blue-600">Mój proces</h2>
+        <h2 className="section-title text-3xl font-bold mb-12 relative after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-[60px] after:h-[3px] after:bg-blue-600">
+          {language === 'en' ? 'My Process' : 'Mój proces'}
+        </h2>
         <div className="max-w-4xl mx-auto">
           {steps.map((step, index) => (
             <ProcessStep

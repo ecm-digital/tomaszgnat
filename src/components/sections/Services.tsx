@@ -1,6 +1,7 @@
 
 import { Search, Laptop, LineChart, Palette, Users, Globe } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 interface ServiceCardProps {
   icon: React.ReactNode;
@@ -29,7 +30,28 @@ const ServiceCard = ({ icon, title, description, category }: ServiceCardProps) =
 };
 
 const Services = () => {
-  const designServices = [
+  const { language } = useLanguage();
+  
+  const designServices = language === 'en' ? [
+    {
+      icon: <Search className="w-6 h-6" />,
+      title: "Product Discovery",
+      description: "I help identify real user needs and problems worth solving. I apply various research methods to discover valuable insights.",
+      category: 'design' as const
+    },
+    {
+      icon: <Laptop className="w-6 h-6" />,
+      title: "UX/UI Design",
+      description: "I design intuitive and aesthetic interfaces that make it easier for users to achieve their goals. I combine functionality with attractive appearance.",
+      category: 'design' as const
+    },
+    {
+      icon: <LineChart className="w-6 h-6" />,
+      title: "Product Optimization",
+      description: "I analyze existing products, identify areas for improvement, and implement changes that increase usability and key business metrics.",
+      category: 'design' as const
+    }
+  ] : [
     {
       icon: <Search className="w-6 h-6" />,
       title: "Product Discovery",
@@ -50,7 +72,26 @@ const Services = () => {
     }
   ];
 
-  const consultingServices = [
+  const consultingServices = language === 'en' ? [
+    {
+      icon: <Palette className="w-6 h-6" />,
+      title: "Design Systems",
+      description: "I create and implement design systems that ensure consistency, scalability, and efficiency in product development. I help teams work faster and more cohesively.",
+      category: 'consulting' as const
+    },
+    {
+      icon: <Users className="w-6 h-6" />,
+      title: "Workshops & Facilitation",
+      description: "I lead design thinking, ideation, and user journey mapping workshops that help teams develop innovative solutions and a shared product vision.",
+      category: 'consulting' as const
+    },
+    {
+      icon: <Globe className="w-6 h-6" />,
+      title: "Prototyping & Testing",
+      description: "I create prototypes of varying fidelity to help quickly verify ideas. I conduct usability tests to gather feedback and iteratively improve the product.",
+      category: 'consulting' as const
+    }
+  ] : [
     {
       icon: <Palette className="w-6 h-6" />,
       title: "Design Systems",
@@ -74,10 +115,14 @@ const Services = () => {
   return (
     <section id="uslugi" className="section py-20 bg-gray-50">
       <div className="container mx-auto px-6">
-        <h2 className="text-center text-3xl font-bold mb-12">Jak mogę pomóc Twojej firmie?</h2>
+        <h2 className="text-center text-3xl font-bold mb-12">
+          {language === 'en' ? 'How can I help your company?' : 'Jak mogę pomóc Twojej firmie?'}
+        </h2>
         
         <div className="mb-12">
-          <h3 className="text-2xl font-semibold text-blue-600 mb-8">Usługi designerskie</h3>
+          <h3 className="text-2xl font-semibold text-blue-600 mb-8">
+            {language === 'en' ? 'Design Services' : 'Usługi designerskie'}
+          </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {designServices.map((service, index) => (
               <ServiceCard
@@ -92,7 +137,9 @@ const Services = () => {
         </div>
         
         <div>
-          <h3 className="text-2xl font-semibold text-green-600 mb-8">Usługi konsultingowe</h3>
+          <h3 className="text-2xl font-semibold text-green-600 mb-8">
+            {language === 'en' ? 'Consulting Services' : 'Usługi konsultingowe'}
+          </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {consultingServices.map((service, index) => (
               <ServiceCard

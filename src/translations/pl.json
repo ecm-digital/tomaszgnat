@@ -17,5 +17,15 @@
   "contact.phone": "Telefon",
   "contact.linkedin": "LinkedIn",
   "contact.cta": "Napisz do mnie",
-  "footer.copyright": "Wszelkie prawa zastrzeżone."
+  "footer.copyright": "Wszelkie prawa zastrzeżone.",
+  "about.title": "O mnie",
+  "about.skills": "Kluczowe umiejętności",
+  "about.tools": "Narzędzia",
+  "about.values": "Moje wartości",
+  "services.title": "Jak mogę pomóc Twojej firmie?",
+  "services.design": "Usługi designerskie",
+  "services.consulting": "Usługi konsultingowe",
+  "expertise.title": "Obszary ekspertyzy",
+  "process.title": "Mój proces",
+  "industry.title": "Specjalizacje branżowe"
 }
