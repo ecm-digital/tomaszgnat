@@ -232,13 +232,13 @@ const AIAssistant = () => {
     ? "Tomasz Gnat's AI Assistants" 
     : language === 'de' 
       ? "KI-Assistenten von Tomasz Gnat" 
-      : t('ai.assistants.title');
+      : "Asystenci AI Tomasza Gnata";
   
   const subtitle = language === 'en' 
     ? "Leverage the power of artificial intelligence in your project" 
     : language === 'de' 
       ? "Nutzen Sie die Macht der künstlichen Intelligenz in Ihrem Projekt" 
-      : t('ai.assistants.subtitle');
+      : "Wykorzystaj moc sztucznej inteligencji w swoim projekcie";
 
   const buttonText = language === 'en' 
     ? "Back" 
