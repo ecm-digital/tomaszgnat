@@ -13,6 +13,7 @@ import PartnerPortalCaseStudy from "./pages/PartnerPortalCaseStudy";
 import EcommerceB2BCaseStudy from "./pages/EcommerceB2BCaseStudy";
 import EcommerceManagementCaseStudy from "./pages/EcommerceManagementCaseStudy";
 import AIAssistantPage from "./pages/AIAssistant";
+import FreelanceServicesPage from "./pages/FreelanceServicesPage";
 import ScrollToTop from "./components/utils/ScrollToTop";
 import { LanguageProvider } from "./contexts/LanguageContext";
 
@@ -39,6 +40,7 @@ const App = () => (
             <Route path="/ai-assistant" element={<AIAssistantPage />} />
             <Route path="/ai-features" element={<AIAssistantPage />} />
             <Route path="/mobile-code-of-conduct-case-study" element={<CaseStudy />} />
+            <Route path="/freelance-services" element={<FreelanceServicesPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

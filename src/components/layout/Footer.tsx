@@ -1,6 +1,7 @@
+
 import { FaLinkedin, FaTwitter, FaDribbble, FaMedium } from 'react-icons/fa';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Bot, BadgeCheck } from 'lucide-react';
+import { Bot, BadgeCheck, Briefcase } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Footer = () => {
@@ -17,6 +18,12 @@ const Footer = () => {
     : language === 'de'
       ? "KI-Funktionen"
       : "Funkcje AI";
+  
+  const freelanceServicesText = language === 'en'
+    ? "Freelance Services"
+    : language === 'de'
+      ? "Freelance-Dienste"
+      : "Usługi Freelancerskie";
   
   return (
     <footer className="bg-gray-900 text-white py-10">
@@ -58,6 +65,19 @@ const Footer = () => {
               <li><a href="#services" className="hover:text-white transition duration-300">UX/UI Design</a></li>
               <li><a href="#expertise" className="hover:text-white transition duration-300">Discovery Process</a></li>
               <li><a href="#process" className="hover:text-white transition duration-300">Design Systems</a></li>
+              <li>
+                <Link 
+                  to="/freelance-services" 
+                  className="hover:text-white transition duration-300 flex items-center"
+                >
+                  <Briefcase className="w-4 h-4 mr-2" /> 
+                  {freelanceServicesText}
+                  <BadgeCheck 
+                    className="w-4 h-4 ml-2 text-blue-400" 
+                    strokeWidth={2.5} 
+                  />
+                </Link>
+              </li>
             </ul>
           </div>
           
