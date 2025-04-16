@@ -119,54 +119,6 @@ const About = () => {
               </div>
             </div>
           </div>
-          <div className="md:w-1/3 mt-8 md:mt-0">
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="text-xl font-semibold mb-4">
-                {t('about.skills')}
-              </h3>
-              <div className="flex flex-wrap">
-                {[
-                  "UX/UI Design",
-                  "Product Discovery",
-                  "User Research",
-                  "Design Thinking",
-                  "Prototyping",
-                  "Usability Testing",
-                  "Design Systems",
-                  "Wireframing",
-                  "User Flows",
-                  "Information Architecture",
-                  "Visual Design",
-                  "Agile/Scrum"
-                ].map((skill, index) => (
-                  <span key={index} className="bg-blue-100 text-blue-800 rounded-full px-4 py-1 text-sm mr-2 mb-2">
-                    {skill}
-                  </span>
-                ))}
-              </div>
-              
-              <h3 className="text-xl font-semibold mt-8 mb-4">
-                {t('about.tools')}
-              </h3>
-              <div className="flex flex-wrap">
-                {[
-                  "Figma",
-                  "Sketch",
-                  "Adobe XD",
-                  "InVision",
-                  "Marvel",
-                  "Miro",
-                  "Jira",
-                  "Notion",
-                  "UserTesting"
-                ].map((tool, index) => (
-                  <span key={index} className="bg-blue-100 text-blue-800 rounded-full px-4 py-1 text-sm mr-2 mb-2">
-                    {tool}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
