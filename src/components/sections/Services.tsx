@@ -30,7 +30,7 @@ const ServiceCard = ({ icon, title, description, category }: ServiceCardProps) =
 };
 
 const Services = () => {
-  const { language } = useLanguage();
+  const { t, language } = useLanguage();
   
   const designServices = language === 'en' ? [
     {
@@ -49,6 +49,25 @@ const Services = () => {
       icon: <LineChart className="w-6 h-6" />,
       title: "Product Optimization",
       description: "I analyze existing products, identify areas for improvement, and implement changes that increase usability and key business metrics.",
+      category: 'design' as const
+    }
+  ] : language === 'de' ? [
+    {
+      icon: <Search className="w-6 h-6" />,
+      title: "Product Discovery",
+      description: "Ich helfe dabei, echte Benutzerbedürfnisse und lohnenswerte Probleme zu identifizieren. Ich wende verschiedene Forschungsmethoden an, um wertvolle Erkenntnisse zu gewinnen.",
+      category: 'design' as const
+    },
+    {
+      icon: <Laptop className="w-6 h-6" />,
+      title: "UX/UI Design",
+      description: "Ich gestalte intuitive und ästhetische Benutzeroberflächen, die es Benutzern erleichtern, ihre Ziele zu erreichen. Ich verbinde Funktionalität mit ansprechendem Erscheinungsbild.",
+      category: 'design' as const
+    },
+    {
+      icon: <LineChart className="w-6 h-6" />,
+      title: "Produktoptimierung",
+      description: "Ich analysiere bestehende Produkte, identifiziere Verbesserungsbereiche und implementiere Änderungen, die die Benutzerfreundlichkeit und wichtige Geschäftskennzahlen steigern.",
       category: 'design' as const
     }
   ] : [
@@ -91,6 +110,25 @@ const Services = () => {
       description: "I create prototypes of varying fidelity to help quickly verify ideas. I conduct usability tests to gather feedback and iteratively improve the product.",
       category: 'consulting' as const
     }
+  ] : language === 'de' ? [
+    {
+      icon: <Palette className="w-6 h-6" />,
+      title: "Design-Systeme",
+      description: "Ich erstelle und implementiere Design-Systeme, die Konsistenz, Skalierbarkeit und Effizienz in der Produktentwicklung gewährleisten. Ich helfe Teams, schneller und kohärenter zu arbeiten.",
+      category: 'consulting' as const
+    },
+    {
+      icon: <Users className="w-6 h-6" />,
+      title: "Workshops & Moderation",
+      description: "Ich leite Design-Thinking-, Ideenfindungs- und User-Journey-Mapping-Workshops, die Teams dabei helfen, innovative Lösungen und eine gemeinsame Produktvision zu entwickeln.",
+      category: 'consulting' as const
+    },
+    {
+      icon: <Globe className="w-6 h-6" />,
+      title: "Prototyping & Tests",
+      description: "Ich erstelle Prototypen unterschiedlicher Detailgenauigkeit, um Ideen schnell zu überprüfen. Ich führe Usability-Tests durch, um Feedback zu sammeln und das Produkt iterativ zu verbessern.",
+      category: 'consulting' as const
+    }
   ] : [
     {
       icon: <Palette className="w-6 h-6" />,
@@ -116,12 +154,12 @@ const Services = () => {
     <section id="uslugi" className="section py-20 bg-gray-50">
       <div className="container mx-auto px-6">
         <h2 className="text-center text-3xl font-bold mb-12">
-          {language === 'en' ? 'How can I help your company?' : 'Jak mogę pomóc Twojej firmie?'}
+          {t('services.title')}
         </h2>
         
         <div className="mb-12">
           <h3 className="text-2xl font-semibold text-blue-600 mb-8">
-            {language === 'en' ? 'Design Services' : 'Usługi designerskie'}
+            {t('services.design')}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {designServices.map((service, index) => (
@@ -138,7 +176,7 @@ const Services = () => {
         
         <div>
           <h3 className="text-2xl font-semibold text-green-600 mb-8">
-            {language === 'en' ? 'Consulting Services' : 'Usługi konsultingowe'}
+            {t('services.consulting')}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {consultingServices.map((service, index) => (

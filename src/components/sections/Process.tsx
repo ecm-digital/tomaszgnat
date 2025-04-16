@@ -24,7 +24,7 @@ const ProcessStep = ({ number, title, description, quote }: ProcessStepProps) =>
 );
 
 const Process = () => {
-  const { language } = useLanguage();
+  const { t, language } = useLanguage();
   
   const steps = language === 'en' ? [
     {
@@ -58,6 +58,38 @@ const Process = () => {
       title: "Implementation & Iteration",
       description: "I collaborate with development teams to implement solutions. After launch, I collect data, monitor results, and make iterative improvements based on actual usage."
     }
+  ] : language === 'de' ? [
+    {
+      number: "1",
+      title: "Verständnis",
+      description: "Ich beginne damit, mich auf ein tiefes Verständnis des Problems, der Benutzerbedürfnisse und der Geschäftsziele zu konzentrieren. Ich führe Interviews, analysiere Daten und decke wichtige Erkenntnisse auf.",
+      quote: "\"Die Zeit zu nehmen, um das Problem gründlich zu verstehen, ist die halbe Miete beim Produktdesign.\""
+    },
+    {
+      number: "2",
+      title: "Definition",
+      description: "Ich definiere klare Projektziele, wichtige Benutzerpfade und Erfolgsmetriken. Ich erstelle Personas und Karten der Benutzererfahrung, um ihre Bedürfnisse und Schmerzpunkte besser zu verstehen."
+    },
+    {
+      number: "3",
+      title: "Ideenfindung",
+      description: "Ich generiere vielfältige Ideen und Lösungen. Ich verwende kreative Techniken wie Brainstorming, Skizzieren und Co-Design-Workshops mit Stakeholdern und dem Produktteam."
+    },
+    {
+      number: "4",
+      title: "Prototyping",
+      description: "Ich verwandle Ideen in greifbare Prototypen mit unterschiedlichen Detailgraden - von Skizzen und Wireframes bis hin zu interaktiven Mockups. Dies hilft, Lösungen schnell zu visualisieren und zu bewerten."
+    },
+    {
+      number: "5",
+      title: "Testen",
+      description: "Ich überprüfe Prototypen mit echten Benutzern durch Usability-Tests, Interviews und andere Forschungsmethoden. Ich sammle wertvolles Feedback und identifiziere Verbesserungsbereiche."
+    },
+    {
+      number: "6",
+      title: "Implementierung & Iteration",
+      description: "Ich arbeite mit Entwicklungsteams zusammen, um Lösungen zu implementieren. Nach dem Start sammle ich Daten, überwache Ergebnisse und nehme iterative Verbesserungen auf Basis der tatsächlichen Nutzung vor."
+    }
   ] : [
     {
       number: "1",
@@ -88,7 +120,7 @@ const Process = () => {
     {
       number: "6",
       title: "Wdrożenie i iteracja",
-      description: "Współpracuję z zespołami developerskymi przy wdrażaniu rozwiązań. Po uruchomieniu zbieram dane, monitoruję wyniki i wprowadzam iteracyjne ulepszenia w oparciu o rzeczywiste użytkowanie."
+      description: "Współpracuję z zespołami developerskimi przy wdrażaniu rozwiązań. Po uruchomieniu zbieram dane, monitoruję wyniki i wprowadzam iteracyjne ulepszenia w oparciu o rzeczywiste użytkowanie."
     }
   ];
 
@@ -96,7 +128,7 @@ const Process = () => {
     <section id="proces" className="section bg-gray-50 py-20">
       <div className="container mx-auto px-6">
         <h2 className="section-title text-3xl font-bold mb-12 relative after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:w-[60px] after:h-[3px] after:bg-blue-600">
-          {language === 'en' ? 'My Process' : 'Mój proces'}
+          {t('process.title')}
         </h2>
         <div className="max-w-4xl mx-auto">
           {steps.map((step, index) => (
