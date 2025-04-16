@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Bot, Search, MessageSquare, Star, Compass, FileText, MonitorSmartphone, Settings, Clock, Play } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -233,13 +232,13 @@ const AIAssistant = () => {
     ? "Tomasz Gnat's AI Assistants" 
     : language === 'de' 
       ? "KI-Assistenten von Tomasz Gnat" 
-      : "Asystenci AI Tomasza Gnata";
+      : t('ai.assistants.title');
   
   const subtitle = language === 'en' 
     ? "Leverage the power of artificial intelligence in your project" 
     : language === 'de' 
       ? "Nutzen Sie die Macht der künstlichen Intelligenz in Ihrem Projekt" 
-      : "Wykorzystaj moc sztucznej inteligencji w swoim projekcie";
+      : t('ai.assistants.subtitle');
 
   const buttonText = language === 'en' 
     ? "Back" 
@@ -266,9 +265,9 @@ const AIAssistant = () => {
     <section id="ai-assistant" className="section py-20 bg-gray-50">
       <div className="container mx-auto px-6">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold mb-4">Moi Asystenci AI</h2>
+          <h2 className="text-3xl font-bold mb-4">{title}</h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Twoi osobistyi pomocnicy w świecie designu i innowacji
+            {subtitle}
           </p>
         </div>
         
