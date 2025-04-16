@@ -1,4 +1,3 @@
-
 {
   "nav.home": "Home",
   "nav.about": "About me",
@@ -37,6 +36,7 @@
   "projects.filter.healthcare": "Healthcare",
   "projects.filter.mobile": "Mobile",
   "projects.filter.telecom": "Telecom",
+  "projects.filter.personal": "Personal projects",
   "projects.viewMore": "View more",
   "projects.viewCaseStudy": "View full case study",
   "projects.client": "Client:",

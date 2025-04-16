@@ -1,6 +1,6 @@
+import React, { useState, useEffect } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
 import { NavLink } from 'react-router-dom';
-import { useState, useEffect } from 'react';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { 
   Smartphone, ShoppingCart, Banknote, Heart, Phone, LayoutGrid, 
@@ -359,7 +359,7 @@ const Projects = () => {
               </ToggleGroupItem>
               <ToggleGroupItem value={getFilterValue("osobiste")} aria-label="Show personal projects" className="flex items-center gap-2">
                 <Briefcase className="h-4 w-4" />
-                <span>{t('projects.filter.personal') || "Personal Projects"}</span>
+                <span>{t('projects.filter.personal') || "Personal projects"}</span>
               </ToggleGroupItem>
             </ToggleGroup>
           </div>
