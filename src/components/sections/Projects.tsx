@@ -1,5 +1,6 @@
 
 import { FaArrowRight } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
 interface ProjectProps {
   title: string;
@@ -9,9 +10,10 @@ interface ProjectProps {
   results: string[];
   imageSrc: string;
   isReversed?: boolean;
+  caseStudyUrl?: string;
 }
 
-const FeaturedProject = ({ title, description, client, roles, results, imageSrc, isReversed = false }: ProjectProps) => (
+const FeaturedProject = ({ title, description, client, roles, results, imageSrc, isReversed = false, caseStudyUrl = "#" }: ProjectProps) => (
   <div className="mb-24">
     <div className={`flex flex-col ${isReversed ? 'md:flex-row-reverse' : 'md:flex-row'} mb-12`}>
       <div className="md:w-1/2 md:px-8 mb-8 md:mb-0">
@@ -48,10 +50,10 @@ const FeaturedProject = ({ title, description, client, roles, results, imageSrc,
           </ul>
         </div>
         
-        <a href="#" className="inline-flex items-center text-blue-600 font-medium hover:text-blue-800 transition duration-300">
+        <Link to={caseStudyUrl} className="inline-flex items-center text-blue-600 font-medium hover:text-blue-800 transition duration-300">
           Zobacz pełne case study
           <FaArrowRight className="ml-2" />
-        </a>
+        </Link>
       </div>
     </div>
   </div>
@@ -91,7 +93,8 @@ const Projects = () => {
         "Nowe mechanizmy sprzężenia zwrotnego: Dodane systemy informujące użytkowników o sukcesie lub niepowodzeniu"
       ],
       imageSrc: "https://static.wixstatic.com/media/9522e3_02324cb9e24f490c975b49c0375cc0c1~mv2.png",
-      isReversed: false
+      isReversed: false,
+      caseStudyUrl: "/case-study"
     },
     {
       title: "Aplikacja dla pracowników banku",
