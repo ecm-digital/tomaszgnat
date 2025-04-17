@@ -1,4 +1,6 @@
 
+import React, { useEffect, useState } from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 import Hero from "../components/sections/Hero";
@@ -8,9 +10,7 @@ import Process from "../components/sections/Process";
 import Projects from "../components/sections/Projects";
 import IndustrySpecializations from "../components/sections/IndustrySpecializations";
 import Contact from "../components/sections/Contact";
-import Freelance from "../components/sections/Freelance";
-import { useEffect, useState } from "react";
-import { useLanguage } from "@/contexts/LanguageContext";
+// Usunąłem import Freelance
 
 const Index = () => {
   const { language } = useLanguage();
@@ -123,7 +123,7 @@ const Index = () => {
       <IndustrySpecializations />
       <Process />
       <Projects />
-      <Freelance />
+      {/* Usunąłem <Freelance /> */}
       <Contact />
       <Footer />
     </div>
