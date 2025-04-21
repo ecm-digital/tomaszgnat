@@ -1,4 +1,3 @@
-
 import { FaEnvelope, FaPhone, FaLinkedin } from 'react-icons/fa';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -11,7 +10,7 @@ interface ContactCardProps {
 
 const ContactCard = ({ icon, title, link, href }: ContactCardProps) => (
   <div className="bg-white bg-opacity-10 p-6 rounded-lg hover-lift transition-all duration-300 hover:bg-opacity-15 hover:shadow-lg">
-    <div className="text-white mb-4 text-3xl flex justify-center icon-container">
+    <div className="text-blue-100 mb-4 text-4xl flex justify-center icon-container">
       {icon}
     </div>
     <h3 className="font-semibold mb-2 text-center">{title}</h3>

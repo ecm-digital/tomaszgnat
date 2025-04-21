@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -95,6 +94,37 @@ const IndustrySpecializations = () => {
       title: "Startups & Innovation",
       description: "Ich helfe Startups, ihre Produkte zu definieren und zu validieren. Durch schnelles Prototyping und iteratives Testen unterstütze ich die Entwicklung innovativer Lösungen und die Gewinnung erster Benutzer."
     }
+  ] : language === 'ar' ? [
+    {
+      imageSrc: "https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=500&h=350&auto=format&fit=crop",
+      title: "الخدمات المصرفية والمالية",
+      description: "أصمم تطبيقات مصرفية ومالية بديهية تبسط العمليات المعقدة. أساعد المؤسسات المالية على تقديم تجارب رقمية شفافة وآمنة للعملاء."
+    },
+    {
+      imageSrc: "https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?w=500&h=350&auto=format&fit=crop",
+      title: "التجارة الإلكترونية والتجزئة",
+      description: "أقوم بإنشاء منصات تسوق B2B و B2C جذابة تزيد من التحويل وولاء العملاء. من خلال تبسيط مسارات الشراء وعمليات الإدارة، أساعد في زيادة الإيرادات."
+    },
+    {
+      imageSrc: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=500&h=350&auto=format&fit=crop",
+      title: "الرعاية الصحية",
+      description: "أصمم أنظمة طبية وتطبيقات صحية تعمل على تحسين تجارب المرضى والطاقم الطبي. تعمل حلولي على تبسيط تدفق المعلومات وتنسيق الرعاية."
+    },
+    {
+      imageSrc: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=500&h=350&auto=format&fit=crop",
+      title: "التكنولوجيا المالية (Fintech)",
+      description: "أقوم بإنشاء حلول تكنولوجيا مالية حديثة تجمع بين الابتكار والأمان. أساعد الشركات الناشئة والشركات المالية على طرح منتجات رقمية مبتكرة في السوق."
+    },
+    {
+      imageSrc: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=500&h=350&auto=format&fit=crop", 
+      title: "SaaS ومنصات B2B",
+      description: "أصمم أنظمة B2B معقدة وبوابات شركاء تزيد من كفاءة التعاون التجاري. تعمل حلولي على تحسين العمليات وتحسين تجارب المستخدمين."
+    },
+    {
+      imageSrc: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=500&h=350&auto=format&fit=crop",
+      title: "الشركات الناشئة والابتكار",
+      description: "أساعد الشركات الناشئة على تحديد منتجاتها والتحقق من صحتها. من خلال النماذج الأولية السريعة والاختبار التكراري، أدعم تطوير حلول مبتكرة واكتساب المستخدمين الأوائل."
+    }
   ] : [
     {
       imageSrc: "https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=500&h=350&auto=format&fit=crop",
@@ -139,7 +169,9 @@ const IndustrySpecializations = () => {
             ? "I have experience designing products for various industries. Each has its unique challenges and requirements that I understand. Here's how I can help in specific sectors:"
             : language === 'de'
               ? "Ich habe Erfahrung in der Gestaltung von Produkten für verschiedene Branchen. Jede hat ihre eigenen einzigartigen Herausforderungen und Anforderungen, die ich verstehe. So kann ich in bestimmten Sektoren helfen:"
-              : "Mam doświadczenie w projektowaniu produktów dla różnych branż. Każda z nich ma swoje unikalne wyzwania i wymagania, które znam i rozumiem. Oto jak mogę pomóc w konkretnych sektorach:"}
+              : language === 'ar'
+                ? "لدي خبرة في تصميم المنتجات لمختلف الصناعات. لكل منها تحدياتها ومتطلباتها الفريدة التي أفهمها. إليك كيف يمكنني المساعدة في قطاعات محددة:"
+                : "Mam doświadczenie w projektowaniu produktów dla różnych branż. Każda z nich ma swoje unikalne wyzwania i wymagania, które znam i rozumiem. Oto jak mogę pomóc w konkretnych sektorach:"}
         </p>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

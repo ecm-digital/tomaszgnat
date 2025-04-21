@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { FaArrowRight } from 'react-icons/fa';
 import { NavLink } from 'react-router-dom';
@@ -139,12 +138,22 @@ const Projects = () => {
       if (pl === "telekomunikacja") return "telekommunikation";
       if (pl === "osobiste") return "persönlich";
     }
+    if (language === 'ar') {
+      if (pl === "wszystkie") return "all";
+      if (pl === "e-commerce") return "ecommerce";
+      if (pl === "bankowość") return "banking";
+      if (pl === "ochrona zdrowia") return "healthcare";
+      if (pl === "mobilne") return "mobile";
+      if (pl === "telekomunikacja") return "telecom";
+      if (pl === "osobiste") return "personal";
+    }
     return pl;
   };
   
   useEffect(() => {
     if (language === 'en') setActiveFilter("all");
     else if (language === 'de') setActiveFilter("alle");
+    else if (language === 'ar') setActiveFilter("all");
     else setActiveFilter("wszystkie");
   }, [language]);
   
@@ -157,7 +166,9 @@ const Projects = () => {
         ? ["UX/UI Design", "User Research", "Prototyping", "Usability Testing"]
         : (language === 'de'
           ? ["UX/UI-Design", "Benutzerforschung", "Prototyping", "Usability-Tests"]
-          : ["UX/UI Design", "Badania użytkowników", "Prototypowanie", "Testowanie użyteczności"]),
+          : language === 'ar'
+            ? ["تصميم UX/UI", "بحث المستخدم", "النماذج الأولية", "اختبار قابلية الاستخدام"]
+            : ["UX/UI Design", "Badania użytkowników", "Prototypowanie", "Testowanie użyteczności"]),
       results: language === 'en'
         ? [
             "Increased efficiency: Reduced configuration time by 40%",
@@ -172,7 +183,14 @@ const Projects = () => {
               "Verbesserte Benutzererfahrung: 92% Benutzerzufriedenheit",
               "Optimierte Arbeitsabläufe: Intuicyjne Schritt-für-Schritt-Konfigurationsanleitung"
             ]
-          : [
+          : language === 'ar'
+            ? [
+                "زيادة الكفاءة: تقليل وقت التكوين بنسبة 40%",
+                "تقليل الأخطاء: انخفاض أخطاء التكوين بنسبة 65%",
+                "تجربة مستخدم محسنة: نسبة رضا المستخدمين 92%",
+                "تبسيط سير العمل: دليل تكوين بديهي خطوة بخطوة"
+              ]
+            : [
               "Zwiększona efektywność: Skrócenie czasu konfiguracji o 40%",
               "Redukcja błędów: Zmniejszenie liczby błędów konfiguracji o 65%",
               "Lepsza jakość użytkowania: 92% satysfakcja użytkowników",
@@ -191,7 +209,9 @@ const Projects = () => {
         ? ["UX/UI Redesign", "Design System", "Process Mapping", "Stakeholder Collaboration"]
         : (language === 'de'
           ? ["UX/UI-Neugestaltung", "Design-System", "Prozessabbildung", "Stakeholder-Zusammenarbeit"]
-          : ["Redesign UX/UI", "Design System", "Mapowanie procesów", "Współpraca z interesariuszami"]),
+          : language === 'ar'
+            ? ["إعادة تصميم UX/UI", "نظام التصميم", "تخطيط العمليات", "التعاون مع أصحاب المصلحة"]
+            : ["Redesign UX/UI", "Design System", "Mapowanie procesów", "Współpraca z interesariuszami"]),
       results: language === 'en'
         ? [
             "Unified experience: Consistent design system across all applications",
@@ -206,7 +226,14 @@ const Projects = () => {
               "Höheres Engagement: 28% Steigerung der Funktionsnutzung durch Mitarbeiter",
               "Benutzerzufriedenheit: 95% positives Feedback vom Bankpersonal"
             ]
-          : [
+          : language === 'ar'
+            ? [
+                "تجربة موحدة: نظام تصميم متسق عبر جميع التطبيقات",
+                "كفاءة محسنة: تقليل وقت إتمام المعاملات بنسبة 35%",
+                "مشاركة أعلى: زيادة بنسبة 28% في تبني الميزات من قبل الموظفين",
+                "رضا المستخدم: 95% ردود فعل إيجابية من موظفي البنك"
+              ]
+            : [
               "Spójne doświadczenie: Jednolity system projektowy dla wszystkich aplikacji",
               "Zwiększona wydajność: 35% redukcja czasu realizacji transakcji",
               "Wyższe zaangażowanie: 28% wzrost adopcji funkcji przez pracowników",
@@ -225,7 +252,9 @@ const Projects = () => {
         ? ["UX/UI Design", "Domain Expert Collaboration", "Design System", "Digital Accessibility"]
         : (language === 'de'
           ? ["UX/UI-Design", "Zusammenarbeit mit Domänenexperten", "Design-System", "Digitale Zugänglichkeit"]
-          : ["UX/UI Design", "Współpraca z ekspertami dziedzinowymi", "Design System", "Dostępność cyfrowa"]),
+          : language === 'ar'
+            ? ["تصميم UX/UI", "التعاون مع خبراء المجال", "نظام التصميم", "إمكانية الوصول الرقمي"]
+            : ["UX/UI Design", "Współpraca z ekspertami dziedzinowymi", "Design System", "Dostępność cyfrowa"]),
       results: language === 'en'
         ? [
             "Enhanced workflow: 42% reduction in process completion time",
@@ -240,10 +269,17 @@ const Projects = () => {
               "Verbesserte Datenklarheit: 53% weniger Dateninterpretationsfehler",
               "Teamübergreifende Zusammenarbeit: Optimierte Kommunikation zwischen Spezialisten"
             ]
-          : [
+          : language === 'ar'
+            ? [
+                "تحسين سير العمل: تقليل وقت إتمام العملية بنسبة 42%",
+                "إمكانية وصول أفضل: تحقيق التوافق الكامل مع WCAG 2.1 AA",
+                "وضوح بيانات محسّن: تقليل أخطاء تفسير البيانات بنسبة 53%",
+                "التعاون عبر الفرق: تبسيط التواصل بين المتخصصين"
+              ]
+            : [
               "Usprawnienie procesów: 42% redukcja czasu realizacji procesów",
               "Lepsza dostępność: Pełna zgodność z WCAG 2.1 AA",
-              "Poprawa czytelności danych: 53% mniej b��ędów interpretacji danych",
+              "Poprawa czytelności danych: 53% mniej błędów interpretacji danych",
               "Współpraca międzyzespołowa: Usprawniona komunikacja między specjalistami"
             ]),
       resultIcons: [<Zap className="w-5 h-5" />, <CheckCircle className="w-5 h-5" />, <Gauge className="w-5 h-5" />, <Users className="w-5 h-5" />],
