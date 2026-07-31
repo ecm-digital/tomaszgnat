@@ -232,30 +232,30 @@ const PartnerPortalCaseStudy = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
               <Card className="text-center">
                 <CardContent className="pt-6">
-                  <div className="text-blue-600 text-4xl font-bold mb-2">63%</div>
-                  <h3 className="font-semibold mb-3">Wzrost aktywności</h3>
+                  <div className="text-blue-600 text-2xl font-bold mb-2">Aktywniej</div>
+                  <h3 className="font-semibold mb-3">Większe zaangażowanie</h3>
                   <p className="text-gray-600 text-sm">
-                    Zwiększenie aktywności partnerów w portalu o 63% w pierwszych 3 miesiącach po wdrożeniu.
+                    Czytelniejszy dostęp do informacji i narzędzi wspiera regularną pracę partnerów w portalu.
                   </p>
                 </CardContent>
               </Card>
               
               <Card className="text-center">
                 <CardContent className="pt-6">
-                  <div className="text-blue-600 text-4xl font-bold mb-2">42%</div>
+                  <div className="text-blue-600 text-2xl font-bold mb-2">Sprawniej</div>
                   <h3 className="font-semibold mb-3">Poprawa efektywności</h3>
                   <p className="text-gray-600 text-sm">
-                    Redukcja czasu potrzebnego na realizację kluczowych zadań biznesowych o 42%.
+                    Uproszczone przepływy ułatwiają realizację kluczowych zadań biznesowych.
                   </p>
                 </CardContent>
               </Card>
               
               <Card className="text-center">
                 <CardContent className="pt-6">
-                  <div className="text-blue-600 text-4xl font-bold mb-2">28%</div>
-                  <h3 className="font-semibold mb-3">Wzrost sprzedaży</h3>
+                  <div className="text-blue-600 text-2xl font-bold mb-2">Czytelniej</div>
+                  <h3 className="font-semibold mb-3">Lepsze wsparcie sprzedaży</h3>
                   <p className="text-gray-600 text-sm">
-                    Wzrost wolumenu zamówień składanych przez portal o 28% w porównaniu do okresu przed redesignem.
+                    Uporządkowany proces zamówień wspiera partnerów w codziennej pracy sprzedażowej.
                   </p>
                 </CardContent>
               </Card>
@@ -278,7 +278,7 @@ const PartnerPortalCaseStudy = () => {
                     </li>
                     <li className="flex items-start">
                       <Check className="text-green-600 w-5 h-5 mt-0.5 mr-3 flex-shrink-0" />
-                      <p className="text-gray-700">Redukcja liczby zgłoszeń do działu wsparcia o 35%</p>
+                      <p className="text-gray-700">Czytelniejsze procesy ograniczające potrzebę kontaktu z działem wsparcia</p>
                     </li>
                     <li className="flex items-start">
                       <Check className="text-green-600 w-5 h-5 mt-0.5 mr-3 flex-shrink-0" />
