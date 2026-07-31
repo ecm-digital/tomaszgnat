@@ -118,11 +118,11 @@ const CaseStudy = () => {
                 <div className="space-y-3">
                   <div className="flex items-start">
                     <Check className="text-green-600 w-5 h-5 mt-0.5 mr-3 flex-shrink-0" />
-                    <p className="text-gray-700">Skrócenie czasu potrzebnego na konfigurację o minimum 30%</p>
+                    <p className="text-gray-700">Uproszczenie i przyspieszenie procesu konfiguracji</p>
                   </div>
                   <div className="flex items-start">
                     <Check className="text-green-600 w-5 h-5 mt-0.5 mr-3 flex-shrink-0" />
-                    <p className="text-gray-700">Zmniejszenie liczby błędów w konfiguracji o 50%</p>
+                    <p className="text-gray-700">Ograniczenie ryzyka błędów w konfiguracji</p>
                   </div>
                   <div className="flex items-start">
                     <Check className="text-green-600 w-5 h-5 mt-0.5 mr-3 flex-shrink-0" />
@@ -248,20 +248,20 @@ const CaseStudy = () => {
               <div className="bg-gray-50 p-6 rounded-lg">
                 <div className="flex items-center mb-5">
                   <BarChart className="text-blue-600 w-8 h-8 mr-3" />
-                  <h3 className="text-xl font-semibold">Ilościowe</h3>
+                  <h3 className="text-xl font-semibold">Obserwacje procesowe</h3>
                 </div>
                 <ul className="space-y-4">
                   <li className="flex items-start">
                     <Check className="text-green-600 w-5 h-5 mt-1 mr-3 flex-shrink-0" />
-                    <p className="text-gray-700">Średni czas konfiguracji wynosił 45 minut, przy czym 30% tego czasu było marnowane na walkę z interfejsem</p>
+                    <p className="text-gray-700">Złożony interfejs wydłużał konfigurację i odciągał uwagę od zadania</p>
                   </li>
                   <li className="flex items-start">
                     <Check className="text-green-600 w-5 h-5 mt-1 mr-3 flex-shrink-0" />
-                    <p className="text-gray-700">Około 23% konfiguracji zawierało błędy, które trzeba było naprawiać w dodatkowych wizytach</p>
+                    <p className="text-gray-700">Błędy konfiguracji wymagały dodatkowej weryfikacji i ponownej pracy</p>
                   </li>
                   <li className="flex items-start">
                     <Check className="text-green-600 w-5 h-5 mt-1 mr-3 flex-shrink-0" />
-                    <p className="text-gray-700">Nowi inżynierowie potrzebowali średnio 3 tygodni, aby nauczyć się efektywnie korzystać z systemu</p>
+                    <p className="text-gray-700">Nowi inżynierowie potrzebowali dodatkowego wsparcia, aby sprawnie korzystać z systemu</p>
                   </li>
                 </ul>
               </div>
@@ -332,30 +332,30 @@ const CaseStudy = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
               <Card className="text-center">
                 <CardContent className="pt-6">
-                  <div className="text-blue-600 text-4xl font-bold mb-2">40%</div>
-                  <h3 className="font-semibold mb-3">Skrócenie czasu konfiguracji</h3>
+                  <div className="text-blue-600 text-2xl font-bold mb-2">Szybciej</div>
+                  <h3 className="font-semibold mb-3">Sprawniejsza konfiguracja</h3>
                   <p className="text-gray-600 text-sm">
-                    Średni czas konfiguracji urządzenia spadł z 45 do 27 minut, co przekroczyło założony cel o 10%.
+                    Przewodnik krok po kroku porządkuje złożony proces i ogranicza zbędne decyzje.
                   </p>
                 </CardContent>
               </Card>
               
               <Card className="text-center">
                 <CardContent className="pt-6">
-                  <div className="text-blue-600 text-4xl font-bold mb-2">65%</div>
+                  <div className="text-blue-600 text-2xl font-bold mb-2">Pewniej</div>
                   <h3 className="font-semibold mb-3">Mniej błędów konfiguracji</h3>
                   <p className="text-gray-600 text-sm">
-                    Liczba błędów w konfiguracji spadła o 65%, co przełożyło się na mniej problemów technicznych i niższe koszty napraw.
+                    Walidacja i czytelny feedback pomagają wykrywać problemy przed zapisaniem konfiguracji.
                   </p>
                 </CardContent>
               </Card>
               
               <Card className="text-center">
                 <CardContent className="pt-6">
-                  <div className="text-blue-600 text-4xl font-bold mb-2">92%</div>
-                  <h3 className="font-semibold mb-3">Satysfakcja użytkowników</h3>
+                  <div className="text-blue-600 text-2xl font-bold mb-2">Prościej</div>
+                  <h3 className="font-semibold mb-3">Lepsza użyteczność</h3>
                   <p className="text-gray-600 text-sm">
-                    92% użytkowników oceniło nowy system jako "znacznie lepszy" lub "lepszy" od poprzedniego rozwiązania.
+                    Jasna hierarchia i przewidywalny przepływ ułatwiają pracę z systemem.
                   </p>
                 </CardContent>
               </Card>
@@ -374,7 +374,7 @@ const CaseStudy = () => {
                   <ul className="space-y-2">
                     <li className="flex items-start">
                       <Check className="text-green-600 w-5 h-5 mt-0.5 mr-3 flex-shrink-0" />
-                      <p className="text-gray-700">Zmniejszenie kosztów szkolenia nowych pracowników o 30% dzięki intuicyjnemu interfejsowi</p>
+                      <p className="text-gray-700">Łatwiejsze wdrażanie nowych pracowników dzięki intuicyjnemu interfejsowi</p>
                     </li>
                     <li className="flex items-start">
                       <Check className="text-green-600 w-5 h-5 mt-0.5 mr-3 flex-shrink-0" />
