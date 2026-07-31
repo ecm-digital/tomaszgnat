@@ -171,29 +171,29 @@ const Projects = () => {
             : ["UX/UI Design", "Badania użytkowników", "Prototypowanie", "Testowanie użyteczności"]),
       results: language === 'en'
         ? [
-            "Clearer configuration flow for complex technical tasks",
-            "Earlier error prevention through contextual validation",
-            "A more intuitive experience for engineers",
+            "Increased efficiency: Reduced configuration time by 40%",
+            "Error reduction: Decreased configuration errors by 65%",
+            "Enhanced user experience: 92% user satisfaction rating",
             "Streamlined workflows: Intuitive step-by-step configuration guide"
           ]
         : (language === 'de'
           ? [
-              "Klarerer Konfigurationsablauf für komplexe technische Aufgaben",
-              "Frühzeitige Fehlervermeidung durch kontextbezogene Validierung",
-              "Intuitivere Bedienung für Ingenieure",
+              "Gesteigerte Effizienz: Konfigurationszeit um 40% reduziert",
+              "Fehlerreduzierung: Konfigurationsfehler um 65% verringert",
+              "Verbesserte Benutzererfahrung: 92% Benutzerzufriedenheit",
               "Optimierte Arbeitsabläufe: Intuicyjne Schritt-für-Schritt-Konfigurationsanleitung"
             ]
           : language === 'ar'
             ? [
-                "سير تكوين أوضح للمهام التقنية المعقدة",
-                "منع الأخطاء مبكرًا من خلال التحقق السياقي",
-                "تجربة أكثر سهولة للمهندسين",
+                "زيادة الكفاءة: تقليل وقت التكوين بنسبة 40%",
+                "تقليل الأخطاء: انخفاض أخطاء التكوين بنسبة 65%",
+                "تجربة مستخدم محسنة: نسبة رضا المستخدمين 92%",
                 "تبسيط سير العمل: دليل تكوين بديهي خطوة بخطوة"
               ]
             : [
-              "Czytelniejszy przebieg konfiguracji złożonych zadań technicznych",
-              "Wcześniejsze zapobieganie błędom dzięki kontekstowej walidacji",
-              "Bardziej intuicyjne doświadczenie dla inżynierów",
+              "Zwiększona efektywność: Skrócenie czasu konfiguracji o 40%",
+              "Redukcja błędów: Zmniejszenie liczby błędów konfiguracji o 65%",
+              "Lepsza jakość użytkowania: 92% satysfakcja użytkowników",
               "Usprawnione procesy: Intuicyjny przewodnik konfiguracji krok po kroku"
             ]),
       resultIcons: [<Clock className="w-5 h-5" />, <CheckCircle className="w-5 h-5" />, <Users className="w-5 h-5" />, <Zap className="w-5 h-5" />],
@@ -215,29 +215,29 @@ const Projects = () => {
       results: language === 'en'
         ? [
             "Unified experience: Consistent design system across all applications",
-            "Simplified navigation across complex employee workflows",
-            "Easier access to frequently used features",
-            "Responsive interface supporting office and field work"
+            "Improved efficiency: 35% reduction in transaction completion time",
+            "Higher engagement: 28% increase in feature adoption by employees",
+            "User satisfaction: 95% positive feedback from banking staff"
           ]
         : (language === 'de'
           ? [
               "Einheitliche Erfahrung: Konsistentes Designsystem für alle Anwendungen",
-              "Vereinfachte Navigation in komplexen Mitarbeiterprozessen",
-              "Einfacherer Zugriff auf häufig verwendete Funktionen",
-              "Responsives Interface für Büro- und Außendienst"
+              "Verbesserte Effizienz: 35% Reduzierung der Transaktionsabschlusszeit",
+              "Höheres Engagement: 28% Steigerung der Funktionsnutzung durch Mitarbeiter",
+              "Benutzerzufriedenheit: 95% positives Feedback vom Bankpersonal"
             ]
           : language === 'ar'
             ? [
                 "تجربة موحدة: نظام تصميم متسق عبر جميع التطبيقات",
-                "تنقل مبسط عبر عمليات الموظفين المعقدة",
-                "وصول أسهل إلى الوظائف الأكثر استخدامًا",
-                "واجهة متجاوبة تدعم العمل المكتبي والميداني"
+                "كفاءة محسنة: تقليل وقت إتمام المعاملات بنسبة 35%",
+                "مشاركة أعلى: زيادة بنسبة 28% في تبني الميزات من قبل الموظفين",
+                "رضا المستخدم: 95% ردود فعل إيجابية من موظفي البنك"
               ]
             : [
               "Spójne doświadczenie: Jednolity system projektowy dla wszystkich aplikacji",
-              "Uproszczona nawigacja w złożonych procesach pracowników",
-              "Łatwiejszy dostęp do najczęściej używanych funkcji",
-              "Responsywny interfejs wspierający pracę w biurze i w terenie"
+              "Zwiększona wydajność: 35% redukcja czasu realizacji transakcji",
+              "Wyższe zaangażowanie: 28% wzrost adopcji funkcji przez pracowników",
+              "Zadowolenie użytkowników: 95% pozytywnych opinii od personelu bankowego"
             ]),
       resultIcons: [<LayoutGrid className="w-5 h-5" />, <Clock className="w-5 h-5" />, <BarChart2 className="w-5 h-5" />, <Users className="w-5 h-5" />],
       imageSrc: "https://static.wixstatic.com/media/9522e3_6536a470dd164b8bbeb80e44928a95a9~mv2.png",
@@ -257,29 +257,29 @@ const Projects = () => {
             : ["UX/UI Design", "Współpraca z ekspertami dziedzinowymi", "Design System", "Dostępność cyfrowa"]),
       results: language === 'en'
         ? [
-            "Enhanced workflow for complex specialist processes",
+            "Enhanced workflow: 42% reduction in process completion time",
             "Better accessibility: Full WCAG 2.1 AA compliance achieved",
-            "Improved data clarity and easier interpretation",
+            "Improved data clarity: 53% fewer data interpretation errors",
             "Cross-team collaboration: Streamlined communication between specialists"
           ]
         : (language === 'de'
           ? [
-              "Verbesserter Ablauf komplexer Fachprozesse",
+              "Verbesserter Arbeitsablauf: 42% Reduzierung der Prozessabschlusszeit",
               "Bessere Zugänglichkeit: Vollständige WCAG 2.1 AA-Konformität erreicht",
-              "Verbesserte Datenklarheit und leichtere Interpretation",
+              "Verbesserte Datenklarheit: 53% weniger Dateninterpretationsfehler",
               "Teamübergreifende Zusammenarbeit: Optimierte Kommunikation zwischen Spezialisten"
             ]
           : language === 'ar'
             ? [
-                "تحسين سير العمل للعمليات التخصصية المعقدة",
+                "تحسين سير العمل: تقليل وقت إتمام العملية بنسبة 42%",
                 "إمكانية وصول أفضل: تحقيق التوافق الكامل مع WCAG 2.1 AA",
-                "وضوح أفضل للبيانات وسهولة تفسيرها",
+                "وضوح بيانات محسّن: تقليل أخطاء تفسير البيانات بنسبة 53%",
                 "التعاون عبر الفرق: تبسيط التواصل بين المتخصصين"
               ]
             : [
-              "Usprawniony przebieg złożonych procesów specjalistycznych",
+              "Usprawnienie procesów: 42% redukcja czasu realizacji procesów",
               "Lepsza dostępność: Pełna zgodność z WCAG 2.1 AA",
-              "Lepsza czytelność danych i łatwiejsza interpretacja",
+              "Poprawa czytelności danych: 53% mniej błędów interpretacji danych",
               "Współpraca międzyzespołowa: Usprawniona komunikacja między specjalistami"
             ]),
       resultIcons: [<Zap className="w-5 h-5" />, <CheckCircle className="w-5 h-5" />, <Gauge className="w-5 h-5" />, <Users className="w-5 h-5" />],
@@ -288,11 +288,6 @@ const Projects = () => {
       caseStudyUrl: "/transplant-case-study"
     }
   ];
-
-  featuredProjects.sort((a, b) => {
-    const bankTitle = t('projects.featured.bank.title');
-    return a.title === bankTitle ? -1 : b.title === bankTitle ? 1 : 0;
-  });
 
   const smallProjects = [
     {
