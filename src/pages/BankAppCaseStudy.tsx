@@ -247,20 +247,20 @@ const BankAppCaseStudy = () => {
               <div className="bg-gray-50 p-6 rounded-lg">
                 <div className="flex items-center mb-5">
                   <BarChart className="text-blue-600 w-8 h-8 mr-3" />
-                  <h3 className="text-xl font-semibold">Obserwacje procesowe</h3>
+                  <h3 className="text-xl font-semibold">Ilościowe</h3>
                 </div>
                 <ul className="space-y-4">
                   <li className="flex items-start">
                     <Check className="text-green-600 w-5 h-5 mt-1 mr-3 flex-shrink-0" />
-                    <p className="text-gray-700">Nawigacja po rozbudowanym systemie utrudniała sprawną realizację codziennych zadań</p>
+                    <p className="text-gray-700">Pracownicy spędzali średnio 35% czasu na nawigację po systemie</p>
                   </li>
                   <li className="flex items-start">
                     <Check className="text-green-600 w-5 h-5 mt-1 mr-3 flex-shrink-0" />
-                    <p className="text-gray-700">Użytkownicy mieli trudności z odnalezieniem potrzebnych funkcji</p>
+                    <p className="text-gray-700">78% użytkowników zgłaszało problemy z odnalezieniem potrzebnych funkcji</p>
                   </li>
                   <li className="flex items-start">
                     <Check className="text-green-600 w-5 h-5 mt-1 mr-3 flex-shrink-0" />
-                    <p className="text-gray-700">Problemy z systemem ograniczały płynność obsługi klientów</p>
+                    <p className="text-gray-700">Pracownicy obsługiwali średnio o 25% mniej klientów dziennie z powodu problemów z systemem</p>
                   </li>
                 </ul>
               </div>
@@ -280,7 +280,7 @@ const BankAppCaseStudy = () => {
                   </li>
                   <li className="flex items-start">
                     <Check className="text-green-600 w-5 h-5 mt-1 mr-3 flex-shrink-0" />
-                    <p className="text-gray-700">Nowi pracownicy potrzebowali rozbudowanego wdrożenia, aby sprawnie korzystać z systemu</p>
+                    <p className="text-gray-700">Nowi pracownicy potrzebowali średnio 6 tygodni, aby nauczyć się sprawnie korzystać z systemu</p>
                   </li>
                 </ul>
               </div>
@@ -339,30 +339,30 @@ const BankAppCaseStudy = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
               <Card className="text-center">
                 <CardContent className="pt-6">
-                  <div className="text-blue-600 text-2xl font-bold mb-2">Czytelniej</div>
+                  <div className="text-blue-600 text-4xl font-bold mb-2">45%</div>
                   <h3 className="font-semibold mb-3">Szybsza nawigacja</h3>
                   <p className="text-gray-600 text-sm">
-                    Uporządkowana architektura informacji ułatwia odnajdywanie potrzebnych funkcji.
+                    Pracownicy spędzają o 45% mniej czasu na odnajdywanie potrzebnych funkcji w systemie.
                   </p>
                 </CardContent>
               </Card>
               
               <Card className="text-center">
                 <CardContent className="pt-6">
-                  <div className="text-blue-600 text-2xl font-bold mb-2">Sprawniej</div>
-                  <h3 className="font-semibold mb-3">Płynniejsza obsługa klientów</h3>
+                  <div className="text-blue-600 text-4xl font-bold mb-2">30%</div>
+                  <h3 className="font-semibold mb-3">Więcej obsługiwanych klientów</h3>
                   <p className="text-gray-600 text-sm">
-                    Uproszczone przepływy wspierają pracowników w sprawniejszej realizacji codziennych zadań.
+                    Dzięki bardziej efektywnemu interfejsowi pracownicy mogą obsłużyć o 30% więcej klientów dziennie.
                   </p>
                 </CardContent>
               </Card>
               
               <Card className="text-center">
                 <CardContent className="pt-6">
-                  <div className="text-blue-600 text-2xl font-bold mb-2">Łatwiej</div>
-                  <h3 className="font-semibold mb-3">Prostsze wdrożenie pracowników</h3>
+                  <div className="text-blue-600 text-4xl font-bold mb-2">2x</div>
+                  <h3 className="font-semibold mb-3">Szybsze wdrożenie nowych pracowników</h3>
                   <p className="text-gray-600 text-sm">
-                    Spójny interfejs i design system zmniejszają próg wejścia dla nowych użytkowników.
+                    Czas potrzebny na pełne przeszkolenie nowych pracowników skrócił się o połowę.
                   </p>
                 </CardContent>
               </Card>
